@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'self' https://tkkiuxaamdyfbildcvtp.supabase.co wss://tkkiuxaamdyfbildcvtp.supabase.co; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tkkiuxaamdyfbildcvtp.supabase.co; form-action 'none'; base-uri 'none'">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#0b0b12">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest_apartados.json">
 <title>Mercantil Yumana — Apartados</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -1884,7 +1884,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
     <div class="fg row-2">
       <div>
         <label>Monto USD *</label>
-        <input type="number" id="abMonto" step="0.01" min="0" style="font-size:17px; font-weight:700;">
+        <input type="number" id="abMonto" step="0.01" min="0" style="font-size:17px; font-weight:700;"><button class="btn btn-ghost" type="button" id="abPagoCompleto" style="margin-top:6px;width:100%;min-height:44px;justify-content:center;">Pago completo</button><div class="fg-help" id="abSaldoGuia" role="status"></div>
       </div>
       <div>
         <label>Fecha</label>
@@ -2123,7 +2123,7 @@ function aplicarIconos(){
 // CONFIGURACIÓN
 // =================================================================
 var LOGO_YUMANA = 'data:image/png;base64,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';
-const SUPABASE_URL = 'https://tkkiuxaamdyfbildcvtp.supabase.co';
+const SUPABASE_URL = 'https://tkkiuxaamdyfbildcvtp.supabase.co'; window.yumanaDestino=SUPABASE_URL;
 const SUPABASE_KEY = 'sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
 
 // =================================================================
@@ -2269,9 +2269,8 @@ async function traerTodoBD(tabla, columnas, filtro) {
 // Suma real de los intereses aplicados (vivos) de un crédito o apartado, leída de la base.
 async function sumaInteresesVivos(tipo, id) {
   var campo = tipo === 'credito' ? 'credito_id' : 'apartado_id';
-  var r = await sb.from('intereses_aplicados').select('monto_interes').eq(campo, id);
-  if (r.error) throw r.error;
-  return redondear2((r.data || []).reduce(function(s, x){ return s + parseFloat(x.monto_interes || 0); }, 0));
+  var filas = await traerTodoBD('intereses_aplicados', 'monto_interes', function(q){ return q.eq(campo, id); });
+  return redondear2(filas.reduce(function(s, x){ return s + parseFloat(x.monto_interes || 0); }, 0));
 }
 
 // Anti abono repetido: antes de guardar, busca en la base (FRESCA) si en los últimos 15 minutos
@@ -2281,7 +2280,7 @@ async function sumaInteresesVivos(tipo, id) {
 // Casos reales: crédito #314 (abono inicial + el mismo abono otra vez a los 21 s) y #62 (dos iguales en 1 s).
 async function confirmarSiPagoRepetido(campo, ids, fecha, monto, notaPagoCuenta) {
   try {
-    if (!ids || !ids.length) return true;
+    if (!ids || !ids.length || ids.some(function(id){ return !id; })) throw new Error('No se identificó la cuenta');
     var desde = new Date(Date.now() - 15 * 60 * 1000).toISOString();
     var r = await sb.from('abonos').select('monto, fecha, metodo, notas, created_at')
       .in(campo, ids).is('deleted_at', null).eq('fecha', fecha).gte('created_at', desde)
@@ -2299,9 +2298,9 @@ async function confirmarSiPagoRepetido(campo, ids, fecha, monto, notaPagoCuenta)
       '¿Es un pago DIFERENTE que también hay que registrar?\n\n' +
       'Aceptar = sí, es otro pago\nCancelar = no, era el mismo (no se guarda)');
   } catch (e) {
-    // Si la verificación falla (sin internet, etc.), no bloquear el cobro
+    // Una lectura fallida no autoriza el cobro: puede existir un abono que no vimos.
     console.warn('No se pudo verificar pago repetido:', e.message);
-    return true;
+    throw new Error('No se guardó el pago: no se pudo verificar si ya existe. Revisa la conexión.');
   }
 }
 
@@ -2733,7 +2732,7 @@ function initUI() {
   aplicarIconos();
   showStatsTab();
   // Limpieza automática de papelera (>30 días)
-  setTimeout(function(){ autoLimpiezaPapelera(); }, 3000);
+  
 }
 
 document.getElementById('btnLogout').addEventListener('click', async function() {
@@ -2781,11 +2780,11 @@ async function loadData() {
     // de cada tabla. Cada tabla conserva su propia paginación estable por id.
     var desc = function(campo){ return function(a, b){ var x = String(a[campo] || ''), y = String(b[campo] || ''); return x < y ? 1 : x > y ? -1 : 0; }; };
     var resultados = await Promise.all([
-      traerTodoBD('clientes'),
-      traerTodoBD('apartados'),
-      traerTodoBD('abonos'),
+      traerTodoBD('yumana_clientes_cobros'),
+      traerTodoBD('yumana_apartados_cobros'),
+      traerTodoBD('yumana_abonos_cobros'),
       traerTodoBD('productos_apartado'),
-      traerTodoBD('creditos'),
+      traerTodoBD('yumana_creditos_cobros'),
       traerTodoBD('intereses_aplicados'),
       sb.from('usuarios_app').select('*'),
       // Solo la marca de abonos editados; la auditoría completa se carga en su pestaña.
@@ -2827,7 +2826,7 @@ async function loadData() {
     } catch (e) { CALIF = null; console.warn('calificación de clientes', e); }
     log(CLIENTES.length + ' clientes, ' + APARTADOS.length + ' apartados, ' + CREDITOS.length + ' créditos, ' + ABONOS.length + ' abonos');
     // Marcar vencidos en la base una vez al día (solo cambia activo <-> vencido)
-    try { await marcarVencidos(); } catch(e) { console.error(e); }
+    try { if(VENCIDOS_MARCADOS_DIA!==today()) { const r=await sb.rpc("yumana_vencidos_cobros"); if(!r.error) VENCIDOS_MARCADOS_DIA=today(); } } catch(e) { console.error(e); }
     renderAll();
     actualizarCatalogoAutocompletado();
     // El catálogo de inventario (2.700+ productos) se baja una sola vez por sesión
@@ -4304,6 +4303,7 @@ async function _entregarProducto(productoId, apartado, p) {
   if (!confirm('¿Entregar este producto al cliente?\n\n' + cantTxt + p.descripcion + '\nValor: ' + fmt(valorProd))) return;
 
   try {
+    return window.entregaRama('entregar_producto',apartado,p,null);
     var r = await sb.from('productos_apartado').update({
       entregado: true,
       entregado_fecha: new Date().toISOString(),
@@ -4354,6 +4354,7 @@ async function _revertirEntrega(productoId, apartado) {
   if (!motivo) return toast('Debes escribir un motivo para revertir', 'e');
 
   try {
+    return window.entregaRama('revertir_entrega',apartado,p,motivo);
     var r = await sb.from('productos_apartado').update({
       entregado: false,
       entregado_fecha: null,
@@ -4740,13 +4741,12 @@ protegerBoton('btnSaveCli', async function(){
 
   try {
     if (editingClienteId) {
-      var result = await sb.from('clientes').update(data).eq('id', editingClienteId);
+      return window.guardarClienteRama(editingClienteId,data);
       if (result.error) throw result.error;
       closeModal('mNewCli');
       toast('Cliente actualizado', 's');
     } else {
-      data.created_by = currentUserApp.id;
-      var result2 = await sb.from('clientes').insert(data).select().single();
+      return window.crearClienteRama(data);
       if (result2.error) throw result2.error;
       closeModal('mNewCli');
       toast('Cliente "' + nombre + '" creado', 's');
@@ -5790,6 +5790,7 @@ protegerBoton('btnSaveAp', async function(){
     var fechaInicio = document.getElementById('naFechaInicio').value || today();
 
     if (editingApartadoId) {
+      return window.editarCuentaRama('apartado',editingApartadoId,{cliente_id:cliente_id,fecha_inicio:fechaInicio,fecha_limite:fecha,notas:notas||null},validProds);
       // EDITAR: actualizar apartado, borrar productos viejos, insertar nuevos
       // El total = productos + intereses vivos (leídos FRESCOS de la base). Antes se guardaba
       // solo el total de productos y se perdían los intereses ya aplicados.
@@ -5839,6 +5840,7 @@ protegerBoton('btnSaveAp', async function(){
       if (currentApartadoId === editingApartadoId) renderDetail();
     } else {
       // CREAR
+      if(window.altaPrueba) return window.altaPrueba('apartado',{cliente_id:cliente_id,fecha_inicio:fechaInicio,fecha_limite:fecha,notas:notas||null},validProds,inicial,'na');
       var r1 = await sb.from('apartados').insert({
         cliente_id: cliente_id, monto_total: totalProds, fecha_limite: fecha,
         fecha_inicio: fechaInicio,
@@ -6095,7 +6097,7 @@ document.querySelectorAll('#pcMetodos .met-btn').forEach(function(btn){
     PC_METODO = this.dataset.m;
   });
 });
-protegerBoton('pcGuardar', guardarPagoCuenta);
+protegerBoton('pcGuardar', function(){ return window.pruebaGrupo(); });
 document.getElementById('pcMonto').addEventListener('input', previewRepartoCuenta);
 document.getElementById('emDirecto').addEventListener('click', emDirecto);
 
@@ -6441,6 +6443,7 @@ protegerBoton('btnSaveCr', async function(){
     };
 
     if (editingCreditoId) {
+      return window.editarCuentaRama('credito',editingCreditoId,Object.assign({cliente_id:cliente_id,fecha_inicio:fechaInicioCr,fecha_limite:fecha,notas:notas||null,vendedor_id:vendedor_id,direccion_entrega:direccion,aplica_interes:aplicaInteres},fiadorData),validProds);
       // El total = productos + intereses vivos (leídos FRESCOS de la base). Antes se guardaba
       // solo el total de productos y se perdían los intereses ya aplicados (créditos #158, #182, #198, #232, #416).
       var interesesVivosCr = await sumaInteresesVivos('credito', editingCreditoId);
@@ -6478,6 +6481,7 @@ protegerBoton('btnSaveCr', async function(){
         aplica_interes: aplicaInteres
       };
       Object.assign(insertData, fiadorData);
+      if(window.altaPrueba) return window.altaPrueba('credito',insertData,validProds,inicial,'ncr');
       var r1 = await sb.from('creditos').insert(insertData).select().single();
       if (r1.error) throw r1.error;
       var cr = r1.data;
@@ -6553,7 +6557,7 @@ function diasDesdeUltimoInteres(tipo, obj) {
 }
 
 var APLICANDO_INTERES = false;
-function aplicarInteres(tipo, obj) {
+function aplicarInteres(tipo, obj) { return window.pruebaInteres(tipo,obj);
   if (currentUserApp.rol !== 'admin') return toast('Solo admin puede aplicar interés', 'e');
   if (APLICANDO_INTERES) return;
 
@@ -6823,7 +6827,7 @@ function restaurarInteres(id) {
 }
 
 // ELIMINAR: solo para intereses aplicados por error. Deja copia completa en auditoría antes de borrar.
-function eliminarInteres(id) {
+function eliminarInteres(id) { return window.pruebaReversion(id);
   if (currentUserApp.rol !== 'admin') return toast('Solo admin puede eliminar', 'e');
   var inter = INTERESES.find(function(i){return i.id === id;});
   if (!inter) return;
@@ -6918,7 +6922,7 @@ function aprobarCredito(cr) {
     'Crédito #' + cr.numero + ' · ' + ((cli && cli.nombre) || '?') + ' · ' + fmt(cr.monto_total),
     async function() {
       try {
-        var r = await sb.from('creditos').update({estado: 'activo'}).eq('id', cr.id);
+        return window.resolverSolicitudRama('aprobar_cuenta',cr);
         if (r.error) throw r.error;
         toast('Crédito #' + cr.numero + ' aprobado', 's');
         await loadData();
@@ -6940,7 +6944,7 @@ function rechazarCredito(cr) {
     'Crédito #' + cr.numero + ' · ' + ((cli && cli.nombre) || '?') + ' · ' + fmt(cr.monto_total),
     async function() {
       try {
-        var r = await sb.from('creditos').update({ estado: 'rechazado', deleted_at: new Date().toISOString(), deleted_by: currentUserApp.id }).eq('id', cr.id);
+        return window.resolverSolicitudRama('rechazar_cuenta',cr);
         if (r.error) throw r.error;
         await registrarAuditoria('credito', cr.id, 'eliminar', 'Rechazó la solicitud de crédito #' + cr.numero + ' (movida a papelera)', { numero: cr.numero, monto_total: cr.monto_total });
         toast('Solicitud rechazada (queda en la papelera)', 's');
@@ -7525,6 +7529,13 @@ function enviarReciboCreditoPorWhatsApp(cr) {
   window.open(url, '_blank');
 }
 
+// Mismo renglón de fecha, monto y método para ambos estados de cuenta en WhatsApp.
+function lineaAbonoWhatsApp(a) {
+  var metodo = String(a.metodo || '').replace(/[\r\n\t]+/g, ' ').trim();
+  return '• ' + fmtDate(a.fecha) + ' — ' + fmt(parseFloat(a.monto || 0)) +
+    ' · ' + (metodo || 'Método no registrado') + '\n';
+}
+
 function enviarWhatsAppHistorialAbonos(tipo, obj) {
   var cli = CLIENTES.find(function(c){return c.id === obj.cliente_id;});
   if (!cli || !cli.telefono) return toast('El cliente no tiene teléfono', 'e');
@@ -7561,7 +7572,7 @@ function enviarWhatsAppHistorialAbonos(tipo, obj) {
 
   if (abonosObj.length) {
     msg += '\n*Abonos:*\n';
-    abonosObj.forEach(function(a){ msg += '• ' + fmtDate(a.fecha) + ' — ' + fmt(a.monto) + '\n'; });
+    abonosObj.forEach(function(a){ msg += lineaAbonoWhatsApp(a); });
   }
 
   if (interesesObj.length) {
@@ -8026,9 +8037,7 @@ function compartirEstadoCuentaWhatsApp(tipo, obj) {
 
   if (abonosCuenta.length) {
     msg += '\n*Abonos:*\n';
-    abonosCuenta.forEach(function(a){
-      msg += '• ' + fmtDate(a.fecha) + ' — ' + fmt(parseFloat(a.monto || 0)) + '\n';
-    });
+    abonosCuenta.forEach(function(a){ msg += lineaAbonoWhatsApp(a); });
   }
 
   if (interesesCuenta.length) {
@@ -8649,156 +8658,8 @@ function actualizarCampoCuenta() {
   }
 }
 
-protegerBoton('btnSaveAb', async function(){
-  var monto = parseFloat(document.getElementById('abMonto').value);
-  var fecha = document.getElementById('abFecha').value;
-  if (!monto || monto <= 0) return toast('Ingresa un monto válido', 'e');
-  if (monto > 1000000) return toast('Monto demasiado alto. Verifica.', 'e');
-  if (!fecha) return toast('Selecciona la fecha', 'e');
-  if (!selMetAbono) return toast('Selecciona el método de pago', 'e');
+protegerBoton('btnSaveAb', async function(){ return window.pruebaAbono(); });
 
-  monto = redondear2(monto);
-
-  // MODO EDICIÓN
-  if (editingAbonoId) {
-    try {
-      // Obtener valores antes del cambio, FRESCOS de la base (no de memoria)
-      var rAnt = await sb.from('abonos').select('*').eq('id', editingAbonoId).single();
-      if (rAnt.error) throw rAnt.error;
-      var abonoAntes = rAnt.data;
-      if (abonoAntes.grupo_pago) {
-        return toast('Este abono es parte de un pago a la cuenta repartido entre varios créditos. Para corregirlo, anula el pago completo y regístralo de nuevo.', 'e');
-      }
-      // Tope: no puede quedar pagado de más (saldo fresco + lo que valía este abono)
-      var tipoEd = abonoAntes.credito_id ? 'credito' : 'apartado';
-      var saldoEd = await saldoFrescoCuenta(tipoEd, abonoAntes.credito_id || abonoAntes.apartado_id);
-      if (saldoEd != null && monto > saldoEd + parseFloat(abonoAntes.monto || 0) + 0.01) {
-        return toast('El pago ' + fmt(monto) + ' excede el saldo. Máximo: ' + fmt(saldoEd + parseFloat(abonoAntes.monto || 0)), 'e');
-      }
-
-      var nuevosValores = {
-        fecha: fecha, monto: monto,
-        metodo: selMetAbono,
-        referencia: document.getElementById('abRef').value.trim() || null,
-        cuenta_destino: (selMetAbono === 'Zelle' || selMetAbono === 'Transferencia') ? (document.getElementById('abCuenta').value.trim() || null) : null,
-        notas: document.getElementById('abNotas').value.trim() || null,
-        foto_comprobante: currentFotoBase64
-      };
-
-      var rUpd = await sb.from('abonos').update(nuevosValores).eq('id', editingAbonoId);
-      if (rUpd.error) throw rUpd.error;
-
-      // Recalcular el saldo de la cuenta (no depender de triggers de BD)
-      if (abonoAntes) {
-        if (abonoAntes.credito_id) await recalcularSaldoCuenta('credito', abonoAntes.credito_id);
-        if (abonoAntes.apartado_id) await recalcularSaldoCuenta('apartado', abonoAntes.apartado_id);
-      }
-
-      // AUDITORÍA
-      if (abonoAntes) {
-        var cambios = diffCambios(abonoAntes, nuevosValores, ['fecha','monto','metodo','referencia','cuenta_destino','notas']);
-        var desc = 'Editó pago de ' + fmt(abonoAntes.monto);
-        if (cambios.monto) desc += ' → ' + fmt(nuevosValores.monto);
-        await registrarAuditoria('abono', editingAbonoId, 'editar', desc, cambios);
-      }
-
-      closeModal('mAbono');
-      editingAbonoId = null;
-      document.getElementById('btnSaveAb').textContent = 'Guardar Pago';
-      toast('Pago actualizado', 's');
-      await loadData();
-      if (abContext === 'credito') renderDetailCredito();
-      else renderDetail();
-      return;
-    } catch (e) {
-      toast('Error: ' + e.message, 'e');
-      return;
-    }
-  }
-
-  // MODO CREAR (continúa abajo)
-  var obj, saldo;
-  if (abContext === 'credito') obj = CREDITOS.find(function(x){return x.id === currentCreditoId;});
-  else obj = APARTADOS.find(function(x){return x.id === currentApartadoId;});
-  // Saldo FRESCO de la base: si otra persona cobró desde la última carga, aquí se ve
-  saldo = await saldoFrescoCuenta(abContext, abContext === 'credito' ? currentCreditoId : currentApartadoId);
-  if (saldo == null && obj) saldo = parseFloat(obj.monto_total) - parseFloat(abContext === 'credito' ? (obj.monto_pagado || 0) : (obj.monto_abonado || 0));
-
-  if (obj && monto > saldo + 0.01) {
-    return toast('El pago ' + fmt(monto) + ' excede el saldo ' + fmt(saldo), 'e');
-  }
-
-  var idCuentaAb = abContext === 'credito' ? currentCreditoId : currentApartadoId;
-  if (!(await confirmarSiPagoRepetido(abContext === 'credito' ? 'credito_id' : 'apartado_id', [idCuentaAb], fecha, monto))) {
-    return toast('No se guardó: era el mismo pago', 's');
-  }
-
-  try {
-    var insertData = {
-      fecha: fecha, monto: monto,
-      metodo: selMetAbono,
-      referencia: document.getElementById('abRef').value.trim() || null,
-      cuenta_destino: (selMetAbono === 'Zelle' || selMetAbono === 'Transferencia') ? (document.getElementById('abCuenta').value.trim() || null) : null,
-      notas: document.getElementById('abNotas').value.trim() || null,
-      registrado_por: currentUserApp.id,
-      confirmado: true, fecha_confirmacion: new Date().toISOString(),
-      foto_comprobante: currentFotoBase64
-    };
-
-    if (abContext === 'credito') {
-      insertData.credito_id = currentCreditoId;
-      insertData.apartado_id = null;
-    } else {
-      insertData.apartado_id = currentApartadoId;
-      insertData.credito_id = null;
-    }
-
-    var r = await sb.from('abonos').insert(insertData).select().single();
-    if (r.error) throw r.error;
-    var nuevoAbono = r.data;
-
-    // Recalcular el saldo de la cuenta (no depender de triggers de BD)
-    if (abContext === 'credito') {
-      await recalcularSaldoCuenta('credito', currentCreditoId);
-    } else {
-      await recalcularSaldoCuenta('apartado', currentApartadoId);
-    }
-
-    // AUDITORÍA
-    var clientName = (function(){
-      var c = CLIENTES.find(function(x){return x.id === obj.cliente_id;});
-      return c ? c.nombre : '?';
-    })();
-    await registrarAuditoria('abono', nuevoAbono.id, 'crear',
-      'Registró pago de ' + fmt(monto) + ' (' + selMetAbono + ') a ' + clientName,
-      { monto: monto, metodo: selMetAbono, fecha: fecha });
-
-    var saldoNuevo = saldo - monto;
-
-    closeModal('mAbono');
-    toast('Pago de ' + fmt(monto) + ' registrado', 's');
-    await loadData();
-
-    if (abContext === 'credito') {
-      renderDetailCredito();
-    } else {
-      renderDetail();
-    }
-
-    // Recargar el objeto actualizado para la impresión
-    var objActualizado;
-    if (abContext === 'credito') {
-      objActualizado = CREDITOS.find(function(x){return x.id === currentCreditoId;});
-    } else {
-      objActualizado = APARTADOS.find(function(x){return x.id === currentApartadoId;});
-    }
-    if (!objActualizado) objActualizado = obj;
-
-    // Sin popups - usar los botones <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-3a2 2 0 012-2h16a2 2 0 012 2v3a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> y <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> del historial para imprimir/enviar
-  } catch (e) {
-    toast('Error: ' + e.message, 'e');
-  }
-});
 
 // =================================================================
 // TABS
@@ -9064,7 +8925,7 @@ function renderPapelera() {
     return new Date(b.fecha).getTime() - new Date(a.fecha).getTime();
   });
 
-  document.getElementById('papeleraSub').textContent = items.length + ' registro(s) eliminado(s) · Se borran automáticamente a los ' + DIAS_RETENCION + ' días';
+  document.getElementById('papeleraSub').textContent = items.length + ' registro(s) en papelera';
 
   var cont = document.getElementById('papeleraContent');
   if (items.length === 0) {
@@ -9115,21 +8976,16 @@ function renderPapelera() {
     var horaStr = fechaElim.toLocaleTimeString('es-VE', {hour:'2-digit', minute:'2-digit'});
     var quienElim = getUserName(item.obj.deleted_by) || 'Desconocido';
 
-    var avisoVence = diasRestantes <= 7 ?
-      '<span style="color:var(--red-soft);font-weight:700;">Se borra en ' + Math.max(0, diasRestantes) + ' día(s)</span>' :
-      '<span style="color:var(--muted);">Se borra en ' + diasRestantes + ' días</span>';
-
     html += '<div style="background:var(--surface);border:1px solid var(--border);border-left:4px solid ' + color + ';border-radius:8px;padding:12px 14px;">' +
       '<div style="display:flex;align-items:center;gap:12px;">' +
         '<div style="font-size:24px;">' + ico + '</div>' +
         '<div style="flex:1;">' +
           '<div style="font-size:14px;font-weight:700;color:var(--text);">' + titulo + '</div>' +
           '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + subtitulo + '</div>' +
-          '<div style="font-size:11px;color:var(--muted);margin-top:3px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6v14a1 1 0 01-1 1H6a1 1 0 01-1-1V6"/></svg> Eliminado ' + fechaStr + ' a las ' + horaStr + ' por ' + quienElim + ' · ' + avisoVence + '</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:3px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6v14a1 1 0 01-1 1H6a1 1 0 01-1-1V6"/></svg> Eliminado ' + fechaStr + ' a las ' + horaStr + ' por ' + quienElim + '</div>' +
         '</div>' +
         '<div style="display:flex;gap:6px;flex-shrink:0;">' +
           '<button class="btn btn-green" data-restore-tipo="' + item.tipo + '" data-restore-id="' + item.obj.id + '" style="padding:8px 14px;font-size:12px;background:#27ae60;" title="Restaurar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg> Restaurar</button>' +
-          '<button class="btn btn-red" data-purge-tipo="' + item.tipo + '" data-purge-id="' + item.obj.id + '" style="padding:8px 14px;font-size:12px;" title="Borrar definitivamente"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6v14a1 1 0 01-1 1H6a1 1 0 01-1-1V6"/></svg> Borrar</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -9146,14 +9002,7 @@ function renderPapelera() {
       });
     })(restoreBtns[ri]);
   }
-  var purgeBtns = cont.querySelectorAll('[data-purge-tipo]');
-  for (var pi = 0; pi < purgeBtns.length; pi++) {
-    (function(b){
-      b.addEventListener('click', function(){
-        borrarDefinitivo(b.dataset.purgeTipo, b.dataset.purgeId);
-      });
-    })(purgeBtns[pi]);
-  }
+
 }
 
 async function restaurarItem(tipo, id) {
@@ -9224,74 +9073,6 @@ async function restaurarItem(tipo, id) {
   }
 }
 
-async function borrarDefinitivo(tipo, id) {
-  var tablaMap = {abono: 'abonos', apartado: 'apartados', credito: 'creditos', cliente: 'clientes'};
-  var tabla = tablaMap[tipo];
-  if (!tabla) return toast('Tipo inválido', 'e');
-
-  if (!confirm('BORRAR DEFINITIVAMENTE\n\nEsta acción NO se puede deshacer. El registro será borrado de la base de datos permanentemente.\n\n¿Estás 100% seguro?')) return;
-  if (!confirm('Última confirmación.\n\n¿Confirmas borrar definitivamente?')) return;
-
-  try {
-    // Si es apartado/crédito, borrar sus pagos asociados
-    var rh;
-    if (tipo === 'apartado') {
-      rh = await sb.from('abonos').delete().eq('apartado_id', id); if (rh.error) throw rh.error;
-      rh = await sb.from('productos_apartado').delete().eq('apartado_id', id); if (rh.error) throw rh.error;
-      rh = await sb.from('intereses_aplicados').delete().eq('apartado_id', id); if (rh.error) throw rh.error;
-    }
-    if (tipo === 'credito') {
-      rh = await sb.from('abonos').delete().eq('credito_id', id); if (rh.error) throw rh.error;
-      rh = await sb.from('intereses_aplicados').delete().eq('credito_id', id); if (rh.error) throw rh.error;
-      rh = await sb.from('productos_apartado').delete().eq('credito_id', id); if (rh.error) throw rh.error;
-    }
-
-    var r = await sb.from(tabla).delete().eq('id', id);
-    if (r.error) throw r.error;
-    await registrarAuditoria(tipo, id, 'eliminar', 'Borrado definitivo desde la papelera', null);
-
-    toast('Borrado definitivamente', 's');
-    await loadData();
-    renderPapelera();
-  } catch (e) {
-    toast('Error: ' + e.message, 'e');
-  }
-}
-
-// Auto-limpieza: borrar items con >30 días en papelera
-async function autoLimpiezaPapelera() {
-  if (!currentUserApp || currentUserApp.rol !== 'admin') return;
-  var corte = new Date(Date.now() - DIAS_RETENCION * 86400000).toISOString();
-  try {
-    // Primero los hijos de las cuentas que se van a borrar (si no, quedarían huérfanos o fallaría por FK)
-    var rc = await sb.from('creditos').select('id').lt('deleted_at', corte);
-    if (rc.error) throw rc.error;
-    var ra = await sb.from('apartados').select('id').lt('deleted_at', corte);
-    if (ra.error) throw ra.error;
-    var idsC = (rc.data || []).map(function(x){ return x.id; });
-    var idsA = (ra.data || []).map(function(x){ return x.id; });
-    var pasos = [];
-    if (idsC.length) {
-      pasos.push(sb.from('abonos').delete().in('credito_id', idsC));
-      pasos.push(sb.from('intereses_aplicados').delete().in('credito_id', idsC));
-      pasos.push(sb.from('productos_apartado').delete().in('credito_id', idsC));
-    }
-    if (idsA.length) {
-      pasos.push(sb.from('abonos').delete().in('apartado_id', idsA));
-      pasos.push(sb.from('intereses_aplicados').delete().in('apartado_id', idsA));
-      pasos.push(sb.from('productos_apartado').delete().in('apartado_id', idsA));
-    }
-    for (var s0 = 0; s0 < pasos.length; s0++) { var rp = await pasos[s0]; if (rp.error) throw rp.error; }
-    // Solo si los hijos se borraron bien se borran las cuentas (si no, quedarían huérfanos)
-    var tablas = ['abonos', 'apartados', 'creditos', 'clientes'];
-    for (var t = 0; t < tablas.length; t++) {
-      var rt = await sb.from(tablas[t]).delete().lt('deleted_at', corte);
-      if (rt.error) throw rt.error;
-    }
-  } catch (e) { console.warn('autoLimpiezaPapelera: no se pudo vaciar la papelera hoy', e); }
-}
-
-// =================================================================
 // GESTIÓN DE USUARIOS (solo admin)
 // =================================================================
 var editingUsuarioId = null;
@@ -10285,9 +10066,8 @@ async function recalcularSaldoCuenta(tipo, cuentaId) {
   try {
     // Traer abonos activos de esta cuenta directamente de la BD (más seguro que usar el array en memoria)
     var campo = tipo === 'credito' ? 'credito_id' : 'apartado_id';
-    var rAb = await sb.from('abonos').select('monto').eq(campo, cuentaId).is('deleted_at', null);
-    if (rAb.error) throw rAb.error;
-    var sumaReal = redondear2((rAb.data || []).reduce(function(s, a){ return s + parseFloat(a.monto); }, 0));
+    var filas = await traerTodoBD('abonos', 'monto', function(q){ return q.eq(campo, cuentaId).eq('confirmado', true).is('deleted_at', null); });
+    var sumaReal = redondear2(filas.reduce(function(s, a){ return s + parseFloat(a.monto); }, 0));
 
     // Traer el total para decidir el estado
     var tabla = tipo === 'credito' ? 'creditos' : 'apartados';
@@ -10339,7 +10119,7 @@ async function recalcularSaldos() {
     var fallidos = [];
     var apartadosBD = await traerTodoBD('apartados', 'id,numero,monto_abonado,monto_total,estado', sinBorrar);
     var creditosBD = await traerTodoBD('creditos', 'id,numero,monto_pagado,monto_total,estado', sinBorrar);
-    var abonosBD = await traerTodoBD('abonos', 'id,monto,credito_id,apartado_id', sinBorrar);
+    var abonosBD = await traerTodoBD('abonos', 'id,monto,credito_id,apartado_id', function(q){ return sinBorrar(q).eq('confirmado', true); });
     var sumaAbonos = {};
     abonosBD.forEach(function(ab){
       var k = ab.credito_id || ab.apartado_id;
@@ -10443,7 +10223,7 @@ async function verificarCuadre() {
     var sinBorrar = function(q){ return q.is('deleted_at', null); };
     var creditos = await traerTodoBD('creditos', 'id,numero,cliente_id,estado,monto_total,monto_pagado,interes_acumulado,productos_descripcion', sinBorrar);
     var apartados = await traerTodoBD('apartados', 'id,numero,cliente_id,estado,monto_total,monto_abonado,interes_acumulado', sinBorrar);
-    var abonos = await traerTodoBD('abonos', 'id,credito_id,apartado_id,monto,fecha,metodo,referencia,created_at', sinBorrar);
+    var abonos = await traerTodoBD('abonos', 'id,credito_id,apartado_id,monto,fecha,metodo,referencia,created_at', function(q){ return sinBorrar(q).eq('confirmado', true); });
     var intereses = await traerTodoBD('intereses_aplicados', 'id,credito_id,apartado_id,monto_interes');
     var productos = await traerTodoBD('productos_apartado', 'id,apartado_id,cantidad,precio_unitario,subtotal');
 
@@ -10904,5 +10684,419 @@ window.addEventListener('focus', function(){
 checkSession();
 </script>
 
-</body>
-</html>
+<script>/* Usa el SDK real y un contrato solo disponible en la rama de prueba. */
+(function(){
+ if(!window.yumanaDestino || sb.supabaseUrl!==window.yumanaDestino) throw Error('Destino no permitido');
+ const rpc=async(func,args,signal)=>{
+  let q=sb.rpc(func,args);
+  if(signal) q=q.abortSignal(signal);
+  return await q;
+ };
+ let contrato=null;
+ const disponible=async(signal)=>{
+  if(contrato) return true;
+  const r=await rpc('yumana_estado_cobros',{},signal);
+  if(!r.error&&r.data==='yumana-cobros-v1'){contrato=true;return true;}
+  return false;
+ };
+ const respuesta=(status,body)=>({status,ok:status>=200&&status<300,json:async()=>body});
+ window.transporteYumana={
+  async operar(p,signal){
+   if(!(await disponible(signal))) return respuesta(503,{});
+   const r=await rpc(['perdonar_interes','restablecer_interes'].includes(p.clase)?'yumana_perdon_cobros':'yumana_operacion_cobros',{p},signal);
+   if(!r.error) return respuesta(200,{operacion:p.operacion,estado:'confirmada',resultado:r.data});
+   const code=r.error.code;
+   if(code==='Y0001')return respuesta(409,{operacion:p.operacion,estado:'pendiente_en_revision'});
+   if(code==='23505'&&['editar_cliente','crear_cliente'].includes(p.clase))return respuesta(422,{operacion:p.operacion,estado:'rechazada',mensaje:'Ya existe un cliente con esa cédula.'});
+   if(['42501','22023','Y0002','23514','23502','22008','22P02','23503'].includes(code))
+    return respuesta(422,{operacion:p.operacion,estado:'rechazada',mensaje:r.error.message});
+   return respuesta(503,{});
+  },
+  async saldo(tipo,cuenta,signal){
+   if(!(await disponible(signal))) return respuesta(503,{});
+   const r=await rpc('yumana_saldo_cobros',{p_tipo:tipo,p_cuenta:cuenta},signal);
+   if(r.error||r.data==null||!Number.isFinite(Number(r.data)))return respuesta(503,{});
+   return respuesta(200,{tipo,cuenta,centavos:Math.round(Number(r.data)*100)});
+  }
+ };
+})();
+</script><script>
+(function() {
+  if (!window.transporteYumana) throw new Error('Contrato de cobros no disponible');
+  const nombreDB='yumana-cobros-pendientes-v1', clave='pendiente';
+  let ocupada=false, hayPendiente=false, fotoEnCurso=false, fotoFallida=false, revisionFoto=0;
+  const apertura=new Promise((resolve,reject)=>{
+    const req=indexedDB.open(nombreDB,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('operaciones');
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+    req.onblocked=()=>reject(Error('Almacenamiento bloqueado'));
+  });
+  const barra = document.createElement('aside');
+  barra.style.cssText = 'position:fixed;z-index:100000;top:0;left:0;right:0;background:#29201a;color:#fff;padding:9px 12px;text-align:center;font:14px system-ui;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:4px;max-height:35vh;overflow:auto;overflow-wrap:anywhere';
+  barra.innerHTML = '<strong>Apartados y créditos</strong> <span id="pruebaEstado" role="status"></span> <button type="button" id="pruebaReintentar" hidden>Confirmar operación pendiente</button>';
+  document.body.append(barra);
+  const estado = barra.querySelector('#pruebaEstado');
+  const boton = barra.querySelector('button');
+  async function transaccion(modo,mutar){
+    const db=await apertura;
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('operaciones',modo), store=tx.objectStore('operaciones');
+      const req=store.get(clave);
+      let resultado;
+      req.onsuccess=()=>{resultado=req.result||null;mutar?.(store,resultado);};
+      tx.oncomplete=()=>resolve(resultado);
+      tx.onabort=()=>reject(tx.error||Error('No se pudo guardar la operación'));
+      tx.onerror=()=>reject(tx.error||Error('No se pudo leer la operación'));
+    });
+  }
+  const avisar=s=>{ estado.textContent=s; };
+  function ponerBoton(){ boton.hidden=!hayPendiente; boton.disabled=ocupada; barra.setAttribute('aria-busy',String(ocupada)); }
+  async function aplicar(datos){
+    if(ocupada) return;
+    ocupada=true; ponerBoton();
+    let p;
+    try {
+      const nuevo=datos?{...datos,operacion:crypto.randomUUID()}:null;
+      // Leer y reservar en una sola transacción: dos pestañas no pisan el pendiente.
+      const existente=await transaccion('readwrite',(store,anterior)=>{
+        if(nuevo&&!anterior) store.add(nuevo,clave);
+      });
+      if(existente&&datos){
+        hayPendiente=true; avisar('Hay una operación pendiente. Confírmala antes de registrar otra.');
+        ocupada=false; ponerBoton(); return;
+      }
+      p=existente||nuevo;
+      if(!p){hayPendiente=false;ocupada=false;ponerBoton();return;}
+      hayPendiente=true;
+    } catch (_) {
+      avisar('No se envió nada: no se pudo guardar el identificador en este navegador.');
+      ocupada=false;ponerBoton();return;
+    }
+    const cerrarPendiente=async()=>{
+      await transaccion('readwrite',(store,actual)=>{
+        if(actual?.operacion===p.operacion) store.delete(clave);
+      });
+      hayPendiente=!!await transaccion('readonly');
+    };
+    const controlador=new AbortController();
+    const espera=setTimeout(()=>controlador.abort(),window.transporteYumana?45000:3000);
+    ponerBoton();
+    avisar('Verificando operación…');
+    try {
+      const r = await window.transporteYumana.operar(p,controlador.signal);
+      const j = await r.json();
+      if (j.operacion !== p.operacion) throw Error('Respuesta inesperada');
+      if (r.status===409 && j.estado==='pendiente_en_revision') {
+        avisar('Operación pendiente de revisión. Usa la sesión que la inició; no registres otro pago.');
+        return;
+      }
+      if (r.status===422 && j.estado==='rechazada') {
+        await cerrarPendiente();
+        avisar('No se registró: '+j.mensaje);
+        return;
+      }
+      if (!r.ok || j.estado!=='confirmada') throw Error('No confirmado');
+      await cerrarPendiente();
+      if (p.clase==='abono'||p.clase==='editar') closeModal('mAbono');
+      if (['crear_cliente','editar_cliente'].includes(p.clase)) closeModal('mNewCli');
+      if (p.clase==='grupo') closeModal('mPagoCuenta');
+      if (p.clase==='alta'||p.clase==='editar_cuenta') closeModal(p.tipo==='credito'?'mNewCr':'mNewAp');
+      const mensajeMantenimiento={perdonar_interes:'Interés perdonado.',restablecer_interes:'Importe original restablecido.',archivar_cliente:'Cliente archivado.',restaurar_cliente:'Cliente restaurado.',crear_cliente:'Cliente creado.',entregar_producto:'Producto entregado.',revertir_entrega:'Entrega revertida.',cancelar_cuenta:'Cuenta cancelada.',restaurar_cuenta:'Cuenta restaurada.',editar_cliente:'Cliente actualizado.',editar:'Abono actualizado.',confirmar:'Abono confirmado.',anular:'Abono anulado.',restaurar:'Abono restaurado.',alta:'Cuenta y abono inicial verificados.',editar_cuenta:'Cuenta actualizada.',aprobar_cuenta:'Solicitud aprobada.',rechazar_cuenta:'Solicitud rechazada.'};
+      avisar(mensajeMantenimiento[p.clase]||(p.clase==='grupo' ? ('Pago confirmado · '+(j.resultado.reparto||j.resultado.abonos).length+' créditos') :
+        p.clase==='reversion' ? 'Interés revertido; quedó el historial.' :
+        p.clase==='interes' ? 'Interés confirmado.' : 'Abono confirmado.'));
+      try {
+        if (!(await loadData())) throw Error('No se actualizó pantalla');
+        if(p.clase==='crear_cliente' && (window._returnToCredito||window._returnToApartado)){
+          const credito=!!window._returnToCredito, campo=credito?'ncrCliente':'naCliente';
+          window._returnToCredito=false;window._returnToApartado=false;
+          cliSearchInit(campo,j.resultado.cliente);
+          if(credito)document.getElementById(campo).dispatchEvent(new Event('change'));
+          showModal(credito?'mNewCr':'mNewAp');
+        } else if(p.clase==='entregar_producto'){
+          const cuenta=APARTADOS.find(x=>x.id===p.cuenta), producto=PRODUCTOS.find(x=>x.id===p.producto);
+          if(currentApartadoId===p.cuenta)renderDetail();
+          if(cuenta && producto?.entregado && confirm('¿Imprimir la nota de entrega en la impresora térmica?'))
+            imprimirComprobanteEntrega(cuenta,CLIENTES.find(c=>c.id===cuenta.cliente_id),producto);
+        } else if(p.clase==='cancelar_cuenta'){currentCreditoId=null;currentApartadoId=null;showView(p.tipo==='credito'?'vCreditos':'vApartados');}
+        else if(p.clase==='rechazar_cuenta'){currentCreditoId=null;showView('vCreditos');}
+        else if (currentViewId==='vPapelera') renderPapelera();
+        else if (currentCreditoId) renderDetailCredito();
+        else if (currentApartadoId) renderDetail();
+        else if (currentClienteId) renderClienteDetalle(currentClienteId);
+      } catch (_) { avisar('Operación confirmada. La pantalla no se actualizó; recárgala, no registres otra vez.'); }
+    } catch (_) {
+      avisar('Todavía no sabemos si se guardó. Usa «Confirmar operación pendiente», no registres otro pago.');
+    } finally { clearTimeout(espera); ocupada=false; ponerBoton(); }
+  }
+  const campoMonto=document.getElementById('abMonto');
+  const completo=document.getElementById('abPagoCompleto');
+  const guia=document.getElementById('abSaldoGuia');
+  let contextoRevision=0, solicitudSaldo=null, edicionMonto=0, saldoElegido=null;
+  const normalId=x=>window.mantenimientoPrueba?String(x||''):Number(x);
+  const contextoAbono=()=>({tipo:abContext==='credito'?'credito':'apartado',
+    cuenta:normalId(abContext==='credito'?currentCreditoId:currentApartadoId)});
+  const dolares=c=>Math.trunc(c/100)+'.'+String(c%100).padStart(2,'0');
+  const centavos = id => {
+    const entrada=document.getElementById(id).value.trim();
+    if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(entrada)) return 0;
+    const [entero,fraccion='']=entrada.split('.');
+    const c=Number(entero)*100+Number(fraccion.padEnd(2,'0'));
+    return c>0&&c<=100000000?c:0;
+  };
+  campoMonto.addEventListener('input',()=>{ edicionMonto++; saldoElegido=null; });
+  function cancelarConsultaSaldo(){
+    contextoRevision++;
+    saldoElegido=null;
+    solicitudSaldo?.abort();
+    solicitudSaldo=null;
+    completo.disabled=false;
+    guia.textContent='';
+  }
+  completo.addEventListener('click',async()=>{
+    if(editingAbonoId||ocupada||solicitudSaldo) return;
+    const {tipo,cuenta}=contextoAbono();
+    if(window.mantenimientoPrueba ? !/^[0-9a-f-]{36}$/i.test(cuenta) : !Number.isSafeInteger(cuenta)||cuenta<=0) return;
+    const revision=contextoRevision, edicion=edicionMonto;
+    const controlador=new AbortController();
+    solicitudSaldo=controlador;
+    saldoElegido=null;
+    const timer=setTimeout(()=>controlador.abort(),window.transporteYumana?45000:3000);
+    completo.disabled=true;
+    guia.textContent='Consultando saldo…';
+    try {
+      const r=await window.transporteYumana.saldo(tipo,cuenta,controlador.signal);
+      if(!r.ok) throw Error('Saldo no disponible');
+      const j=await r.json();
+      const vigente=contextoAbono();
+      if(revision!==contextoRevision||edicion!==edicionMonto||vigente.cuenta!==cuenta||vigente.tipo!==tipo||
+          !document.getElementById('mAbono').classList.contains('show')) {
+        if(revision===contextoRevision) guia.textContent='';
+        return;
+      }
+      if(j.cuenta!==cuenta||j.tipo!==tipo||!Number.isSafeInteger(j.centavos)) throw Error('Saldo inválido');
+      if(j.centavos<=0){guia.textContent='No hay saldo pendiente.';return;}
+      if(j.centavos>100000000){guia.textContent='El saldo excede el límite de esta operación.'; return;}
+      campoMonto.value=dolares(j.centavos);
+      saldoElegido={tipo,cuenta,centavos:j.centavos};
+      guia.textContent='Saldo consultado: $'+dolares(j.centavos)+'. Revisa y pulsa Guardar.';
+    } catch (_) {
+      if(revision===contextoRevision) guia.textContent='No pude confirmar el saldo. Revisa la conexión y vuelve a pulsar Pago completo.';
+    } finally {
+      clearTimeout(timer);
+      if(solicitudSaldo===controlador){solicitudSaldo=null;completo.disabled=false;}
+    }
+  });
+  window.aplicarMantenimientoPrueba=aplicar;
+  window.pruebaAbono = function(){
+    if(solicitudSaldo) return avisar('Espera a que termine la consulta del saldo.');
+    if(fotoEnCurso) return avisar('Espera a que termine de cargar la foto del comprobante.');
+    if(fotoFallida) return avisar('La foto no se pudo leer. Elige otra o vuelve a abrir el formulario antes de guardar.');
+    if(editingAbonoId){
+      if(!window.mantenimientoPrueba) return avisar('La edición quedó fuera de esta prueba.');
+      return window.mantenimientoPrueba('editar',editingAbonoId,{
+        monto:centavos('abMonto')/100,fecha:document.getElementById('abFecha').value,metodo:selMetAbono,
+        referencia:document.getElementById('abRef').value.trim()||null,
+        cuenta_destino:['Zelle','Transferencia'].includes(selMetAbono)?document.getElementById('abCuenta').value.trim()||null:null,
+        notas:document.getElementById('abNotas').value.trim()||null, foto_comprobante:currentFotoBase64||null});
+    }
+    const monto=centavos('abMonto'),{tipo,cuenta}=contextoAbono();
+    const liquidar=saldoElegido?.tipo===tipo&&saldoElegido?.cuenta===cuenta&&saldoElegido?.centavos===monto;
+    if(!monto||!cuenta||!selMetAbono||!document.getElementById('abFecha').value) return avisar('Completa el monto, la fecha y el método.');
+    return aplicar({clase:'abono',cuenta,...(window.mantenimientoPrueba?{tipo}:{}),monto,liquidar,fecha:document.getElementById('abFecha').value,
+      metodo:selMetAbono,referencia:document.getElementById('abRef').value.trim()||null,
+      foto:currentFotoBase64||null,notas:document.getElementById('abNotas').value.trim()||null,
+      cuenta_destino:['Zelle','Transferencia'].includes(selMetAbono)?document.getElementById('abCuenta').value.trim()||null:null});
+  };
+  window.pruebaGrupo = function(){
+    const monto=centavos('pcMonto'), cliente=normalId(PC_CLIENTE);
+    const fecha=document.getElementById('pcFecha').value;
+    if(!monto||!cliente||!PC_METODO||!fecha) return avisar('Completa el monto, la fecha y el método.');
+    return aplicar({clase:'grupo',cliente,monto,fecha,metodo:PC_METODO,
+      referencia:document.getElementById('pcRef').value.trim()||null});
+  };
+  window.pruebaInteres = function(tipo,obj){
+    if(currentUserApp?.rol!=='admin') return avisar('Solo administrador.');
+    const periodo=INTERESES.filter(i=>String(i.credito_id||i.apartado_id)===String(obj.id)).length+1;
+    if(confirm('¿Aplicar el 10% del período '+periodo+' al saldo verificado?')) return aplicar({clase:'interes',cuenta:normalId(obj.id),periodo,...(window.mantenimientoPrueba?{tipo}:{})});
+  };
+  window.pruebaReversion = function(id){
+    if(currentUserApp?.rol!=='admin') return avisar('Solo administrador.');
+    const i=INTERESES.find(x=>x.id===id);
+    if(!i||!Number(i.monto_interes)) return avisar('No hay interés pendiente de revertir.');
+    if(confirm('¿Revertir este interés sin borrar su historial?')) return aplicar({clase:'reversion',cuenta:normalId(i.credito_id||i.apartado_id),revierte:id,...(window.mantenimientoPrueba?{tipo:i.credito_id?'credito':'apartado'}:{})});
+  };
+  boton.addEventListener('click',()=>aplicar());
+  ponerBoton();
+  transaccion('readonly').then(p=>{
+    hayPendiente=!!p; ponerBoton();
+    if(p) avisar('Hay una operación pendiente. Confírmala antes de registrar otra.');
+  },()=>avisar('El navegador no pudo abrir el almacenamiento de pruebas.'));
+  const abrirOriginal=window.openAbono, editarOriginal=window.openEditAbono, clearOriginal=window.clearFoto;
+  function reiniciarFoto(){ revisionFoto++; fotoEnCurso=false; fotoFallida=false; }
+  window.openAbono=function(...args){reiniciarFoto();cancelarConsultaSaldo();completo.hidden=false;return abrirOriginal.apply(this,args);};
+  window.openEditAbono=function(...args){reiniciarFoto();cancelarConsultaSaldo();completo.hidden=true;return editarOriginal.apply(this,args);};
+  window.clearFoto=function(...args){reiniciarFoto();return clearOriginal.apply(this,args);};
+  window.compressImage=function(file,mostrar){
+    const revision=++revisionFoto;
+    fotoEnCurso=true;fotoFallida=false;currentFotoBase64=null;
+    const rechazar=()=>{
+      if(revision!==revisionFoto) return;
+      fotoEnCurso=false;fotoFallida=true;avisar('La foto no se pudo leer. Elige otra.');
+    };
+    if(!file||file.size>10*1024*1024) return rechazar();
+    const entrada=new FileReader();
+    entrada.onerror=rechazar;
+    entrada.onload=()=>{
+      const img=new Image();img.onerror=rechazar;
+      img.onload=()=>{
+        if(revision!==revisionFoto) return;
+        try {
+          const ratio=Math.min(1,800/Math.max(img.naturalWidth,img.naturalHeight));
+          const c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(img.naturalWidth*ratio));
+          c.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          const foto=c.toDataURL('image/jpeg',0.7);
+          if(!foto.startsWith('data:image/jpeg;base64,')||foto.length>600000) return rechazar();
+          fotoEnCurso=false; mostrar(foto);
+        } catch(_) {rechazar();}
+      };
+      img.src=entrada.result;
+    };
+    entrada.readAsDataURL(file);
+  };
+})();
+</script><script>
+(function(){
+ if(!window.transporteYumana) throw Error('Contrato de cobros no disponible');
+ const avisar=s=>{document.getElementById('pruebaEstado').textContent=s;};
+ const autorizado=accion=>accion==='confirmar'?['admin','cajera'].includes(currentUserApp?.rol):currentUserApp?.rol==='admin';
+ const confirmar=(accion,ab)=>{
+  if(accion==='confirmar') return confirm('¿Confirmar el abono de '+fmt(ab.monto)+'? Se aplicará al saldo pendiente.');
+  if(accion==='anular') return confirm(ab.grupo_pago?'¿Anular el pago completo y todas sus partes?':'¿Anular el abono? Quedará en la papelera.');
+  return confirm(ab.grupo_pago?'¿Restaurar todas las partes de este pago?':'¿Restaurar el abono? Se verificará el saldo.');
+ };
+ let abierta=null;
+ const editarOriginal=window.openEditAbono;
+ window.openEditAbono=function(id){
+  abierta={id,version:ABONOS_ALL.find(x=>x.id===id)?.version_cobros};
+  return editarOriginal(id);
+ };
+ window.mantenimientoPrueba=function(accion,id,datos={}){
+  if(!autorizado(accion)) return avisar('Este perfil no puede realizar la operación.');
+  const ab=ABONOS_ALL.find(x=>x.id===id);
+  const version=accion==='editar'?(abierta?.id===id?abierta.version:null):ab?.version_cobros;
+  if(!ab||!version) return avisar('No se pudo confirmar la versión del abono. Refresca antes de continuar.');
+  if(accion==='editar'&&(!datos.monto||!datos.fecha||!datos.metodo)) return avisar('Completa monto, fecha y método.');
+  if(accion!=='editar'&&!confirmar(accion,ab)) return;
+  return window.aplicarMantenimientoPrueba({clase:accion,id,version,datos});
+ };
+ window.altaPrueba=(tipo,cuenta,lineas,inicial,prefijo)=>{
+  const f=id=>document.getElementById(prefijo+id).value.trim()||null;
+  const detalle=lineas.map(p=>({descripcion:p.descripcion,marca:p.marca||null,
+   cantidad:Number(p.cantidad||1),precio:Number(p.precio),producto_id:p.producto_id||null}));
+  return window.aplicarMantenimientoPrueba({clase:'alta',tipo,cuenta,lineas:detalle,inicial,pago:{
+   metodo:selMetInicial||null,referencia:f('AbRef'),
+   cuenta_destino:['Zelle','Transferencia'].includes(selMetInicial)?f('AbCuenta'):null}});
+ };
+ window.deleteAbono=id=>window.mantenimientoPrueba('anular',id);
+ const restaurarOriginal=window.restaurarItem;
+ window.restaurarItem=(tipo,id)=>tipo==='abono'?window.mantenimientoPrueba('restaurar',id):restaurarOriginal(tipo,id);
+ function mostrarPendientes(tipo,id){
+  if(!autorizado('confirmar')) return;
+  const filas=ABONOS.filter(a=>a.confirmado!==true && !a.grupo_pago && !a.deleted_at && (tipo==='credito'?a.credito_id:a.apartado_id)===id);
+  if(!filas.length) return;
+  const box=document.createElement('section');box.className='card';
+  const title=document.createElement('h3');title.textContent='Abonos por confirmar';box.append(title);
+  for(const ab of filas){
+   const b=document.createElement('button');b.className='btn btn-ghost';b.type='button';b.dataset.confirmarAbono=ab.id;
+   b.textContent='Confirmar '+fmt(ab.monto)+' · '+fmtDate(ab.fecha);
+   b.addEventListener('click',()=>window.mantenimientoPrueba('confirmar',ab.id));
+   box.append(b);
+  }
+  document.getElementById('detailContent').append(box);
+ }
+ const creditoOriginal=window.renderDetailCredito, apartadoOriginal=window.renderDetail;
+ window.renderDetailCredito=function(...a){const r=creditoOriginal.apply(this,a);mostrarPendientes('credito',currentCreditoId);return r;};
+ window.renderDetail=function(...a){const r=apartadoOriginal.apply(this,a);mostrarPendientes('apartado',currentApartadoId);return r;};
+})();
+</script><script>(function(){
+ if(!window.transporteYumana) throw Error('Contrato de cobros no disponible');
+ const informar=m=>{document.getElementById('pruebaEstado').textContent=m;};
+ let editando=null;
+ for(const [tipo,fn] of [['credito','openEditCredito'],['apartado','openEditApartado']]){
+  const original=window[fn];
+  window[fn]=function(id){
+   const o=(tipo==='credito'?CREDITOS:APARTADOS).find(x=>x.id===id);
+   editando={tipo,id,version:o?.version_cobros};
+   return original(id);
+  };
+ }
+ let clienteAbierto=null;
+ const editarCliente=window.openEditCliente;
+ window.openEditCliente=function(id){
+  clienteAbierto={id,version:CLIENTES.find(x=>x.id===id)?.version_cobros};
+  return editarCliente(id);
+ };
+ window.guardarClienteRama=(id,datos)=>{
+  if(clienteAbierto?.id!==id||!clienteAbierto.version)return informar('Vuelve a abrir la ficha.');
+  const {ciudad,email,...campos}=datos;
+  return window.aplicarMantenimientoPrueba({clase:'editar_cliente',id,version:clienteAbierto.version,datos:campos});
+ };
+ window.crearClienteRama=datos=>{
+  const {ciudad,email,...campos}=datos;
+  return window.aplicarMantenimientoPrueba({clase:'crear_cliente',datos:campos});
+ };
+ window.entregaRama=(clase,cuenta,p,motivo)=>{
+  if(!cuenta.version_cobros)return informar('Recarga el apartado para verificar el producto.');
+  return window.aplicarMantenimientoPrueba({clase,cuenta:cuenta.id,producto:p.id,version:cuenta.version_cobros,motivo});
+ };
+ // Estas acciones antiguas escribían directamente; evitar auditorías de acciones fallidas.
+ function archivoCliente(id,clase){
+  const ficha=CLIENTES_ALL.find(x=>x.id===id);
+  if(currentUserApp?.rol!=='admin'||!ficha?.version_cobros)return informar('Se requiere administración y una ficha actualizada.');
+  confirmAction(clase==='archivar_cliente'?'¿Archivar cliente?':'¿Restaurar cliente?', 'Se conserva su historial.', ficha.nombre,
+   ()=>window.aplicarMantenimientoPrueba({clase,id,version:ficha.version_cobros}));
+ }
+ window.deleteCliente=id=>archivoCliente(id,'archivar_cliente');
+ function ajustarInteres(id,clase){
+  const cargo=INTERESES.find(x=>x.id===id);
+  if(!cargo||currentUserApp?.rol!=='admin')return informar('Se requiere administración.');
+  const tipo=cargo.credito_id?'credito':'apartado',cuenta=(tipo==='credito'?CREDITOS:APARTADOS).find(x=>x.id===(cargo.credito_id||cargo.apartado_id));
+  if(!cuenta?.version_cobros)return informar('Actualiza la cuenta.');
+  confirmAction(clase==='perdonar_interes'?'¿Perdonar el cargo de '+fmt(cargo.monto_interes)+'?':'¿Restablecer el cargo original?',
+   'Se conserva el principal y queda constancia del ajuste.', 'Cuenta #'+cuenta.numero,
+   ()=>window.aplicarMantenimientoPrueba({clase,tipo,cuenta:cuenta.id,interes:id,version:cuenta.version_cobros}));
+ }
+ window.perdonarInteres=id=>ajustarInteres(id,'perdonar_interes');
+ window.restaurarInteres=id=>ajustarInteres(id,'restablecer_interes');
+ window.recalcularSaldos=()=>informar('La revisión de saldos se realiza sin reescribir cuentas en lote.');
+ const restaurar=window.restaurarItem;
+ function mover(tipo,id,clase){
+  const cuenta=(tipo==='credito'?CREDITOS_ALL:APARTADOS_ALL).find(c=>c.id===id);
+  if(!cuenta?.version_cobros)return informar('Refresca la cuenta.');
+  if(currentUserApp?.rol!=='admin')return informar('Se requiere administrador.');
+  const verbo=clase==='cancelar_cuenta'?'Cancelar':'Restaurar';
+  confirmAction('¿'+verbo+' la cuenta?', 'Se conservan los abonos, intereses y reservas.',
+   tipo+' #'+cuenta.numero,()=>window.aplicarMantenimientoPrueba({clase,tipo,id,version:cuenta.version_cobros,datos:{},lineas:[]}));
+ }
+ window.deleteCredito=id=>mover('credito',id,'cancelar_cuenta');
+ window.deleteApartado=id=>mover('apartado',id,'cancelar_cuenta');
+ window.restaurarItem=(tipo,id)=>{
+  if(tipo==='cliente')return archivoCliente(id,'restaurar_cliente');
+  return ['credito','apartado'].includes(tipo)?mover(tipo,id,'restaurar_cuenta'):restaurar(tipo,id);
+ };
+ window.editarCuentaRama=(tipo,id,datos,lineas)=>{
+  if(editando?.tipo!==tipo||editando?.id!==id||!editando.version) return informar('Abre la edición otra vez para verificar la cuenta.');
+  return window.aplicarMantenimientoPrueba({clase:'editar_cuenta',tipo,id,version:editando.version,datos,
+   lineas:lineas.map(p=>({id:p.id||null,descripcion:p.descripcion,marca:p.marca||null,cantidad:Number(p.cantidad||1),
+    precio:Number(p.precio),producto_id:p.producto_id||null}))});
+ };
+ window.resolverSolicitudRama=(clase,cr)=>{
+  if(!cr?.version_cobros) return informar('Refresca la solicitud antes de continuar.');
+  return window.aplicarMantenimientoPrueba({clase,tipo:'credito',id:cr.id,version:cr.version_cobros,datos:{},lineas:[]});
+ };
+})();
+</script></body></html>
