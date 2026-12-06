@@ -2777,65 +2777,46 @@ document.addEventListener('click', function(e){
 async function loadData() {
   log('Cargando datos...');
   try {
-    // Trae TODOS los registros de una tabla paginando de a 1000 (Supabase corta en 1000 por defecto).
-    async function traerTodo(tabla, orderCol, asc) {
-      var todos = [];
-      var desde = 0;
-      var tam = 1000;
-      while (true) {
-        var q = sb.from(tabla).select('*');
-        if (orderCol) q = q.order(orderCol, {ascending: !!asc});
-        var r = await q.range(desde, desde + tam - 1);
-        if (r.error) throw r.error;
-        var lote = r.data || [];
-        todos = todos.concat(lote);
-        if (lote.length < tam) break; // último lote
-        desde += tam;
-      }
-      return todos;
-    }
-
-    // Clientes también paginado: ya van ~740 y al pasar de 1000 se "perderían" en silencio.
-    // Se pagina por id (único) y se ordena por nombre aquí, para que ningún cliente se repita o se salte entre páginas.
-    var r1 = { data: (await traerTodoBD('clientes')).sort(function(a, b){ return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'); }) };
-    // Paginado por id (único): paginar por fecha/created_at puede saltar o repetir filas entre páginas.
-    // El orden que usan las pantallas se aplica aquí en memoria.
+    // Las lecturas son independientes: arrancarlas juntas evita sumar la latencia
+    // de cada tabla. Cada tabla conserva su propia paginación estable por id.
     var desc = function(campo){ return function(a, b){ var x = String(a[campo] || ''), y = String(b[campo] || ''); return x < y ? 1 : x > y ? -1 : 0; }; };
-    var r2 = { data: (await traerTodoBD('apartados')).sort(desc('created_at')) };
-    var r3 = { data: (await traerTodoBD('abonos')).sort(desc('fecha')) };
-    var r4 = { data: await traerTodoBD('productos_apartado') };
-    var r5 = { data: (await traerTodoBD('creditos')).sort(desc('created_at')) };
-    var r6 = { data: (await traerTodoBD('intereses_aplicados')).sort(desc('fecha')) };
-    var r7 = await sb.from('usuarios_app').select('*');
-    // La auditoría (miles de filas) solo se carga al abrir la pestaña Auditoría (ver cargarAuditoria).
-    // Aquí solo se traen los ids de abonos editados, para la marca "editado" en cada pago.
-    var r8 = { data: HISTORIAL_AUDIT };
-    try {
-      var edits = await traerTodoBD('historial_auditoria', 'id,entidad_id', function(q){ return q.eq('entidad', 'abono').eq('accion', 'editar'); });
-      ABONOS_EDITADOS = {};
-      edits.forEach(function(h){ if (h.entidad_id) ABONOS_EDITADOS[h.entidad_id] = true; });
-    } catch (e) { console.warn('abonos editados', e); }
-    var r9 = await sb.from('config_app').select('*');
-    CLIENTES_ALL = r1.data || [];
-    APARTADOS_ALL = r2.data || [];
-    ABONOS_ALL = r3.data || [];
-    var CREDITOS_RAW = r5.data || [];
+    var resultados = await Promise.all([
+      traerTodoBD('clientes'),
+      traerTodoBD('apartados'),
+      traerTodoBD('abonos'),
+      traerTodoBD('productos_apartado'),
+      traerTodoBD('creditos'),
+      traerTodoBD('intereses_aplicados'),
+      sb.from('usuarios_app').select('*'),
+      // Solo la marca de abonos editados; la auditoría completa se carga en su pestaña.
+      traerTodoBD('historial_auditoria', 'id,entidad_id', function(q){
+        return q.eq('entidad', 'abono').eq('accion', 'editar');
+      }).catch(function(e){ console.warn('abonos editados', e); return null; }),
+      sb.from('config_app').select('*'),
+      Promise.resolve(sb.rpc('cli_calificaciones')).catch(function(error){ return {error: error}; })
+    ]);
+    CLIENTES_ALL = resultados[0].sort(function(a, b){ return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'); });
+    APARTADOS_ALL = resultados[1].sort(desc('created_at'));
+    ABONOS_ALL = resultados[2].sort(desc('fecha'));
+    CREDITOS_ALL = resultados[4].sort(desc('created_at'));
 
-    // Separar: vista normal (no eliminados) vs papelera
+    // Separar: vista normal (no eliminados) vs papelera.
     CLIENTES = CLIENTES_ALL.filter(function(x){return !x.deleted_at;});
     APARTADOS = APARTADOS_ALL.filter(function(x){return !x.deleted_at;});
     ABONOS = ABONOS_ALL.filter(function(x){return !x.deleted_at;});
-    CREDITOS = CREDITOS_RAW.filter(function(x){return !x.deleted_at;});
-    CREDITOS_ALL = CREDITOS_RAW;
-    PRODUCTOS = r4.data || [];
-    INTERESES = r6.data || [];
-    USUARIOS_APP = r7.data || [];
-    HISTORIAL_AUDIT = r8.data || [];
+    CREDITOS = CREDITOS_ALL.filter(function(x){return !x.deleted_at;});
+    PRODUCTOS = resultados[3];
+    INTERESES = resultados[5].sort(desc('fecha'));
+    USUARIOS_APP = resultados[6].data || [];
+    if (resultados[7]) {
+      ABONOS_EDITADOS = {};
+      resultados[7].forEach(function(h){ if (h.entidad_id) ABONOS_EDITADOS[h.entidad_id] = true; });
+    }
     CONFIG_APP = {};
-    (r9.data || []).forEach(function(row){ CONFIG_APP[row.clave] = row.valor; });
-    // Calificación de clientes: si falla, la app sigue igual y las letras salen "–"
+    (resultados[8].data || []).forEach(function(row){ CONFIG_APP[row.clave] = row.valor; });
+    // Calificación de clientes: si falla, la app sigue igual y las letras salen "–".
     try {
-      var rc = await sb.rpc('cli_calificaciones');
+      var rc = resultados[9];
       if (rc.error) throw rc.error;
       var mapaCalif = {};
       ((rc.data && rc.data.clientes) || []).forEach(function(x){
