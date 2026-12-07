@@ -9772,6 +9772,7 @@ function renderEstadisticas() {
     return h + '</div>';
   }
 
+  html += '<div id="rankingCreditoHistorico">Cargando Top 10 de crédito…</div>';
   // Mejores pagadores
   html += tablaRanking('Clientes que más han pagado (' + etiquetaRango + ')',
     topPagadores.map(function(d){ return {nombre: d.cliente.nombre, valor: fmt(d.total), color:'#2ecc71'}; }));
@@ -9790,6 +9791,19 @@ function renderEstadisticas() {
   }
 
   document.getElementById('statsContent').innerHTML = html;
+  var panelRanking = document.getElementById('rankingCreditoHistorico');
+  sb.rpc('est_detal', { p_desde: hoy, p_hasta: hoy }).then(function(r) {
+    if (!panelRanking.isConnected) return;
+    if (r.error || !r.data || !Array.isArray(r.data.top_creditos)) throw Error();
+    var filas = r.data.top_creditos.map(function(c) {
+      return { nombre: escHtml(c.nombre), valor: escHtml(c.letra) + ' · ' + Number(c.puntaje) + '/100' };
+    });
+    panelRanking.innerHTML = filas.length ? tablaRanking('Top 10 por calificación de crédito · Histórico', filas)
+      : '<p>Top 10 de crédito: todavía no hay clientes con calificación.</p>';
+  }).catch(function() {
+    panelRanking.textContent = 'No se pudo cargar el Top 10 de crédito.';
+  });
+
 
   // Listener botón editar meta
   var btnMeta = document.getElementById('btnEditMeta');
