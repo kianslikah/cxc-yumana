@@ -19,13 +19,13 @@
 :root, [data-theme="dark"]{
   --bg:#0b0b12; --bg-grad1:#12121e; --bg-grad2:#0a0a10;
   --surface:#15151f; --surface-2:#1d1d2b; --surface-3:#22222f;
-  --border:#2c2c40; --border-soft:#232331; --gold:#c9a24c; --gold-bright:#e8cd83; --gold-dim:#8c7536;
+  --border:#2c2c40; --border-soft:#232331; --gold:#c9a24c; --gold-bright:#e8cd83; --gold-dim:#586da6;
   --text:#ece6d8; --text-2:#b8b2a6; --muted:#6f6f82;
   --green:#2ec27a; --green-soft:#7fe6a8;
   --red:#e85d4c; --red-soft:#ff9485;
   --orange:#f0a838; --blue:#4ba3e0; --purple:#a872e8;
   --shadow:0 8px 32px rgba(0,0,0,0.45); --shadow-sm:0 2px 12px rgba(0,0,0,0.3);
-  --glow:0 0 0 1px rgba(201,162,76,0.15), 0 4px 24px rgba(201,162,76,0.08);
+  --glow:0 0 0 1px rgba(var(--tinta-rgb),0.15), 0 4px 24px rgba(var(--tinta-rgb),0.08);
 }
 [data-theme="light"]{
   --bg:#f4f2ec; --bg-grad1:#faf8f2; --bg-grad2:#eeebe2;
@@ -125,7 +125,7 @@ html,body{
 }
 .user-chip .av{
   width:30px; height:30px; border-radius:50%;
-  background:linear-gradient(135deg, var(--gold), #8c7536);
+  background:linear-gradient(135deg, var(--gold), #586da6);
   color:#0a0a14; font-weight:700;
   display:flex; align-items:center; justify-content:center;
   font-size:13px;
@@ -316,7 +316,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
   background:var(--surface); border:1px solid var(--border);
   border-radius:10px; padding:16px 18px; position:relative; overflow:hidden;
 }
-.stat-card.highlight{border-color:var(--gold); background:linear-gradient(135deg, rgba(201,168,76,0.05), var(--surface));}
+.stat-card.highlight{border-color:var(--gold); background:linear-gradient(135deg, rgba(var(--tinta-rgb),0.05), var(--surface));}
 .stat-card .l{font-size:10px; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase; margin-bottom:6px;}
 .stat-card .v{font-size:26px; font-weight:800; color:var(--text);}
 .stat-card .v.gold{color:var(--gold);}
@@ -349,7 +349,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 .top-deudor:nth-child(3) .rank{background:linear-gradient(135deg, #cd7f32, #8b4513); color:#0a0a14;}
 .top-deudor .av{
   width:32px; height:32px; border-radius:50%;
-  background:linear-gradient(135deg, var(--gold), #8c7536);
+  background:linear-gradient(135deg, var(--gold), #586da6);
   color:#0a0a14; font-weight:700; font-size:12px;
   display:flex; align-items:center; justify-content:center;
 }
@@ -879,7 +879,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 .cob-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px;}
 .cob-kpi{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 8px; text-align:center; cursor:pointer; transition:border-color .15s;}
 .cob-kpi:hover{border-color:var(--gold-dim);}
-.cob-kpi.active{border-color:var(--gold); background:rgba(212,162,78,0.08);}
+.cob-kpi.active{border-color:var(--gold); background:rgba(var(--tinta-rgb),0.08);}
 .cob-kpi .l{font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); font-weight:600;}
 .cob-kpi .v{font-size:17px; font-weight:800; margin-top:2px;}
 .cob-kpi .n{font-size:11px; color:var(--muted);}
@@ -909,7 +909,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 }
 .cliente-row .av{
   width:38px; height:38px; border-radius:50%;
-  background:linear-gradient(135deg, var(--gold), #8c7536);
+  background:linear-gradient(135deg, var(--gold), #586da6);
   color:#0a0a14; font-weight:700;
   display:flex; align-items:center; justify-content:center;
   font-size:14px;
@@ -923,7 +923,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 /* Calificación del cliente (cli_calificaciones / cli_calificacion de la base): un color por letra,
    el mismo para la letra, la etiqueta y el borde de la tarjeta */
 .nota-A{--nc:var(--green-soft); --nf:rgba(46,194,122,0.15);}
-.nota-B{--nc:var(--gold); --nf:rgba(201,162,76,0.15);}
+.nota-B{--nc:var(--gold); --nf:rgba(var(--tinta-rgb),0.15);}
 .nota-C{--nc:var(--orange); --nf:rgba(240,168,56,0.16);}
 .nota-D{--nc:var(--red-soft); --nf:rgba(232,93,76,0.14);}
 .nota-E{--nc:var(--red); --nf:rgba(232,93,76,0.24);}
@@ -998,7 +998,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
   color:var(--text); font-size:10px; cursor:pointer;
   font-family:inherit; font-weight:600;
 }
-.met-btn.active{background:rgba(201,168,76,0.15); border-color:var(--gold); color:var(--gold);}
+.met-btn.active{background:rgba(var(--tinta-rgb),0.15); border-color:var(--gold); color:var(--gold);}
 
 .modal-actions{display:flex; gap:8px; margin-top:14px;}
 .modal-actions .btn{flex:1; justify-content:center;}
@@ -1012,7 +1012,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 }
 .detail-banner .av-big{
   width:54px; height:54px; border-radius:50%;
-  background:linear-gradient(135deg, var(--gold), #8c7536);
+  background:linear-gradient(135deg, var(--gold), #586da6);
   color:#0a0a14; font-weight:700; font-size:22px;
   display:flex; align-items:center; justify-content:center;
   flex-shrink:0;
@@ -1122,7 +1122,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 .modal.cliente-grande .btn { font-size: 15px; padding: 12px 18px; min-height: 46px; }
 
 /* Botones de vendedor (Kinan / Fayssal) */
-.vend-btn.active { background: rgba(201,168,76,0.15) !important; border-color: var(--gold) !important; color: var(--gold) !important; }
+.vend-btn.active { background: rgba(var(--tinta-rgb),0.15) !important; border-color: var(--gold) !important; color: var(--gold) !important; }
 
 /* Buscador de cliente custom (reemplaza al <select> que en Android se ve enorme) */
 .cli-search-box { position: relative; }
@@ -1135,7 +1135,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 .cli-search-input:focus { outline: none; border-color: var(--gold); }
 .cli-search-selected {
   margin-top: 8px; padding: 10px 12px;
-  background: rgba(201,168,76,0.12); border: 1px solid var(--gold);
+  background: rgba(var(--tinta-rgb),0.12); border: 1px solid var(--gold);
   border-radius: 8px; color: var(--gold); font-weight: 600;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
@@ -1155,7 +1155,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 }
 .cli-search-list .cli-item:last-child { border-bottom: none; }
 .cli-search-list .cli-item:hover, .cli-search-list .cli-item.hover {
-  background: rgba(201,168,76,0.15);
+  background: rgba(var(--tinta-rgb),0.15);
 }
 .cli-search-list .cli-item .ced {
   display: block; font-size: 11px; color: var(--muted); margin-top: 2px;
@@ -1168,6 +1168,38 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
   #avisoOperacion strong { display:none; }
   #avisoOperacion:has(#pruebaEstado:empty):has(button[hidden]) { display:none !important; }
 }
+</style>
+<style>
+body[data-theme="light"]{--bg:#f0f3fa;--bg-grad1:#e6ecfc;--bg-grad2:#f4f6fc;--surface:#fff;--surface-2:#f2f5fc;--surface-3:#e5ebfa;--border:#cbd4e8;--border-soft:#dee4f1;--gold:#314b94;--gold-bright:#435fae;--gold-dim:#7185b6;--text:#182344;--text-2:#415170;--muted:#596985}
+body[data-theme="dark"]{--bg:#10192b;--bg-grad1:#192743;--bg-grad2:#101829;--surface:#1a263e;--surface-2:#202e49;--surface-3:#293957;--border:#3a4a69;--border-soft:#2d3c58;--gold:#b0c3ff;--gold-bright:#cbd7ff;--gold-dim:#869bda;--text:#eef2ff;--text-2:#c0cce1;--muted:#a4b3cf}
+.tab.active,.met-btn.active,.bs-switch[aria-expanded=true]{background:var(--surface-3)!important;color:var(--gold)!important;border-color:var(--gold)!important}
+.btn-primary,.btn-primary-big{background:var(--gold)!important;color:var(--surface)!important}
+.cliente-row .av,#vClienteDetalle .av-big{display:none}
+#vClientes .cliente-row{grid-template-columns:minmax(0,1fr) auto auto}
+.bs-options{grid-column:1/-1;background:var(--surface-2);border-radius:9px;padding:8px;display:flex;flex-wrap:wrap;gap:5px}
+.bs-options[hidden]{display:none}
+.bs-options small{width:100%;font-size:12px;color:var(--text-2)}
+.bs-options button{flex:1}
+.app-brand small{color:var(--gold)}
+body[data-theme=light]{--tinta-rgb:49,75,148;--green:#166746;--green-soft:#166746;--orange:#8a4a05;--red:#aa3242;--red-soft:#aa3242}
+body[data-theme=dark]{--tinta-rgb:176,195,255;--green:#86dcb2;--green-soft:#86dcb2;--orange:#f3bd72;--red:#ff9ba4;--red-soft:#ff9ba4}
+body[data-theme] #appLogo,body[data-theme] #loginLogo{filter:brightness(0) saturate(100%) invert(27%) sepia(36%) saturate(1700%) hue-rotate(191deg) brightness(87%)}
+body[data-theme=dark] #appLogo,body[data-theme=dark] #loginLogo{filter:brightness(0) invert(95%)}
+body[data-theme] .met-badge,.user-chip .av{color:var(--gold);background:var(--surface-3)}
+body[data-theme] .btn-primary,body[data-theme] #btnSaveAb,body[data-theme] #btnNewCrDash,body[data-theme] #btnNewApDash{background:var(--gold)!important;color:var(--surface)!important;border-color:var(--gold)!important}
+.screen-header h1,.detail-banner h2,.sec-title,.modal h2,.screen-header h1 em,.modal h2 em,.sec-title em{color:var(--text)}
+.stat-card.highlight{background:var(--surface);border-color:var(--border)}
+body[data-theme] .toast.s{color:var(--green);background:var(--surface)}
+body[data-theme] .toast.i{color:var(--gold);background:var(--surface)}
+body[data-theme] .tag-vencido{color:var(--red)}
+body[data-theme] .tag-porvencer{color:var(--orange)}
+body[data-theme=dark]{color-scheme:dark;--bg:#18191c;--bg-grad1:#1c1d20;--bg-grad2:#18191c;--surface:#232529;--surface-2:#202124;--surface-3:#303237;--border:#45474d;--border-soft:#37393e;--text:#f1f1ef;--text-2:#d1d0ce;--muted:#aaa9a7;--gold:#a9bfff;--gold-bright:#bfd0ff;--gold-dim:#7784a5;--glow:none}
+body[data-theme=dark] :is(.saldo .v,.app-brand small,.sec-title em,.stat-card .value,.met-badge){color:var(--text)}
+body[data-theme=dark] :is(.detail-banner,.stat-card.highlight){border-color:var(--border)!important;background:var(--surface)}
+body[data-theme=dark] :is(#btnAbCr,#btnAbonarCr,#btnAbCrDetail,#btnSaveAb){background:var(--gold)!important;color:var(--bg)!important}
+#btnOpenAb,#btnOpenAbCr{background:var(--gold);color:var(--surface)}
+.bs-options[hidden],.met-btn[hidden]{display:none!important}
+.bs-switch{font:inherit;cursor:pointer;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:9px;color:var(--text)}
 </style>
 </head>
 <body data-theme="dark">
@@ -1527,7 +1559,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
       <button type="button" id="bpCerrar" style="flex-shrink:0;background:transparent;border:1px solid var(--border,#2a3344);color:var(--text,#e8ecf1);border-radius:10px;padding:0 14px;height:46px;font-size:14px;font-family:inherit;cursor:pointer;">Cerrar</button>
     </div>
     <div id="bpManualWrap" style="display:none;margin-top:10px;">
-      <button type="button" id="bpUsarManual" style="width:100%;background:rgba(212,162,78,0.12);border:1px dashed var(--gold,#c9a24c);color:var(--gold,#c9a24c);border-radius:10px;padding:12px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;">＋ Usar "<span id="bpManualTxt"></span>" (producto nuevo)</button>
+      <button type="button" id="bpUsarManual" style="width:100%;background:rgba(var(--tinta-rgb),0.12);border:1px dashed var(--gold,#c9a24c);color:var(--gold,#c9a24c);border-radius:10px;padding:12px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;">＋ Usar "<span id="bpManualTxt"></span>" (producto nuevo)</button>
     </div>
   </div>
   <div id="bpResultados" style="flex:1;overflow-y:auto;padding:8px 12px;-webkit-overflow-scrolling:touch;"></div>
@@ -1551,14 +1583,9 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
     </div>
     <div class="fg">
       <label>Método de pago *</label>
-      <div class="metodos-grid" id="pcMetodos">
-        <button type="button" class="met-btn" data-m="Efectivo USD">Efectivo USD</button>
-        <button type="button" class="met-btn" data-m="Zelle">Zelle</button>
-        <button type="button" class="met-btn" data-m="USDT">USDT</button>
-        <button type="button" class="met-btn" data-m="Transferencia">Transferencia</button>
-        <button type="button" class="met-btn" data-m="Bolivares">Bolívares</button>
-        <button type="button" class="met-btn" data-m="Pago Movil">Pago Móvil</button>
-      </div>
+      <div class="metodos-grid" id="pcMetodos"><button type="button" class="met-btn" data-m="Efectivo USD">Efectivo USD</button>
+<button type="button" class="met-btn" data-m="Zelle">Zelle</button>
+<button type="button" class="met-btn" data-m="USDT">USDT</button><button type="button" class="bs-switch" aria-expanded="false" aria-controls="pcMetodosBs">Bolívares</button><div class="bs-options" id="pcMetodosBs" hidden><small>¿Cómo pagó en bolívares?</small><button type="button" class="met-btn" data-m="Pago Movil">Pago Móvil</button><button type="button" class="met-btn" data-m="Punto">Punto</button><button type="button" class="met-btn" data-m="Transferencia">Transferencia</button></div></div>
     </div>
     <div class="fg">
       <label>Referencia / Nº operación (opcional)</label>
@@ -1711,14 +1738,9 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
     </div>
     <div class="fg" id="naMetWrap" style="display:none;">
       <label>Método del abono inicial</label>
-      <div class="metodos-grid" id="naMetGrid">
-        <button type="button" class="met-btn" data-m="Efectivo USD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Efectivo</button>
-        <button type="button" class="met-btn" data-m="Zelle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Zelle</button>
-        <button type="button" class="met-btn" data-m="USDT"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg> USDT</button>
-        <button type="button" class="met-btn" data-m="Transferencia"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg> Transfer</button>
-        <button type="button" class="met-btn" data-m="Pago Movil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> P.Móvil</button>
-        <button type="button" class="met-btn" data-m="Bolivares"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Bs.</button>
-      </div>
+      <div class="metodos-grid" id="naMetGrid"><button type="button" class="met-btn" data-m="Efectivo USD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Efectivo</button>
+<button type="button" class="met-btn" data-m="Zelle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Zelle</button>
+<button type="button" class="met-btn" data-m="USDT"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg> USDT</button><button type="button" class="bs-switch" aria-expanded="false" aria-controls="naMetGridBs">Bolívares</button><div class="bs-options" id="naMetGridBs" hidden><small>¿Cómo pagó en bolívares?</small><button type="button" class="met-btn" data-m="Pago Movil">Pago Móvil</button><button type="button" class="met-btn" data-m="Punto">Punto</button><button type="button" class="met-btn" data-m="Transferencia">Transferencia</button></div></div>
       <div style="margin-top:10px;">
         <label>Referencia / Nota del abono inicial</label>
         <input type="text" id="naAbRef" placeholder="Nº de operación, referencia, etc.">
@@ -1792,14 +1814,9 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
     </div>
     <div class="fg" id="ncrMetWrap" style="display:none;">
       <label>Método del abono inicial</label>
-      <div class="metodos-grid" id="ncrMetGrid">
-        <button type="button" class="met-btn" data-m="Efectivo USD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Efectivo</button>
-        <button type="button" class="met-btn" data-m="Zelle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Zelle</button>
-        <button type="button" class="met-btn" data-m="USDT"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg> USDT</button>
-        <button type="button" class="met-btn" data-m="Transferencia"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg> Transfer</button>
-        <button type="button" class="met-btn" data-m="Pago Movil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> P.Móvil</button>
-        <button type="button" class="met-btn" data-m="Bolivares"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Bs.</button>
-      </div>
+      <div class="metodos-grid" id="ncrMetGrid"><button type="button" class="met-btn" data-m="Efectivo USD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Efectivo</button>
+<button type="button" class="met-btn" data-m="Zelle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Zelle</button>
+<button type="button" class="met-btn" data-m="USDT"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg> USDT</button><button type="button" class="bs-switch" aria-expanded="false" aria-controls="ncrMetGridBs">Bolívares</button><div class="bs-options" id="ncrMetGridBs" hidden><small>¿Cómo pagó en bolívares?</small><button type="button" class="met-btn" data-m="Pago Movil">Pago Móvil</button><button type="button" class="met-btn" data-m="Punto">Punto</button><button type="button" class="met-btn" data-m="Transferencia">Transferencia</button></div></div>
       <div style="margin-top:10px;">
         <label>Referencia / Nota del abono inicial</label>
         <input type="text" id="ncrAbRef" placeholder="Nº de operación, referencia, etc.">
@@ -1898,14 +1915,9 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
     </div>
     <div class="fg">
       <label>Método de pago *</label>
-      <div class="metodos-grid" id="abMetGrid">
-        <button type="button" class="met-btn" data-m="Efectivo USD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Efectivo</button>
-        <button type="button" class="met-btn" data-m="Zelle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Zelle</button>
-        <button type="button" class="met-btn" data-m="USDT"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg> USDT</button>
-        <button type="button" class="met-btn" data-m="Transferencia"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></svg> Transfer</button>
-        <button type="button" class="met-btn" data-m="Pago Movil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg> P.Móvil</button>
-        <button type="button" class="met-btn" data-m="Bolivares"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Bs.</button>
-      </div>
+      <div class="metodos-grid" id="abMetGrid"><button type="button" class="met-btn" data-m="Efectivo USD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> Efectivo</button>
+<button type="button" class="met-btn" data-m="Zelle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Zelle</button>
+<button type="button" class="met-btn" data-m="USDT"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/></svg> USDT</button><button type="button" class="bs-switch" aria-expanded="false" aria-controls="abMetGridBs">Bolívares</button><div class="bs-options" id="abMetGridBs" hidden><small>¿Cómo pagó en bolívares?</small><button type="button" class="met-btn" data-m="Pago Movil">Pago Móvil</button><button type="button" class="met-btn" data-m="Punto">Punto</button><button type="button" class="met-btn" data-m="Transferencia">Transferencia</button></div></div>
     </div>
     <div class="fg" id="abRefBox">
       <label>Referencia / Nº operación</label>
@@ -2541,6 +2553,12 @@ var currentViewId = 'vDashboard';
 var scrollPorVista = {}; // recuerda la posición de scroll de cada lista
 var VISTAS_CON_SCROLL = ['vCreditos', 'vApartados', 'vClientes', 'vCobranza'];
 function showView(id) {
+  const sections = Array.from(document.querySelectorAll('.tab'), tab => tab.dataset.view);
+  const from = sections.indexOf(currentViewId), to = sections.indexOf(id);
+  const page = document.getElementById(id);
+  if (from >= 0 && to >= 0 && from !== to && page.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    page.animate([{opacity:.12, transform:'translateX('+(to > from ? 18 : -18)+'px)'},{opacity:1,transform:'none'}], {duration:320,easing:'ease-out'});
+  }
   // Guardar la posición actual de la lista antes de cambiar de vista
   if (VISTAS_CON_SCROLL.indexOf(currentViewId) !== -1) {
     scrollPorVista[currentViewId] = window.pageYOffset || document.documentElement.scrollTop;
@@ -2619,7 +2637,32 @@ async function refrescarTodo(silencioso) {
     _refrescando = false;
   }
 }
-function showModal(id) { document.getElementById(id).classList.add('show'); }
+function showModal(id) {
+  const modal = document.getElementById(id);
+  modal.querySelectorAll('.bs-options').forEach(box => {
+    const historical = box.closest('#abMetGrid') && editingAbonoId && selMetAbono === 'Bolivares';
+    box.hidden = !(historical || box.querySelector('.active'));
+    box.previousElementSibling.setAttribute('aria-expanded', String(!box.hidden));
+    box.querySelector('small').textContent = historical ? 'Bolívares · método histórico sin especificar' : '¿Cómo pagó en bolívares?';
+  });
+  modal.classList.add('show');
+}
+document.querySelectorAll('.bs-switch').forEach(toggle => {
+  const grid = toggle.parentElement, box = toggle.nextElementSibling;
+  toggle.addEventListener('click', () => {
+    box.hidden = false;
+    toggle.setAttribute('aria-expanded','true');
+    if (box.querySelector('.active')) return;
+    grid.querySelectorAll('.met-btn.active').forEach(b => b.classList.remove('active'));
+    if (grid.id === 'abMetGrid') {selMetAbono = null; actualizarCampoCuenta();}
+    else if (grid.id === 'pcMetodos') PC_METODO = null;
+    else selMetInicial = null;
+  });
+  grid.addEventListener('click', event => {
+    const b = event.target.closest('[data-m]');
+    if (b) {box.hidden = !box.contains(b); toggle.setAttribute('aria-expanded',String(!box.hidden));}
+  });
+});
 function closeModal(id) { document.getElementById(id).classList.remove('show'); }
 
 // Cerrar modales
@@ -3179,7 +3222,7 @@ function renderApartadoRow(a, isAdmin) {
     '<div class="main-area">' +
       '<h4>' + ((cli && cli.nombre) || '— sin cliente —') + ' ' + tag + '</h4>' +
       '<p>#' + a.numero + ' · ' + ((cli && cli.cedula) || '') + (cli && cli.telefono ? ' · ' + telefonoConBandera(cli) : '') + '</p>' +
-      (a.fecha_inicio ? '<div style="display:inline-block;margin-top:3px;font-size:12px;font-weight:700;color:var(--gold);background:rgba(212,162,78,0.12);padding:2px 9px;border-radius:6px;">' + ic('calendar',12) + ' ' + fmtDate(a.fecha_inicio) + '</div>' : '') +
+      (a.fecha_inicio ? '<div style="display:inline-block;margin-top:3px;font-size:12px;font-weight:700;color:var(--gold);background:rgba(var(--tinta-rgb),0.12);padding:2px 9px;border-radius:6px;">' + ic('calendar',12) + ' ' + fmtDate(a.fecha_inicio) + '</div>' : '') +
       (avisoViejo ? '<div style="margin:3px 0;">' + avisoViejo + '</div>' : '') +
       '<div class="producto">' + pTxt + '</div>' +
       '<div class="progress-mini"><span style="width:' + Math.min(pct, 100) + '%;"></span></div>' +
@@ -6085,7 +6128,7 @@ function renderCreditoRow(cr, isAdmin) {
     '<div class="main-area">' +
       '<h4><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> ' + ((cli && cli.nombre) || '— sin cliente —') + ' ' + tag + '</h4>' +
       '<p>#' + cr.numero + ' · ' + ((cli && cli.cedula) || '') + (cli && cli.telefono ? ' · ' + telefonoConBandera(cli) : '') + '</p>' +
-      (cr.fecha_inicio ? '<div style="display:inline-block;margin-top:3px;font-size:12px;font-weight:700;color:var(--gold);background:rgba(212,162,78,0.12);padding:2px 9px;border-radius:6px;">' + ic('calendar',12) + ' ' + fmtDate(cr.fecha_inicio) + '</div>' : '') +
+      (cr.fecha_inicio ? '<div style="display:inline-block;margin-top:3px;font-size:12px;font-weight:700;color:var(--gold);background:rgba(var(--tinta-rgb),0.12);padding:2px 9px;border-radius:6px;">' + ic('calendar',12) + ' ' + fmtDate(cr.fecha_inicio) + '</div>' : '') +
       '<div class="producto">' + pTxt + '</div>' +
       '<div class="progress-mini"><span style="width:' + Math.min(pct, 100) + '%;background:linear-gradient(90deg,' + borderColor + ',' + borderColor + 'cc);"></span></div>' +
     '</div>' +
@@ -7319,7 +7362,7 @@ function abrirSelectorPais() {
     var sel = p.cod === actual;
     return '<button type="button" data-cod="' + p.cod + '" class="pais-opt" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid ' +
       (sel ? 'var(--gold)' : 'var(--border)') + ';border-radius:8px;background:' +
-      (sel ? 'rgba(201,168,76,0.12)' : 'var(--surface-2)') +
+      (sel ? 'rgba(var(--tinta-rgb),0.12)' : 'var(--surface-2)') +
       ';color:var(--text);font-size:15px;text-align:left;cursor:pointer;">' +
       '<span style="font-size:22px;">' + p.bandera + '</span>' +
       '<span style="flex:1;">' + p.nombre + '</span>' +
@@ -9121,7 +9164,7 @@ function renderUsuarios() {
         '<div style="flex:1;min-width:200px;">' +
           '<div style="font-size:14px;font-weight:700;color:var(--text);">' + u.nombre + (esYo ? ' <span style="font-size:10px;color:var(--gold);">(tú)</span>' : '') + (!activo ? ' <span style="font-size:10px;color:var(--red-soft);">DESACTIVADO</span>' : '') + '</div>' +
           '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + (u.email || '—') + '</div>' +
-          '<div style="margin-top:5px;"><span style="background:rgba(201,168,76,0.15);color:' + rolColor + ';padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + rolLabel + '</span></div>' +
+          '<div style="margin-top:5px;"><span style="background:rgba(var(--tinta-rgb),0.15);color:' + rolColor + ';padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + rolLabel + '</span></div>' +
         '</div>' +
         (esYo ? '' :
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
