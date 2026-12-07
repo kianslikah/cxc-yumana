@@ -397,7 +397,7 @@
     .fg-row{grid-template-columns:1fr;}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
-</style>
+.prov-oper summary,.prov-oper label{display:block;padding:10px 0}.prov-oper summary{display:list-item;cursor:pointer}.prov-oper p{padding:8px 0;border-bottom:1px solid var(--border-soft)}.prov-oper select{font:inherit;background:var(--bg-2);color:var(--text);padding:6px;border:1px solid var(--border);border-radius:6px}</style>
 </head>
 <body>
 
@@ -636,6 +636,23 @@ let currentUserApp=null;
 let DATA={ proveedores:[], facturasPorProv:{} };
 let CONFIG={ tasa_efectivo_zelle:2.0, tasa_efectivo_usdt:1.5 };
 let VISTA='lista';
+let origenDetalle={vista:'lista', y:0};
+let posicionDetalle=0;
+let animacionVista;
+function cambiarVista(destino, direccion){
+  var anterior=VISTA;
+  VISTA=destino;
+  if(anterior===destino) return;
+  if(animacionVista) animacionVista.cancel();
+  var contenido=document.getElementById('content');
+  if(!contenido.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var secciones=['lista','vencer','stats','flujo','config'];
+  var sentido=direccion || (secciones.indexOf(destino)>=secciones.indexOf(anterior)?1:-1);
+  animacionVista=contenido.animate([
+    {opacity:.12,transform:'translateX('+(18*sentido)+'px)'},
+    {opacity:1,transform:'none'}
+  ],{duration:320,easing:'ease-out'});
+}
 let PROV_ACTUAL=null;
 let FILTRO='';
 let ABONO_FAC=null;
@@ -824,7 +841,7 @@ function calcDeuda(provId){
 }
 
 function irLista(){
-  VISTA='lista'; PROV_ACTUAL=null;
+  cambiarVista('lista'); PROV_ACTUAL=null;
   destruirCharts();
   setNavActivo('lista');
   renderLista();
@@ -884,14 +901,17 @@ function renderLista(){
 }
 
 function irDetalle(provId){
-  VISTA='detalle'; PROV_ACTUAL=provId;
+  var desdeEstado=VISTA==='estadocuenta';
+  if(VISTA==='lista' || VISTA==='vencer') origenDetalle={vista:VISTA,y:window.scrollY};
+  cambiarVista('detalle',desdeEstado?-1:1); PROV_ACTUAL=provId;
   renderDetalle();
-  window.scrollTo(0,0);
+  window.scrollTo(0,desdeEstado?posicionDetalle:0);
 }
 
 /* ---------- pantalla ESTADO DE CUENTA del proveedor ---------- */
 function irEstadoCuenta(provId){
-  VISTA='estadocuenta'; PROV_ACTUAL=provId;
+  posicionDetalle=window.scrollY;
+  cambiarVista('estadocuenta',1); PROV_ACTUAL=provId;
   var c=document.getElementById('content');
   var p=DATA.proveedores.find(function(x){ return x.id===provId; });
   if(!p){ irLista(); return; }
@@ -1003,7 +1023,7 @@ function renderDetalle(){
   }
 
   var html=
-    '<button class="back-btn" id="btnBack">'+ico('back')+'Volver a proveedores</button>'+
+    '<button class="back-btn" id="btnBack">'+ico('back')+(origenDetalle.vista==='vencer'?'Volver a Por vencer':'Volver a proveedores')+'</button>'+
     '<div class="det-actions"><button class="btn-nueva" id="btnNuevaFac">'+ico('plus')+'Nueva factura</button><button class="btn-estado-cuenta" id="btnEstadoCuenta">Estado de cuenta</button></div>'+
     '<div class="det-head">'+
       '<div class="det-head-top">'+
@@ -1031,7 +1051,11 @@ function renderDetalle(){
   }
 
   c.innerHTML=html;
-  document.getElementById('btnBack').addEventListener('click',irLista);
+  document.getElementById('btnBack').addEventListener('click',function(){
+    cambiarVista(origenDetalle.vista,-1);
+    if(origenDetalle.vista==='vencer') irVencer(); else irLista();
+    window.scrollTo(0,origenDetalle.y);
+  });
   c.querySelectorAll('.btn-abonar').forEach(function(b){
     b.addEventListener('click',function(){ abrirAbono(this.dataset.fac); });
   });
@@ -1060,7 +1084,7 @@ function renderDetalle(){
 /* ---------- PLANIFICADOR DE FLUJO ---------- */
 let FLUJO_DIAS=30;
 function irFlujo(){
-  VISTA='flujo'; PROV_ACTUAL=null;
+  cambiarVista('flujo'); PROV_ACTUAL=null;
   setNavActivo('flujo');
   destruirCharts();
   renderFlujo();
@@ -1169,7 +1193,7 @@ function renderFlujo(){
 
 /* ---------- vista CONFIGURACIÓN ---------- */
 function irConfig(){
-  VISTA='config'; PROV_ACTUAL=null;
+  cambiarVista('config'); PROV_ACTUAL=null;
   setNavActivo('config');
   destruirCharts();
   var c=document.getElementById('content');
@@ -1214,7 +1238,7 @@ let STATS_DATA=null;
 let STATS_RANGO=6; // meses a mostrar en pagos (3/6/12/0=todo)
 function destruirCharts(){ STATS_CHARTS.forEach(function(c){ try{c.destroy();}catch(e){} }); STATS_CHARTS=[]; }
 async function irStats(){
-  VISTA='stats'; PROV_ACTUAL=null;
+  cambiarVista('stats'); PROV_ACTUAL=null;
   setNavActivo('stats');
   destruirCharts();
   var c=document.getElementById('content');
@@ -1234,10 +1258,15 @@ async function irStats(){
       sb.from('prov_stats_deuda_mes').select('*'),
       sb.from('prov_stats_dias_pago_proveedor').select('*'),
       sb.from('prov_stats_transito').select('*'),
-      sb.from('prov_stats_resumen_abonos').select('*')
+      sb.from('prov_stats_resumen_abonos').select('*'),
+      Promise.all([
+        traerTodo('prov_facturas','id,num,proveedor_id,vence,monto,abonado'),
+        traerTodo('prov_abonos','id,factura_id,fecha,monto,en_transito,operacion_id,metodo,ganancia')
+      ]).then(([facturas,abonos])=>estadisticasOperativas(facturas,abonos,DATA.proveedores,hoyLocal())).catch(()=>null)
     ]);
-    for(var i=0;i<res.length;i++){ if(res[i].error) throw res[i].error; }
+    for(var i=0;i<res.length-1;i++){ if(res[i].error) throw res[i].error; }
     STATS_DATA={
+      operativas:res[13],
       ganMes:res[0].data||[], pagMes:res[1].data||[], pagMet:res[2].data||[],
       deudaProv:res[3].data||[], volProv:res[4].data||[], pagDia:res[5].data||[],
       diasPago:res[6].data||[], ganAno:res[7].data||[], facMes:res[8].data||[],
@@ -1245,10 +1274,84 @@ async function irStats(){
       transito:(res[11].data&&res[11].data[0])||{num_transito:0,total_transito:0},
       resumenAbonos:(res[12].data&&res[12].data[0])||{total_abonos:0,abono_promedio:0,abono_mayor:0}
     };
-    pintarStats();
+    if(VISTA==='stats') pintarStats();
   }catch(e){
+    if(VISTA!=='stats') return;
     c.innerHTML='<div class="denied"><h2>Error</h2><p>'+esc(e.message||e)+'</p></div>';
   }
+}
+function estadisticasOperativas(facturas, abonos, proveedores, hoy){
+  const nombres=new Map(proveedores.map(p=>[p.id,p.proveedor]));
+  const porId=new Map(facturas.map(f=>[f.id,f]));
+  const pagos=new Map(), cambios=new Map();
+  const tramos=[[],[],[]];
+  let puntuales=0, saldadas=0;
+  for(const a of abonos){
+    if(a.en_transito) continue;
+    const f=porId.get(a.factura_id);
+    if(!f) continue;
+    if(!pagos.has(f.id)) pagos.set(f.id,{centavos:0,ultima:'',fechas:true});
+    const pago=pagos.get(f.id);
+    pago.centavos+=Math.round(Number(a.monto)*100);
+    if(!a.fecha) pago.fechas=false;
+    if(a.fecha>pago.ultima) pago.ultima=a.fecha;
+    if(a.ganancia==null || !Number(a.ganancia)) continue;
+    const clave=a.operacion_id?'op:'+a.operacion_id:'abono:'+a.id;
+    if(!cambios.has(clave)) cambios.set(clave,{fecha:a.fecha||'',proveedor:nombres.get(f.proveedor_id)||'Proveedor',metodo:a.metodo,centavos:0});
+    cambios.get(clave).centavos+=Math.round(Number(a.ganancia)*100);
+  }
+  for(const f of facturas){
+    if(!f.vence) continue;
+    const saldo=r2(Number(f.monto)-Number(f.abonado||0));
+    const dias=Math.round((Date.parse(hoy)-Date.parse(f.vence))/86400000);
+    if(saldo>0.01 && dias>0){
+      tramos[dias<=7?0:dias<=30?1:2].push({proveedor:nombres.get(f.proveedor_id)||'Proveedor',num:f.num||'Sin número',saldo,dias});
+    }
+    const p=pagos.get(f.id);
+    if(saldo>0.01 || Number(f.monto)<=0 || !p || !p.fechas || p.centavos!==Math.round(Number(f.abonado)*100)) continue;
+    if(p.ultima.slice(0,7)!==hoy.slice(0,7) || p.ultima>hoy) continue;
+    saldadas++;
+    if(p.ultima<=f.vence) puntuales++;
+  }
+  tramos.forEach(t=>t.sort((a,b)=>b.dias-a.dias));
+  return {tramos,puntuales,saldadas,historial:[...cambios.values()].filter(c=>c.centavos>0).sort((a,b)=>b.fecha.localeCompare(a.fecha))};
+}
+function panelOperativo(d){
+  const rangos=['1–7 días','8–30 días','Más de 30 días'];
+  const grupos=d.tramos.map((t,i)=>{
+    const total=t.reduce((s,f)=>s+Math.round(f.saldo*100),0)/100;
+    return '<details><summary>'+rangos[i]+' · '+fmtUSD(total)+' · '+t.length+(t.length===1?' factura':' facturas')+'</summary>'+
+      (t.length?t.map(f=>'<p>'+esc(f.proveedor)+' · '+esc(f.num)+' · '+f.dias+' días · <strong>'+fmtUSD(f.saldo)+'</strong></p>').join(''):'<p>Sin facturas en este tramo.</p>')+'</details>';
+  }).join('');
+  const meses=[...new Set(d.historial.map(c=>c.fecha.slice(0,7)).filter(Boolean))];
+  return '<section class="stat-card prov-oper"><h3>Deuda vencida por antigüedad</h3>'+grupos+'</section>'+
+    '<section class="stat-card"><h3>Pagos a tiempo este mes</h3><div class="num">'+(d.saldadas?Math.round(100*d.puntuales/d.saldadas)+'%':'—')+'</div><p>'+
+    (d.saldadas?d.puntuales+' de '+d.saldadas+' facturas saldadas a más tardar el día de vencimiento.':'Sin facturas saldadas este mes con vencimiento e historial comprobables.')+'</p></section>'+
+    '<section class="stat-card prov-oper"><h3>Historial de cambios con ganancia</h3><label>Período <select id="mesCambios"><option value="">Todo el historial</option>'+
+    meses.map(m=>'<option>'+esc(m)+'</option>').join('')+'</select></label><div id="listaCambios"></div></section>';
+}
+function mostrarHistorialCambios(historial){
+  const selector=document.getElementById('mesCambios'), lista=document.getElementById('listaCambios');
+  function dibujar(){
+    const filas=historial.filter(c=>!selector.value || c.fecha.slice(0,7)===selector.value);
+    const total=filas.reduce((s,c)=>s+c.centavos,0)/100;
+    lista.innerHTML=filas.length?'<p><strong>'+fmtUSD(total)+'</strong> de ganancia en '+filas.length+(filas.length===1?' operación.':' operaciones.')+'</p>':'<p>Sin cambios con ganancia registrada.</p>';
+    let inicio=0;
+    function mas(){
+      const boton=lista.querySelector('button');
+      if(boton) boton.remove();
+      const pagina=filas.slice(inicio,inicio+25);
+      lista.insertAdjacentHTML('beforeend',pagina.map(c=>'<p>'+esc(fmtFecha(c.fecha))+' · '+esc(c.proveedor)+' · '+esc(c.metodo)+' · <strong>+'+fmtUSD(c.centavos/100)+'</strong></p>').join(''));
+      inicio+=pagina.length;
+      if(inicio<filas.length){
+        lista.insertAdjacentHTML('beforeend','<button type="button" class="chip">Ver más cambios</button>');
+        lista.querySelector('button').onclick=mas;
+      }
+    }
+    mas();
+  }
+  selector.onchange=dibujar;
+  dibujar();
 }
 function pintarStats(){
   var d=STATS_DATA;
@@ -1310,6 +1413,7 @@ function pintarStats(){
     '<div class="stat-kpi"><div class="lbl">Abono más grande</div><div class="num" style="color:var(--gold-bright);">'+fmtUSD(resumenAbonos.abono_mayor)+'</div><div class="sub">pago individual mayor</div></div>'+
   '</div>';
 
+  html+=d.operativas?panelOperativo(d.operativas):'<div class="stat-card">No se pudo cargar el detalle de facturas y cambios. Vuelve a abrir Estadísticas para reintentar.</div>';
   // ganancia por mes
   html+='<div class="stat-card"><h3>Ganancia por mes</h3><div class="desc">Lo que ganas en los cambios de divisa, mes a mes.</div><div class="chart-wrap"><canvas id="chGanancia"></canvas></div></div>';
 
@@ -1350,6 +1454,7 @@ function pintarStats(){
 
   c.innerHTML=html;
 
+  if(d.operativas) mostrarHistorialCambios(d.operativas.historial);
   var gridColor='rgba(255,255,255,0.06)', tickColor='#9aa6b8';
   Chart.defaults.color=tickColor;
   Chart.defaults.font.family="'Outfit',sans-serif";
@@ -1478,7 +1583,7 @@ function pintarStats(){
 let VENC_FILTRO='todas';
 let VENC_BUSQUEDA='';
 function irVencer(){
-  VISTA='vencer'; PROV_ACTUAL=null;
+  cambiarVista('vencer'); PROV_ACTUAL=null;
   destruirCharts();
   setNavActivo('vencer');
   renderVencer();
