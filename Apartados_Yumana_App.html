@@ -1201,7 +1201,10 @@ body[data-theme=dark] :is(#btnAbCr,#btnAbonarCr,#btnAbCrDetail,#btnSaveAb){backg
 .bs-options[hidden],.met-btn[hidden]{display:none!important}
 .bs-switch{font:inherit;cursor:pointer;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:9px;color:var(--text)}
 </style>
-</head>
+<style>
+#avisoOperacion:has(#pruebaEstado:empty):has(#pruebaReintentar[hidden]){display:none!important}
+.login-card [hidden]{display:none!important}#profileCards{display:grid;gap:8px;margin:16px 0}.profileRow{display:flex;gap:8px}.profileRow button:first-child{flex:1;text-align:left;font-size:18px}.login-card #rememberProfile{width:auto;margin:0}.login-card #rememberLabel{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:normal}#backProfiles{margin-top:12px}
+</style></head>
 <body data-theme="dark">
 
 <!-- ====== LOGIN SCREEN ====== -->
@@ -1209,12 +1212,14 @@ body[data-theme=dark] :is(#btnAbCr,#btnAbonarCr,#btnAbCrDetail,#btnSaveAb){backg
   <div class="login-card">
     <img id="loginLogo" alt="Mercantil Yumana" style="display:block;width:80%;max-width:280px;margin:0 auto 22px;" />
     <div class="status-log" id="statusLog"></div>
-    <label>EMAIL</label>
+    <div id="profilePicker" hidden><h2>¿Quién va a entrar?</h2><div id="profileCards"></div><button type="button" id="otherProfile" class="btn btn-ghost">Otro usuario</button></div>
+    <div id="profileForm"><h2 id="profileTitle" hidden></h2><label for="email" id="emailLabel">EMAIL</label>
     <input type="email" id="email" autocomplete="email" autocapitalize="off" placeholder="tu@correo.com">
     <label>CONTRASEÑA</label>
     <input type="password" id="password" autocomplete="current-password" placeholder="••••••••">
+    <label id="rememberLabel"><input id="rememberProfile" type="checkbox"> Recordar mi perfil en este equipo</label>
     <button class="btn-primary-big" id="btnLogin">Entrar</button>
-    <div class="login-error" id="loginError"></div>
+    <button id="backProfiles" class="btn btn-ghost" hidden>Volver a perfiles</button></div><div class="login-error" id="loginError"></div>
   </div>
 </div>
 
@@ -1232,7 +1237,7 @@ body[data-theme=dark] :is(#btnAbCr,#btnAbonarCr,#btnAbCrDetail,#btnSaveAb){backg
         </div>
         <button class="btn-out" id="btnTheme" style="background:transparent;border:1px solid var(--border);color:var(--text);" title="Cambiar tema"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button>
         <button class="btn-out" id="btnRefresh" style="background:transparent;border:1px solid var(--border);color:var(--text);" title="Refrescar datos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
-        <button class="btn-out" id="btnLogout">Salir</button>
+        <button class="btn-out" id="btnLogout">Cambiar usuario</button>
       </div>
     </div>
   </div>
@@ -2676,6 +2681,46 @@ for (var k = 0; k < closeBtns.length; k++) {
 // =================================================================
 // LOGIN
 // =================================================================
+const profileKey='yumana-apartados.perfiles.v1';
+const elPerfil=id=>document.getElementById(id);
+function perfilesLocales(){
+  try {return JSON.parse(localStorage.getItem(profileKey)||'[]').filter(p=>typeof p.email==='string'&&typeof p.nombre==='string');} catch {return [];}
+}
+function guardarPerfiles(lista){try{localStorage.setItem(profileKey,JSON.stringify(lista));}catch{}}
+function mostrarAcceso(perfil=null,otro=false){
+  const lista=perfilesLocales(), elegir=lista.length>0&&!perfil&&!otro;
+  elPerfil('profilePicker').hidden=!elegir; elPerfil('profileForm').hidden=elegir;
+  elPerfil('email').hidden=elPerfil('emailLabel').hidden=!!perfil;
+  elPerfil('profileTitle').hidden=!perfil;elPerfil('profileTitle').textContent=perfil?'Entrar como '+perfil.nombre:'';
+  elPerfil('backProfiles').hidden=!lista.length;elPerfil('rememberLabel').hidden=!!perfil;
+  elPerfil('rememberProfile').checked=false;elPerfil('password').value='';
+  elPerfil('email').value=perfil?.email||'';elPerfil('loginError').classList.remove('show');
+  const cards=elPerfil('profileCards');cards.replaceChildren();
+  for(const p of lista){
+    const row=document.createElement('div');row.className='profileRow';
+    const entrar=document.createElement('button');entrar.className='btn btn-ghost';entrar.textContent=p.nombre;
+    entrar.onclick=()=>mostrarAcceso(p);
+    const olvidar=document.createElement('button');olvidar.className='btn btn-ghost';olvidar.textContent='Olvidar';
+    olvidar.onclick=()=>{guardarPerfiles(perfilesLocales().filter(x=>x.email!==p.email));mostrarAcceso()};
+    row.append(entrar,olvidar);cards.append(row);
+  }
+  if(perfil)elPerfil('password').focus();
+}
+elPerfil('otherProfile').onclick=()=>mostrarAcceso(null,true);
+elPerfil('backProfiles').onclick=()=>mostrarAcceso();
+function reiniciarAcceso(){document.body.style.visibility='hidden';location.reload();}
+sb.auth.onAuthStateChange((evento,sesion)=>{
+  if(currentUser && (evento==='SIGNED_OUT'||(sesion&&sesion.user.id!==currentUser.id))) reiniciarAcceso();
+  else if(evento==='SIGNED_IN'&&!currentUser&&!elPerfil('btnLogin').disabled) setTimeout(()=>{if(!currentUser)reiniciarAcceso()},0);
+});
+window.addEventListener('storage',e=>{
+  if(e.key !== 'sb-'+new URL(SUPABASE_URL).hostname.split('.')[0]+'-auth-token')return;
+  try {
+    const next=e.newValue?JSON.parse(e.newValue)?.user?.id:null;
+    if((currentUser?.id||null)!==(next||null))reiniciarAcceso();
+  } catch {reiniciarAcceso();}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)reiniciarAcceso()});
 async function checkSession() {
   try {
     log('Verificando sesión...');
@@ -2685,7 +2730,7 @@ async function checkSession() {
       log('Sesión existente: ' + session.user.email);
       await onLogin(session.user);
     } else {
-      log('No hay sesión, mostrando login');
+      mostrarAcceso();log('No hay sesión, mostrando login');
     }
   } catch (e) {
     log('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;display:inline-block"><path d="M18 6L6 18M6 6l12 12"/></svg> Error: ' + e.message);
@@ -2728,6 +2773,10 @@ async function onLogin(user) {
     if (result.error) throw result.error;
     currentUserApp = result.data;
     log('Perfil: ' + currentUserApp.nombre + ' (' + currentUserApp.rol + ')');
+    if(elPerfil('rememberProfile').checked){
+      guardarPerfiles([...perfilesLocales().filter(p=>p.email!==user.email),{email:user.email,nombre:currentUserApp.nombre}]);
+    }
+    elPerfil('password').value='';
     initUI();
     await loadData();
     subscribeRealtime();
@@ -2737,7 +2786,7 @@ async function onLogin(user) {
     document.getElementById('loginError').textContent = sinPerfil ? 'Tu usuario no tiene perfil. Avisa al admin.' : 'No se pudo cargar tu perfil (sin conexión). Intenta de nuevo.';
     document.getElementById('loginError').classList.add('show');
     var btnL = document.getElementById('btnLogin'); if (btnL) { btnL.disabled = false; btnL.textContent = 'Entrar'; }
-    if (sinPerfil) await sb.auth.signOut();
+    if (sinPerfil) await sb.auth.signOut({scope:'local'});
   }
 }
 
@@ -2784,9 +2833,12 @@ function initUI() {
 }
 
 document.getElementById('btnLogout').addEventListener('click', async function() {
-  if (!confirm('¿Cerrar sesión?')) return;
-  await sb.auth.signOut();
-  location.reload();
+  if (!confirm('¿Cambiar de usuario en este equipo?')) return;
+  try {
+    if(!await window.puedeCambiarOperador()){toast('Confirma el cobro pendiente antes de cambiar de usuario.','e');return;}
+    const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;
+    reiniciarAcceso();
+  } catch {toast('No se pudo completar el cambio. Revisa tu conexión.','e');}
 });
 
 // Listener Backup (delegado para que funcione aunque el botón se re-renderice)
@@ -10816,6 +10868,7 @@ checkSession();
       tx.onerror=()=>reject(tx.error||Error('No se pudo leer la operación'));
     });
   }
+  window.puedeCambiarOperador=async()=>{const p=await transaccion('readonly');return !ocupada&&(!p||!!p.operadorLocal&&p.operadorLocal!==currentUserApp?.id)};
   let cierreAviso;
   const avisar=(s, temporal=false)=>{
     clearTimeout(cierreAviso);
@@ -10833,13 +10886,16 @@ checkSession();
       const nuevo=datos?{...datos,operacion:crypto.randomUUID()}:null;
       // Leer y reservar en una sola transacción: dos pestañas no pisan el pendiente.
       const existente=await transaccion('readwrite',(store,anterior)=>{
-        if(nuevo&&!anterior) store.add(nuevo,clave);
+        if(nuevo&&!anterior) store.add({...nuevo,operadorLocal:currentUserApp.id},clave);
       });
       if(existente&&datos){
         hayPendiente=true; avisar('Hay una operación pendiente. Confírmala antes de registrar otra.');
         ocupada=false; ponerBoton(); return;
       }
-      p=existente||nuevo;
+      if(existente?.operadorLocal && existente.operadorLocal!==currentUserApp?.id){
+        ocupada=false;ponerBoton();avisar('Hay un cobro pendiente de otro operador.');return;
+      }
+      p=existente?{...existente}:nuevo;if(p)delete p.operadorLocal;
       if(!p){hayPendiente=false;ocupada=false;ponerBoton();return;}
       hayPendiente=true;
     } catch (_) {
