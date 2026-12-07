@@ -5315,17 +5315,17 @@ function addProduct(containerType) {
 // CALIFICACIÓN DEL CLIENTE (nota A–E, N = nuevo, y tope de crédito)
 // Todo se calcula en la base (cli_calificacion_base); aquí solo se muestra.
 // =================================================================
-// Calificación de un cliente, o null si la base no respondió. Un cliente creado después de la última carga
-// todavía no está en la lista: cuenta como nuevo (N) hasta la próxima carga.
+// Solo hay una ficha cuando el cliente tiene historial de crédito.
 function califCliente(id) {
   if (!CALIF || !id) return null;
-  return CALIF[id] || { letra: 'N', puntaje: null, tope: null, disponible: null, deuda: 0, vencido: 0 };
+  return CALIF[id] || null;
 }
 function nombreLetra(l) { return CALIF_NOMBRES[l] || ''; }
 function tituloCalif(c) { return c ? nombreLetra(c.letra) + (c.puntaje != null ? ' · nota ' + c.puntaje + ' de 100' : '') : 'No se pudo cargar la calificación'; }
 // Letra de color: grande en la lista de clientes, chica junto al nombre en Cobranza
 function htmlLetra(id, chica) {
   var c = califCliente(id), tag = chica ? 'span' : 'div';
+  if (CALIF && !c) return '';
   return '<' + tag + ' class="score nota-' + (c ? c.letra : 'N') + (chica ? ' score-chica' : '') + '" title="' + escHtml(tituloCalif(c)) + '">' +
     (c ? c.letra : '–') + '</' + tag + '>';
 }
@@ -5386,6 +5386,9 @@ function pintarCalif(contId, clienteId, opts) {
   if (!el) return;
   var turno = String(++CALIF_TURNO), c = califCliente(clienteId), mapa = CALIF;
   el.dataset.turno = turno;
+  el.hidden = Boolean(clienteId && CALIF && !c);
+  if (el.hidden) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
   el.className = 'card calif-card' + (c ? ' nota-' + c.letra : '');
   if (!clienteId) { el.innerHTML = '<p class="calif-sub">Esta cuenta no tiene cliente.</p>'; return; }
   el.innerHTML = cuerpoCalif(clienteId, opts);
