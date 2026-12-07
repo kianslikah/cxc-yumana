@@ -1630,6 +1630,9 @@ function renderDetal(d){
     filas: letras.map(function(x){ return Object.assign({}, x, { p: pct(x.n, totLet) }); }), vacio: 'Todavía no hay clientes con compras.' });
 
   var colLetra = { k: 'letra', t: 'Nota', html: function(v, r){ return etiquetaLetra(v) + (r.puntaje != null ? ' <span class="suave" style="display:inline">' + fmtN(r.puntaje) + '</span>' : ''); }, csv: function(v, r){ return v + (r.puntaje != null ? ' (' + r.puntaje + ')' : ''); } };
+  h += tabla({ id: 'top_creditos', titulo: 'Top 10 de clientes con mejor calificación de crédito', desc: 'Histórico. Primero la mejor letra; en empate, mayor puntaje y más créditos pagados a tiempo.', cols: [
+      colCliente(false), colLetra, { k: 'evaluadas', t: 'Créditos evaluados', f: 'int' }, { k: 'a_tiempo', t: 'Pagados a tiempo', f: 'int' }],
+      filas: d.top_creditos || [], vacio: 'Todavía no hay clientes con créditos calificados.' });
   h += tabla({ id: 'top_deuda', titulo: 'Top 20 por deuda', cols: [
       colCliente(true), { k: 'deuda', t: 'Debe', f: 'money' }, { k: 'vencido', t: 'Vencido', f: 'money' }, { k: 'dias_sin_pagar', t: 'Días sin pagar', f: 'int' }, colLetra],
       filas: d.top_deuda || [], vacio: 'Nadie debe hoy.' });
