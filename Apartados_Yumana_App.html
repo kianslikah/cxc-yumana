@@ -1163,6 +1163,11 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 .cli-search-list .cli-empty {
   padding: 14px; text-align: center; color: var(--muted); font-size: 13px;
 }
+@media (max-width: 767px) {
+  #avisoOperacion { top:auto !important; bottom:calc(10px + env(safe-area-inset-bottom)) !important; left:50% !important; right:auto !important; transform:translateX(-50%); width:max-content; max-width:calc(100% - 24px); box-sizing:border-box; border-radius:9px; }
+  #avisoOperacion strong { display:none; }
+  #avisoOperacion:has(#pruebaEstado:empty):has(button[hidden]) { display:none !important; }
+}
 </style>
 </head>
 <body data-theme="dark">
@@ -10751,6 +10756,7 @@ checkSession();
   });
   const barra = document.createElement('aside');
   barra.style.cssText = 'position:fixed;z-index:100000;top:0;left:0;right:0;background:#29201a;color:#fff;padding:9px 12px;text-align:center;font:14px system-ui;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:4px;max-height:35vh;overflow:auto;overflow-wrap:anywhere';
+  barra.id = 'avisoOperacion';
   barra.innerHTML = '<strong>Apartados y créditos</strong> <span id="pruebaEstado" role="status"></span> <button type="button" id="pruebaReintentar" hidden>Confirmar operación pendiente</button>';
   document.body.append(barra);
   const estado = barra.querySelector('#pruebaEstado');
@@ -10767,7 +10773,14 @@ checkSession();
       tx.onerror=()=>reject(tx.error||Error('No se pudo leer la operación'));
     });
   }
-  const avisar=s=>{ estado.textContent=s; };
+  let cierreAviso;
+  const avisar=(s, temporal=false)=>{
+    clearTimeout(cierreAviso);
+    estado.textContent=s;
+    if (temporal && window.matchMedia('(max-width: 767px)').matches) {
+      cierreAviso=setTimeout(()=>{ if (!hayPendiente && estado.textContent===s) estado.textContent=''; }, 3500);
+    }
+  };
   function ponerBoton(){ boton.hidden=!hayPendiente; boton.disabled=ocupada; barra.setAttribute('aria-busy',String(ocupada)); }
   async function aplicar(datos){
     if(ocupada) return;
@@ -10822,7 +10835,7 @@ checkSession();
       const mensajeMantenimiento={perdonar_interes:'Interés perdonado.',restablecer_interes:'Importe original restablecido.',archivar_cliente:'Cliente archivado.',restaurar_cliente:'Cliente restaurado.',crear_cliente:'Cliente creado.',entregar_producto:'Producto entregado.',revertir_entrega:'Entrega revertida.',cancelar_cuenta:'Cuenta cancelada.',restaurar_cuenta:'Cuenta restaurada.',editar_cliente:'Cliente actualizado.',editar:'Abono actualizado.',confirmar:'Abono confirmado.',anular:'Abono anulado.',restaurar:'Abono restaurado.',alta:'Cuenta y abono inicial verificados.',editar_cuenta:'Cuenta actualizada.',aprobar_cuenta:'Solicitud aprobada.',rechazar_cuenta:'Solicitud rechazada.'};
       avisar(mensajeMantenimiento[p.clase]||(p.clase==='grupo' ? ('Pago confirmado · '+(j.resultado.reparto||j.resultado.abonos).length+' créditos') :
         p.clase==='reversion' ? 'Interés revertido; quedó el historial.' :
-        p.clase==='interes' ? 'Interés confirmado.' : 'Abono confirmado.'));
+        p.clase==='interes' ? 'Interés confirmado.' : 'Abono confirmado.'), true);
       try {
         if (!(await loadData())) throw Error('No se actualizó pantalla');
         if(p.clase==='crear_cliente' && (window._returnToCredito||window._returnToApartado)){
