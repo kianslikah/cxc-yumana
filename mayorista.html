@@ -418,6 +418,14 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
 .nf-cliente-btn.bloqueado svg{display:none;}
 .nf-cliente-nota{font-size:12px; color:var(--muted); margin-top:6px;}
 .it-precio.falta{border-color:var(--red) !important;}
+@keyframes entradaVista {
+  from { opacity: .35; transform: translateX(var(--desde, 18px)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view-section.entrada { animation: entradaVista 320ms ease-out; }
+  .view-section.regreso { --desde: -18px; }
+}
 </style>
 </head>
 <body>
@@ -2314,8 +2322,10 @@ function itemsDeFactura(facturaId){
     .sort(function(a, b){ return (a.orden || 0) - (b.orden || 0); });
 }
 function abrirDetalleCliente(id){
+  recordarOrigen();
+  document.getElementById('btnVolverClientes').textContent = '← Volver ' +
+    ({panel:'al panel', clientes:'a clientes', facturas:'a facturas', pedidos:'a pedidos'}[vistaActual] || 'a clientes');
   currentDetalleId = id;
-  renderDetalle();
   switchView('detalle');
 }
 function renderDetalle(){
@@ -3305,7 +3315,20 @@ function exportarFacturasCSV(){
 
 // Vistas de la caja. En modo caja no se abre ninguna vista del administrador (ni al revés).
 var VISTAS_CAJA = ['caja', 'cajaficha', 'cajareg'];
-function switchView(view){
+var vistaActual = null;
+var origenFicha = null;
+function recordarOrigen(){
+  origenFicha = {vista: vistaActual, ventana: window.scrollY, principal: document.querySelector('.layout-main').scrollTop};
+}
+function volverDeFicha(){
+  var origen = origenFicha;
+  switchView(origen ? origen.vista : (esAdmin() ? 'clientes' : 'caja'), origen);
+  if(origen && origen.buscador && vistaActual === 'caja'){
+    document.getElementById('cajaBuscador').style.display = 'flex';
+    document.getElementById('cbResultados').scrollTop = origen.resultados;
+  }
+}
+function switchView(view, regreso){
   if(CURRENT_USER){
     var vistaDeCaja = VISTAS_CAJA.indexOf(view) >= 0;
     if(esAdmin() && vistaDeCaja) view = 'panel';
@@ -3313,7 +3336,12 @@ function switchView(view){
   }
   document.querySelectorAll('.nav-item').forEach(function(b){ b.classList.toggle('active', b.dataset.view === view); });
   document.querySelectorAll('.view-section').forEach(function(s){ s.style.display = 'none'; });
-  document.getElementById('view-' + view).style.display = 'block';
+  var seccion = document.getElementById('view-' + view);
+  seccion.classList.toggle('entrada', vistaActual !== view);
+  seccion.classList.toggle('regreso', !!regreso);
+  seccion.style.display = 'block';
+  vistaActual = view;
+  if(view !== 'detalle' && view !== 'cajaficha') origenFicha = null;
   if(view === 'panel') renderPanel();
   if(view === 'facturas') renderFacturas();
   if(view === 'detalle') renderDetalle();
@@ -3325,8 +3353,8 @@ function switchView(view){
   // cerrar el drawer móvil al navegar
   document.getElementById('sidebar').classList.remove('open');
   document.getElementById('scrim').classList.remove('show');
-  var lm = document.querySelector('.layout-main'); if(lm) lm.scrollTop = 0;
-  window.scrollTo(0,0);
+  var lm = document.querySelector('.layout-main'); if(lm) lm.scrollTop = regreso ? regreso.principal : 0;
+  window.scrollTo(0, regreso ? regreso.ventana : 0);
 }
 function toggleSidebarMovil(){
   var sb2 = document.getElementById('sidebar');
@@ -3782,12 +3810,19 @@ function cajaBuscadorRender(texto){
     return '<button type="button" class="fs-item" data-cid="' + c.id + '"><div class="nm">' + prEsc(c.nombre) + tagNoVender(c) + '</div>' + (sub ? '<div class="sb">' + sub + '</div>' : '') + '</button>';
   }).join('') + (lista.length > CAJA_LIMITES.LISTA ? '<div class="fs-vacio">Hay ' + (lista.length - CAJA_LIMITES.LISTA) + ' clientes más: escribe para filtrar.</div>' : '');
   cont.querySelectorAll('.fs-item').forEach(function(el){
-    el.addEventListener('click', function(){ cajaCerrarBuscador(); cajaAbrirFicha(this.dataset.cid); });
+    el.addEventListener('click', function(){ cajaAbrirFicha(this.dataset.cid, true); });
   });
 }
 
 // ----- Ficha de un cliente -----
-async function cajaAbrirFicha(id){
+async function cajaAbrirFicha(id, desdeBuscador){
+  recordarOrigen();
+  if(desdeBuscador){
+    origenFicha.buscador = true;
+    origenFicha.resultados = document.getElementById('cbResultados').scrollTop;
+    cajaCerrarBuscador();
+  }
+  document.getElementById('btnCajaVolver').textContent = desdeBuscador ? '← Volver al buscador' : '← Volver a clientes';
   CAJA_ID = id; CAJA_CUENTA = null; CAJA_AVISO = '';
   switchView('cajaficha');
   await cajaCargarCuenta();
@@ -4299,7 +4334,7 @@ document.querySelectorAll('#facFiltros .method-opt').forEach(function(btn){
     renderFacturas();
   });
 });
-document.getElementById('btnVolverClientes').addEventListener('click', function(){ switchView('clientes'); });
+document.getElementById('btnVolverClientes').addEventListener('click', volverDeFicha);
 document.getElementById('abCancelar').addEventListener('click', function(){ document.getElementById('modalAbono').classList.remove('active'); });
 pintarMetodos('abMetodos', ABONO_METODO, function(m){ ABONO_METODO = m; });
 protegerBoton('abGuardar', guardarAbono);
@@ -4322,7 +4357,7 @@ document.getElementById('cbInput').addEventListener('keydown', function(e){
   if(e.key === 'Enter') clearTimeout(CB_TIMER);
   cajaTeclaBuscador(e, 'cbInput', cajaBuscadorRender, 'cbResultados', cajaCerrarBuscador);
 });
-document.getElementById('btnCajaVolver').addEventListener('click', function(){ switchView('caja'); });
+document.getElementById('btnCajaVolver').addEventListener('click', volverDeFicha);
 document.getElementById('btnCajaRegActualizar').addEventListener('click', cajaCargarRegistros);
 pintarMetodos('cpMetodos', CP_METODO, function(m){ CP_METODO = m; cajaAyudaMetodo(); });
 document.getElementById('cpCancelar').addEventListener('click', function(){ document.getElementById('modalCajaPago').classList.remove('active'); });
