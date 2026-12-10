@@ -306,6 +306,13 @@ async function cargarApps(rol){
         ? '<span class="app-badge badge-view">'+(a.id==='mayoristas' ? 'Modo caja' : 'Solo consulta')+'</span>'
         : '<span class="app-badge badge-full">Acceso completo</span>';
       var destino=(a.url && a.url!=='#') ? a.url : '#';
+      if (/(?:^|\/)Apartados_Yumana_App\.html(?:[?#]|$)/.test(destino)) {
+        var enlace = new URL(destino, location.href);
+        if (enlace.origin===location.origin && enlace.pathname==='/Apartados_Yumana_App.html') {
+          enlace.searchParams.set('aviso','1');
+          destino=enlace.href;
+        }
+      }
       var clickable = destino!=='#';
       var tag = clickable ? 'a' : 'div';
       var href = clickable ? ('href="'+escP(destino)+'"') : '';

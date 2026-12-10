@@ -1086,6 +1086,7 @@ input:checked + .toggle-slider::before{transform:translateX(20px);}
 }
 .toast.show{display:block;}
 .toast.s{border-color:var(--green); color:var(--green-soft);}
+.toast.confirmada{bottom:calc(12px + env(safe-area-inset-bottom)); width:max-content; padding:7px 12px; border-radius:18px; border-color:var(--green); color:var(--text); pointer-events:none; z-index:100001;}
 .toast.e{border-color:var(--red); color:var(--red-soft);}
 .toast.i{border-color:var(--blue); color:#a3c8e8;}
 
@@ -2075,7 +2076,7 @@ body[data-theme=dark] :is(#btnAbCr,#btnAbonarCr,#btnAbCrDetail,#btnSaveAb){backg
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 'use strict';
@@ -10882,13 +10883,13 @@ checkSession();
     });
   }
   window.puedeCambiarOperador=async()=>{const p=await transaccion('readonly');return !ocupada&&(!p||!!p.operadorLocal&&p.operadorLocal!==currentUserApp?.id)};
-  let cierreAviso;
-  const avisar=(s, temporal=false)=>{
-    clearTimeout(cierreAviso);
-    estado.textContent=s;
-    if (temporal && window.matchMedia('(max-width: 767px)').matches) {
-      cierreAviso=setTimeout(()=>{ if (!hayPendiente && estado.textContent===s) estado.textContent=''; }, 3500);
+  const avisar=(mensaje, confirmado=false)=>{
+    if (confirmado) {
+      estado.textContent='';
+      toast(mensaje, 'confirmada');
+      return;
     }
+    estado.textContent=mensaje;
   };
   function ponerBoton(){ boton.hidden=!hayPendiente; boton.disabled=ocupada; barra.setAttribute('aria-busy',String(ocupada)); }
   async function aplicar(datos){
