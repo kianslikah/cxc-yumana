@@ -313,6 +313,13 @@ async function cargarApps(rol){
           destino=enlace.href;
         }
       }
+      if (/(?:^|\/)Proveedores_yumana\.html(?:[?#]|$)/.test(destino)) {
+        var enlaceProv = new URL(destino, location.href);
+        if (enlaceProv.origin===location.origin && enlaceProv.pathname==='/Proveedores_yumana.html') {
+          enlaceProv.searchParams.set('v','20261215');
+          destino=enlaceProv.href;
+        }
+      }
       var clickable = destino!=='#';
       var tag = clickable ? 'a' : 'div';
       var href = clickable ? ('href="'+escP(destino)+'"') : '';
