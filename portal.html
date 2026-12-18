@@ -309,7 +309,7 @@ async function cargarApps(rol){
       if (/(?:^|\/)Apartados_Yumana_App\.html(?:[?#]|$)/.test(destino)) {
         var enlace = new URL(destino, location.href);
         if (enlace.origin===location.origin && enlace.pathname==='/Apartados_Yumana_App.html') {
-          enlace.searchParams.set('aviso','1');
+          enlace.searchParams.set('v','20261218');
           destino=enlace.href;
         }
       }

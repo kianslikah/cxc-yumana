@@ -4707,17 +4707,15 @@ function cliSearchInit(targetHiddenId, preselectId) {
   }
 
   function buscar(texto) {
-    var q = (texto || '').toLowerCase().trim();
+    var q = normalizar(texto).trim();
     if (!q) { list.style.display = 'none'; return; }
     // Filtrar por nombre o cédula o teléfono
     var matches = CLIENTES.filter(function(c){
-      var hay = (c.nombre || '').toLowerCase() + ' ' +
-                (c.cedula || '').toLowerCase() + ' ' +
-                (c.telefono || '').toLowerCase();
+      var hay = normalizar([c.nombre, c.cedula, c.telefono].join(' '));
       return hay.indexOf(q) >= 0;
     });
     if (matches.length === 0) {
-      list.innerHTML = '<div class="cli-empty">Sin resultados para "' + q.replace(/</g,'&lt;') + '"</div>';
+      list.innerHTML = '<div class="cli-empty">Sin resultados para "' + escHtml(texto.trim()) + '"</div>';
       list.style.display = 'block';
       return;
     }

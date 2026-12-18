@@ -2,6 +2,7 @@
 
 Detalle de lo que ya está hecho. El CLAUDE.md solo guarda las reglas; consultar este archivo cuando una tarea toque una de estas partes.
 
+- **Créditos y Apartados (18 de diciembre de 2026).** Al crear o editar un crédito o apartado, el buscador de clientes admite nombres y apellidos con o sin tilde y conserva la escritura original al seleccionar la ficha.
 - **Proveedores (15 de diciembre de 2026).** Se retiraron de Estadísticas los paneles de deuda vencida por antigüedad, pagos a tiempo este mes e historial de cambios con ganancia. Se eliminaron las consultas de facturas y abonos que solo usaban esos paneles.
 - **Créditos y Apartados (10 de diciembre de 2026).** La confirmación del abono aparece brevemente al pie de la pantalla y permite seguir usando el buscador.
 - **Mayorista completo:** panel de control con KPIs, clientes con plazos 30/60 días, facturas con vencimiento automático, abonos repartidos a lo más viejo, saldo a favor automático, precios pactados por cliente, nota de entrega y estado de cuenta en PDF corporativo, envío directo por WhatsApp, estadísticas con Chart.js, exportar CSV, editar/anular con recálculo, drawer móvil. Integrado al portal.
