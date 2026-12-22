@@ -397,6 +397,89 @@
     .fg-row{grid-template-columns:1fr;}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+  #nav [hidden]{display:none}
+/* INICIO COBROS CSS */
+.lq{--lq-mute:var(--text-2,#abb3c1);--lq-line:var(--border,#344254);--lq-accent:var(--gold-bright,#ebbb67);font-size:14px;font-variant-numeric:tabular-nums;line-height:1.5;max-width:1160px;margin:auto}
+.lq .lq-head,.lq .lq-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lq h2,.lq h3,.lq p{margin:0}.lq h2{font-size:22px}.lq h3{font-size:16px;letter-spacing:-.2px;margin-bottom:8px}
+.lq small,.lq p,.lq .lq-key{font-size:13px;color:var(--lq-mute);line-height:1.55}.lq p{margin:8px 0 0}
+.lq .lq-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));margin-top:14px}
+.lq article,.lq details{background:var(--surface,#17212e);border:1px solid var(--lq-line);border-radius:15px;padding:16px;min-width:0}
+.lq .lq-amount{font-weight:750;letter-spacing:-.025em;font-size:clamp(21px,2vw,29px);margin-bottom:5px;display:block}
+.lq .lq-highlight{color:var(--lq-accent)}.lq .lq-warn{color:var(--orange,#ffac75)}
+.lq .lq-row{border-top:1px solid var(--lq-line);padding:7px 0;font-size:13px}
+.lq .lq-row b{margin-left:auto}.lq .lq-bar{height:8px;background:var(--lq-line);border-radius:6px;overflow:hidden;margin:10px 0 14px}
+.lq .lq-bar i{display:block;height:100%;background:var(--orange,#ea995d)}
+.lq summary,.lq button{cursor:pointer;font:inherit;font-weight:650}.lq summary{padding:2px}
+.lq button{border:1px solid var(--lq-line);border-radius:9px;padding:7px 12px;background:transparent;color:var(--lq-accent)}
+.lq details{margin-top:12px}.lq details[open] summary{margin-bottom:10px}
+.lq .lq-day{display:grid;grid-template-columns:.9fr repeat(4,1fr);gap:6px;text-align:right;border-top:1px solid var(--lq-line);padding:8px 0;font-size:13px}
+.lq .lq-day>*:first-child{text-align:left}.lq .lq-day:first-of-type{color:var(--lq-mute);border:0}
+.lq .lq-day small{grid-column:1/-1;text-align:left}.lq .lq-day span:before{display:none}
+@media(max-width:880px){
+.lq .lq-day{grid-template-columns:1fr 1fr;text-align:left}.lq .lq-day:first-of-type{display:none}
+.lq .lq-day span:before{content:attr(data-label);display:block;font-size:11px;color:var(--lq-mute)}
+.lq .lq-day b{grid-column:1/-1}.lq article,.lq details{padding:13px}}
+/* FIN COBROS CSS */
+/* LQ ESTILOS INICIO */
+#nav [data-sec="liquidez"][hidden]{display:none!important}
+.lp #lp-guardar{background:var(--lp-active);color:#171516;font-weight:700}
+.lp #lp-estado{font-size:13px;color:var(--lq-mute)}
+.lp #lp-corte article{margin:10px 0;padding:12px}
+.lp #lp-corte select{display:block}
+.lp .lp-form input{box-sizing:border-box}
+.lq.lp{max-width:1160px;margin:0 auto 24px;font-variant-numeric:tabular-nums;--lp-panel:var(--surface,#171f2c);--lp-active:var(--gold-soft,#f4c87d)}
+.lp .lp-nav,.lp .lp-form,.lp .lp-flex{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lp .lp-nav{margin:14px 0 18px;padding:5px;background:var(--lp-panel);border:1px solid var(--lq-line);border-radius:14px}
+.lp .lp-nav button{flex:1 1 auto;color:var(--lq-mute);border-color:transparent}
+.lp button[aria-pressed=true],.lp .lp-nav button[aria-pressed=true]{border-color:#c7a15880;background:#d3a45718;color:var(--lp-active)}
+.lp .lp-flex{justify-content:space-between;margin:10px 0}
+.lp .lp-form{margin:10px 0 2px;align-items:end}
+.lp .lp-form label{flex:1 1 130px;color:var(--lq-mute);font-size:12px}
+.lp input:not([type=checkbox]),.lp select{font:inherit;font-size:16px;line-height:1.25;background:var(--bg,#10151e);color:inherit;border:1px solid var(--lq-line);border-radius:8px;min-width:0;padding:9px 10px;max-width:100%}
+.lp .lp-form input{display:block;width:100%;color:var(--text,#edf0f7);margin-top:3px}
+.lp :is(input,button,select,summary):focus-visible{outline:2px solid var(--lp-active);outline-offset:2px}
+.lp .lp-form button,.lp .lp-flex button{min-height:38px}
+.lp .lp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.lp .lp-kpis article{padding:14px 16px}
+.lp .lp-kpis b{display:block;font-size:clamp(17px,1.55vw,25px);letter-spacing:-.025em;line-height:1.6}
+.lp .lp-kpis article:first-child{background:linear-gradient(110deg,#c4933521,#c4933507);border-color:#cfac695e}
+.lp .lp-kpis article:first-child b{color:var(--lp-active)}
+.lp .lp-notice{border-left:3px solid var(--orange,#ffbd83);padding:9px 12px;margin:13px 0;background:#ce884512;color:inherit;font-size:13px}
+.lp .lp-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lp .lp-choices button{text-align:left;font-size:13px;line-height:1.5;color:var(--lq-mute)}
+.lp .lp-choices button b{display:block;font-size:16px;color:var(--text,#f0f1f5)}
+.lp .lp-days{margin-top:16px}.lp .lp-days details{margin:0;background:transparent;padding:0;border:0;border-radius:0;border-top:1px solid var(--lq-line)}
+.lp .lp-tr,.lp .lp-days summary{display:grid;align-items:center;grid-template-columns:1.25fr repeat(3,1fr);gap:8px;text-align:right}
+.lp .lp-days summary{padding:11px 0;font-size:14px;font-weight:500;margin-bottom:0!important;list-style:none}
+.lp .lp-days summary::-webkit-details-marker{display:none}.lp .lp-days summary span:first-child:before{content:'＋';margin-right:6px;color:var(--lp-active)}
+.lp .lp-days details[open] summary span:first-child:before{content:'−'}
+.lp .lp-tr{font-size:12px;color:var(--lq-mute);padding:6px 0}
+.lp .lp-days :is(summary,.lp-tr)>:first-child{text-align:left}
+.lp .lp-days details[open]{padding-bottom:10px}
+.lp .lp-days details[open] .lq-row{padding:6px 10px;background:var(--bg,#10151e)}
+.lp .lp-tags{color:var(--lp-active);text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:700}
+.lp .lp-acuerdos summary{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
+.lp .lp-acuerdos summary small{font-weight:400;display:block}
+.lp .lp-acuerdos summary>span:last-child{text-align:right;margin-left:auto}
+.lp .lp-acuerdos p{overflow-wrap:anywhere}
+.lp summary:hover,.lp button:hover{color:var(--lp-active)}
+.lp [hidden]{display:none!important}
+@media(max-width:1050px){.lp .lp-choices,.lp .lp-kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){
+.lp .lp-nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}.lp .lp-nav button{padding:8px 4px;font-size:13px}
+.lp .lp-choices button,.lp .lp-kpis article{padding:9px}.lp .lp-choices button{font-size:12px}
+.lp .lp-kpis small{font-size:11.5px}.lp .lp-choices button b{font-size:14px}
+.lp .lp-days summary{font-size:12px;grid-template-columns:1fr 1fr;gap:5px}
+.lp .lp-days summary :nth-child(3){text-align:left}.lp .lp-days summary :nth-child(3):before{content:'Pagos ';color:var(--lq-mute)}
+.lp .lp-days summary :nth-child(2):before{content:'Meta ';color:var(--lq-mute)}
+.lp .lp-days summary :nth-child(4):before{content:'Cierre ';color:var(--lq-mute)}
+.lp .lp-tr{display:none}.lp .lp-flex select,.lp .lp-flex input:not([type=checkbox]){width:100%}.lp .lp-acuerdos summary{font-size:13px}
+}
+
+.lp input[type=date]{-webkit-appearance:none;width:100%!important;max-width:100%}.lp button:disabled{opacity:.6;cursor:wait}
+
+/* LQ ESTILOS FIN */
 </style>
 </head>
 <body>
@@ -482,7 +565,7 @@
       <div class="fg"><label>Tasa a la que pagas (Bs/$)</label><input type="number" id="aTasaPagada" placeholder="Ej: 810" step="0.01" inputmode="decimal" oninput="actualizarCalc()"></div>
     </div>
     <div id="aCamposUsdt" style="display:none;">
-      <div class="fg"><label>% que ganaste en el USDT (0 si no ganaste)</label><input type="number" id="aPctUsdt" placeholder="Ej: 3" step="0.01" inputmode="decimal" oninput="actualizarCalc()"></div>
+      <div class="fg"><label>Descuento al comprar USDT (%) · 2 % si pagaste $980 por 1.000 USDT</label><input type="number" id="aPctUsdt" placeholder="0" min="0" max="99.99" step="0.01" inputmode="decimal" oninput="actualizarCalc()"></div>
       <div class="fg"><label>Tasa a la que vendiste el USDT en Bs (Bs/$)</label><input type="number" id="aTasaVentaUsdt" placeholder="Ej: 860" step="0.01" inputmode="decimal" oninput="actualizarCalc()"></div>
       <div class="fg"><label>Tasa a la que pagas (Bs/$)</label><input type="number" id="aTasaPagadaUsdt" placeholder="Ej: 810" step="0.01" inputmode="decimal" oninput="actualizarCalc()"></div>
     </div>
@@ -624,7 +707,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v45-2026-06-29-boton-no-colgado';
+const APP_VERSION='v20261222-liquidez';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -641,12 +724,13 @@ let posicionDetalle=0;
 let animacionVista;
 function cambiarVista(destino, direccion){
   var anterior=VISTA;
+  if(anterior==='liquidez'&&destino!=='liquidez')descartarBorradorLiquidez();
   VISTA=destino;
   if(anterior===destino) return;
   if(animacionVista) animacionVista.cancel();
   var contenido=document.getElementById('content');
   if(!contenido.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var secciones=['lista','vencer','stats','flujo','config'];
+  var secciones=['lista','vencer','stats','flujo','liquidez','config'];
   var sentido=direccion || (secciones.indexOf(destino)>=secciones.indexOf(anterior)?1:-1);
   animacionVista=contenido.animate([
     {opacity:.12,transform:'translateX('+(18*sentido)+'px)'},
@@ -704,10 +788,11 @@ async function auditarProv(accion, detalle){
   catch(e){ console.warn('auditoría', e); }
 }
 
-async function traerTodo(tabla, columnas){
+async function traerTodo(tabla, columnas, proveedorId){
   var todo=[], desde=0, tam=1000;
   while(true){
     var q=sb.from(tabla).select(columnas).order('id',{ascending:true}).range(desde, desde+tam-1);
+    if(proveedorId)q=q.eq('proveedor_id',proveedorId);
     var r=await q;
     if(r.error) throw r.error;
     var lote=r.data||[];
@@ -729,22 +814,18 @@ function conTimeout(promesa, ms){
 async function refrescarProveedor(provId){
   if(!provId) return;
   try{
-    var rf=await conTimeout(sb.from('prov_facturas')
-      .select('id,proveedor_id,num,llegada,vence,monto,abonado,disputada,esperando_doc,pronto_pago,foto_url,desc_factura')
-      .eq('proveedor_id',provId)
-      .gte('monto',-999999999), 12000);
-    if(rf.error) throw rf.error;
-    DATA.facturasPorProv[provId]=rf.data||[];
+    var facturas=await conTimeout(traerTodo('prov_facturas',
+      'id,proveedor_id,num,llegada,vence,monto,abonado,disputada,esperando_doc,pronto_pago,foto_url,desc_factura',provId),12000);
     var rp=await conTimeout(sb.from('prov_proveedores')
       .select('id,proveedor,telefono,credito_a_favor,favorito,notas')
       .eq('id',provId).single(), 12000);
-    if(!rp.error&&rp.data){
-      var i=DATA.proveedores.findIndex(function(x){ return x.id===provId; });
-      if(i>=0) DATA.proveedores[i]=rp.data; else DATA.proveedores.push(rp.data);
-    }
+    if(rp.error||!rp.data)throw Error('Proveedor sin actualizar');
+    DATA.facturasPorProv[provId]=facturas;
+    var i=DATA.proveedores.findIndex(function(x){ return x.id===provId; });
+    if(i>=0) DATA.proveedores[i]=rp.data; else DATA.proveedores.push(rp.data);
   }catch(e){
     // si falla o tarda demasiado, no colgar: intentar refresco global pero sin bloquear indefinido
-    try{ await conTimeout(cargarDatos(true), 12000); }
+    try{ if(!await conTimeout(cargarDatos(true),12000))throw Error('Sin actualización'); }
     catch(e2){ toast('Se guardó, pero no se pudo actualizar la pantalla. Lo que ves puede estar desactualizado: recarga la página.','error'); }
   }
 }
@@ -786,7 +867,8 @@ async function cargarUsuario(user){
   document.getElementById('sideRole').textContent=rol;
   document.getElementById('sideAvatar').textContent=ini(nombre);
   renderNav();
-  cargarDatos();
+  await cargarDatos();
+  habilitarLiquidez();
 }
 
 function renderNav(){
@@ -796,11 +878,12 @@ function renderNav(){
     '<div class="nav-item" data-sec="vencer">'+ico('alert')+'<span>Por vencer</span></div>'+
     '<div class="nav-item" data-sec="stats">'+ico('chart')+'<span>Estadísticas</span></div>'+
     '<div class="nav-item" data-sec="flujo">'+ico('flujo')+'<span>Planificador</span></div>'+
+    '<div class="nav-item" hidden data-sec="liquidez">'+ico('chart')+'<span>Liquidez</span></div>'+
     '<div class="nav-item" data-sec="config">'+ico('config')+'<span>Configuración</span></div>';
   nav.querySelectorAll('.nav-item').forEach(function(it){
     it.addEventListener('click',function(){
       var sec=this.dataset.sec;
-      if(sec==='lista') irLista(); else if(sec==='vencer') irVencer(); else if(sec==='stats') irStats(); else if(sec==='flujo') irFlujo(); else irConfig();
+      if(sec==='lista') irLista(); else if(sec==='vencer') irVencer(); else if(sec==='stats') irStats(); else if(sec==='flujo') irFlujo(); else if(sec==='liquidez')irLiquidez(); else irConfig();
       cerrarSidebarMovil();
     });
   });
@@ -825,8 +908,10 @@ async function cargarDatos(soloRefrescar){
     DATA.proveedores=provs;
     DATA.facturasPorProv=porProv;
     if(!soloRefrescar) irLista();
+    return true;
   }catch(e){
     if(!soloRefrescar) c.innerHTML='<div class="denied"><h2>Error al cargar</h2><p>'+esc(e.message)+'</p></div>';
+    return false;
   }
 }
 
@@ -1130,8 +1215,8 @@ function renderFlujo(){
   var vencidas=items.filter(function(x){ return x.dias!==null && x.dias<0; });
   var totalVencido=r2(vencidas.reduce(function(s,x){ return s+x.saldo; },0));
 
-  // lo que vence dentro del horizonte (de hoy hasta FLUJO_DIAS)
-  var enHorizonte=items.filter(function(x){ return x.dias!==null && x.dias>=0 && x.dias<=FLUJO_DIAS; });
+  // El día cero es hoy. Usar el mismo intervalo en el total, la meta y el desglose.
+  var enHorizonte=items.filter(function(x){ return x.dias!==null && x.dias>=0 && x.dias<FLUJO_DIAS; });
   var totalHorizonte=r2(enHorizonte.reduce(function(s,x){ return s+x.saldo; },0));
 
   // total a cubrir = vencido (urgente) + lo que vence en el horizonte
@@ -1140,18 +1225,11 @@ function renderFlujo(){
   const meta=metaFlujo(totalCubrir,fechaMetaFlujo,FLUJO_DIAS);
   var porDia=meta.diario;
 
-  // ritmo real: promedio diario de pagos del ultimo mes (de stats si esta disponible)
-  var ritmoReal=null;
-  if(STATS_DATA&&STATS_DATA.pagMes&&STATS_DATA.pagMes.length){
-    var ult=STATS_DATA.pagMes.slice().sort(function(a,b){return b.mes.localeCompare(a.mes);})[0];
-    if(ult) ritmoReal=r2(Number(ult.total_pagado)/30);
-  }
-
   // desglose por semana
   var semanas=[];
   var nSem=Math.ceil(FLUJO_DIAS/7);
   for(var s=0;s<nSem;s++){
-    var ini=s*7, fin=Math.min((s+1)*7-1,FLUJO_DIAS);
+    var ini=s*7, fin=Math.min((s+1)*7-1,FLUJO_DIAS-1);
     var enSem=enHorizonte.filter(function(x){ return x.dias>=ini && x.dias<=fin; });
     var montoSem=r2(enSem.reduce(function(a,x){ return a+x.saldo; },0));
     semanas.push({ ini:ini, fin:fin, monto:montoSem, n:enSem.length });
@@ -1159,7 +1237,7 @@ function renderFlujo(){
 
   var chips=[7,15,30,60,90];
   var html=
-    '<div class="page-head"><h1>Planificador de flujo</h1><p>La meta se reparte de lunes a sábado. Las facturas conservan su fecha de vencimiento.</p></div>'+
+    '<div class="page-head"><h1>Planificador de flujo</h1><p>Vencimientos originales desde hoy. El reparto de lunes a sábado incluye atrasos y envíos aún por acreditar. Revisa los envíos antes de volver a pagar.</p></div>'+
     '<div class="flujo-chips">'+
       chips.map(function(d){ return '<button class="fchip'+(FLUJO_DIAS===d?' active':'')+'" data-d="'+d+'">'+d+' días</button>'; }).join('')+
     '</div>'+
@@ -1178,16 +1256,6 @@ function renderFlujo(){
       '<div class="fm-card"><div class="fm-lbl">Vence en '+FLUJO_DIAS+' días</div><div class="fm-num" style="color:var(--orange);">'+fmtUSD(totalHorizonte)+'</div></div>'+
       '<div class="fm-card"><div class="fm-lbl">Total a cubrir</div><div class="fm-num" style="color:var(--gold-bright);">'+fmtUSD(totalCubrir)+'</div></div>'+
     '</div>';
-
-  // comparacion con ritmo real
-  if(!meta.domingo && ritmoReal!==null && ritmoReal>0){
-    if(ritmoReal>=porDia){
-      html+='<div class="ritmo-box ritmo-ok">Tu ritmo actual de pagos es de <b>'+fmtUSD(ritmoReal)+'/día</b> (promedio del último mes). Vas <b>holgado</b>: cubres lo que necesitas ('+fmtUSD(porDia)+'/día) sin apretarte.</div>';
-    } else {
-      var falta=r2(porDia-ritmoReal);
-      html+='<div class="ritmo-box ritmo-alerta">Tu ritmo actual es de <b>'+fmtUSD(ritmoReal)+'/día</b>, pero necesitas <b>'+fmtUSD(porDia)+'/día</b>. Te faltan <b>'+fmtUSD(falta)+' por día</b> para ir al día. Considera acelerar cobros o renegociar plazos.</div>';
-    }
-  }
 
   // desglose por semana
   html+='<div class="stat-card"><h3>Desglose por semana</h3><div class="desc">Cuánto vence en cada tramo del horizonte de '+FLUJO_DIAS+' días.</div>';
@@ -1671,35 +1739,38 @@ function calcEspecial(metodo, monto){
                       {lbl:'Te costó (real)', val:fmtUSD(costoReal)},
                       {lbl:'Ganancia (diferencial)', val:fmtUSD(gan), gan:true}] };
   }
-  // USDT → Bs: dos capas (ganancia USDT + diferencial de tasa)
+  // El descuento se aplica a los USDT utilizados, una sola vez.
   if(metodo==='USDT→Bs'){
-    var pct=parseFloat(document.getElementById('aPctUsdt').value)||0;
-    var tVenta=parseFloat(document.getElementById('aTasaVentaUsdt').value)||0;
-    var tPagU=parseFloat(document.getElementById('aTasaPagadaUsdt').value)||0;
-    if(tVenta<=0||tPagU<=0) return null;
-    // Capa 1: para cubrir un abono de 'monto' en deuda, los USDT que realmente pusiste
-    var usdtReal=r2(monto*(1-pct/100));           // te costó menos por el % ganado en USDT
-    var ganUsdt=r2(monto-usdtReal);               // ganancia capa USDT
-    // Capa 2: diferencial de tasa (vendiste a tVenta, pagas a tPagU)
-    var bsEnt=r2(monto*tPagU);
-    var costoEnUsd=r2(bsEnt/tVenta);              // lo que cubriste con USDT vendidos a tVenta
-    var ganDif=r2(monto-costoEnUsd);
-    var ganTotal=r2(ganUsdt+ganDif);
-    return { tipo:'usdt', ganancia:ganTotal, ganUsdt:ganUsdt, ganDif:ganDif,
-             pct:pct, tasaVenta:tVenta, tasaPagada:tPagU, efectivoSalido:usdtReal, tasa:null,
-             detalle:[{lbl:'Ganancia USDT ('+pct+'%)', val:fmtUSD(ganUsdt), gan:true},
-                      {lbl:'Ganancia diferencial', val:fmtUSD(ganDif), gan:true},
-                      {lbl:'Ganancia total', val:fmtUSD(ganTotal), gan:true}] };
+    const campo=document.getElementById('aPctUsdt');
+    const pct=Number(campo.value),venta=Number(document.getElementById('aTasaVentaUsdt').value);
+    const pago=Number(document.getElementById('aTasaPagadaUsdt').value);
+    if(!campo.validity.valid||![monto,venta,pago,pct].every(Number.isFinite)||
+       monto<=0||venta<=0||pago<=0||pct<0||pct>=100)return null;
+    const bs=r2(monto*pago),usdt=bs/venta,costo=r2(usdt*(1-pct/100));
+    if(!Number.isSafeInteger(Math.round(costo*100))||costo<=0)return null;
+    const ganancia=r2(monto-costo),ganDif=r2(monto-r2(usdt)),ganUsdt=r2(ganancia-ganDif);
+    return {tipo:'usdt',bsEntregados:bs,usdt,ganancia,ganUsdt,ganDif,pct,tasaVenta:venta,
+      tasaPagada:pago,efectivoSalido:costo,tasa:null,
+      detalle:[{lbl:'Bolívares entregados',val:fmtBs(bs)},
+        {lbl:'USDT vendidos',val:usdt.toLocaleString('es-VE',{maximumFractionDigits:6})},
+        {lbl:'Costo de los USDT utilizados',val:fmtUSD(costo)},
+        {lbl:'Ahorro al comprar USDT',val:fmtUSD(ganUsdt)},
+        {lbl:'Diferencial de tasas',val:fmtUSD(ganDif)},
+        {lbl:ganancia<0?'Pérdida total':'Ahorro total',val:fmtUSD(Math.abs(ganancia)),gan:ganancia>0}]};
   }
   return null;
 }
 function fmtBs(n){ return (Number(n)||0).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2})+' Bs'; }
+let formularioAbono=0;
+const abonosEnCurso=new Set();
 function abrirAbono(facId){
   var p=DATA.proveedores.find(function(x){ return x.id===PROV_ACTUAL; });
   var facs=DATA.facturasPorProv[PROV_ACTUAL]||[];
   var f=facs.find(function(x){ return x.id===facId; });
   if(!f) return;
   var saldo=r2((f.monto||0)-(f.abonado||0));
+  if(abonosEnCurso.has(f.id)){ toast('El abono sigue en curso. Espera la respuesta y revisa el historial.','error');return; }
+  formularioAbono++;
   ABONO_FAC=f; ABONO_METODO=null;
   document.getElementById('abonoSub').textContent=(f.num?'Factura '+f.num:'Factura s/n')+' · Saldo '+fmtUSD(saldo)+' · '+(p?p.proveedor:'');
   document.getElementById('aMonto').value='';
@@ -1730,7 +1801,7 @@ function abrirAbono(facId){
   document.getElementById('modalAbono').classList.add('show');
   setTimeout(function(){ document.getElementById('aMonto').focus(); },100);
 }
-function cerrarAbono(){ document.getElementById('modalAbono').classList.remove('show'); ABONO_FAC=null; ABONO_METODO=null; }
+function cerrarAbono(){ formularioAbono++;document.getElementById('modalAbono').classList.remove('show'); ABONO_FAC=null; ABONO_METODO=null; }
 // Guía bajo el monto: a dónde va el dinero. Usa lo que está en pantalla; al guardar se vuelve a leer fresco de la base.
 function saldoAbonoFac(){ return ABONO_FAC ? r2((ABONO_FAC.monto||0)-(ABONO_FAC.abonado||0)) : 0; }
 function deudaEnPantalla(provId){
@@ -1789,10 +1860,15 @@ async function deudaFrescaProveedor(provId){
   }catch(e){ return null; }
 }
 async function confirmarAbono(){
-  if(!ABONO_FAC) return;
+  if(!ABONO_FAC||abonosEnCurso.has(ABONO_FAC.id)||document.getElementById('aConfirm').disabled)return;
+  const id=ABONO_FAC.id,metodo=ABONO_METODO,version=formularioAbono,saldoVisto=saldoAbonoFac();
+  const mismoFormulario=()=>version===formularioAbono&&ABONO_FAC?.id===id;
+  const valores=()=>JSON.stringify(Array.from(document.querySelectorAll('#modalAbono input,#modalAbono textarea,#modalAbono select'),
+    campo=>[campo.value,campo.checked]));
+  const inicial=valores();
   var monto=parseFloat(document.getElementById('aMonto').value);
   var msg=document.getElementById('aMsg'); msg.className='modal-msg'; msg.textContent='';
-  if(!monto||monto<=0){ msg.className='modal-msg error'; msg.textContent='Escribe un monto válido.'; return; }
+  if(!Number.isFinite(monto)||monto<=0||monto!==r2(monto)){ msg.className='modal-msg error'; msg.textContent='Escribe un monto positivo con hasta dos decimales.'; return; }
   if(!ABONO_METODO){ msg.className='modal-msg error'; msg.textContent='Selecciona un método de pago.'; return; }
   // Validar tasas de los métodos con diferencial
   if(ABONO_METODO==='Pago Bs'){
@@ -1810,6 +1886,7 @@ async function confirmarAbono(){
   var obs=document.getElementById('aObs').value.trim()||null;
   var transito=document.getElementById('aTransito').checked;
   var esp=calcEspecial(ABONO_METODO,monto);
+  if(metodo==='USDT→Bs'&&!esp){msg.className='modal-msg error';msg.textContent='Revisa las tasas y el descuento de compra. Debe estar entre 0 y 99,99 %.';return}
   var btn=document.getElementById('aConfirm'); btn.disabled=true; btn.innerHTML='<span class="loader"></span>';
   var listo=false;
   function liberarBoton(){ btn.disabled=false; btn.textContent='Registrar abono'; }
@@ -1817,7 +1894,14 @@ async function confirmarAbono(){
   // de guardar (2026-10-27: un pago de $1.971,99 se escribió $1.971.099 y dejó $1,9 millones a favor de MYSTIC).
   var provId=ABONO_FAC.proveedor_id||PROV_ACTUAL;
   var deuda=await deudaFrescaProveedor(provId);
-  if(deuda!==null && monto>deuda+0.01){
+  if(!mismoFormulario())return;
+  if(inicial!==valores()||metodo!==ABONO_METODO||provId!==(ABONO_FAC.proveedor_id||PROV_ACTUAL)){
+    msg.className='modal-msg error';msg.textContent='Cambió el abono. Revisa los datos y vuelve a confirmar.';liberarBoton();return;
+  }
+  if(deuda===null){
+    msg.className='modal-msg error';msg.textContent='Falta verificar el saldo actual. Vuelve a consultar antes de pagar.';liberarBoton();return;
+  }
+  if(monto>deuda+0.01){
     var prov=DATA.proveedores.find(function(x){ return x.id===provId; });
     if(!confirm('A '+(prov?prov.proveedor:'este proveedor')+' le debes en total '+fmtUSD(deuda)+'.\n\n'+
         'Este pago es de '+fmtUSD(monto)+' y dejaría '+fmtUSD(r2(monto-deuda))+' como saldo a favor.\n\n¿El monto está bien escrito?')){
@@ -1827,14 +1911,16 @@ async function confirmarAbono(){
   // Si en 20 s no terminó, AVISAR pero NO reactivar el botón: el pago puede estar llegando a la base,
   // y tocar otra vez lo duplicaba. El botón se libera solo cuando la base responde (bien o mal).
   var guardia=setTimeout(function(){
-    if(!listo){ msg.className='modal-msg error'; msg.textContent='La conexión está lenta. El pago puede estar registrándose: NO lo registres otra vez. Espera la respuesta o cierra y revisa el historial de abonos de la factura.'; }
+    if(!listo&&mismoFormulario()){ msg.className='modal-msg error'; msg.textContent='La conexión está lenta. El pago puede estar registrándose: NO lo registres otra vez. Espera la respuesta o cierra y revisa el historial de abonos de la factura.'; }
   },20000);
+  abonosEnCurso.add(id);
   try{
-    var r=await sb.rpc('prov_registrar_abono',{
-      p_factura_id:ABONO_FAC.id,
+    const solicitud={
+      p_solicitud:crypto.randomUUID(),p_saldo_visto:saldoVisto,p_deuda_vista:deuda,
+      p_factura_id:id,
       p_monto:monto,
       p_fecha:fecha,
-      p_metodo:ABONO_METODO,
+      p_metodo:metodo,
       p_titular_zelle:titular,
       p_cambiador:null,
       p_observaciones:obs,
@@ -1842,20 +1928,39 @@ async function confirmarAbono(){
       p_efectivo_salido:esp?esp.efectivoSalido:null,
       p_ganancia:esp?esp.ganancia:null,
       p_tasa_comision:esp?esp.tasa:null
-    });
-    if(r.error) throw r.error;
+    };
+    let r=await sb.rpc('prov_registrar_abono_unico',solicitud);
+    if(!r.error&&Array.isArray(r.data?.revisar)){
+      if(!mismoFormulario())return;
+      if(inicial!==valores()||ABONO_METODO!==metodo||
+          !confirm('Ya hay un pago por '+fmtUSD(monto)+' con ese método, proveedor y fecha. Revisa los comprobantes. ¿Confirmas que es otro pago distinto?')){
+        msg.textContent='No se envió otro pago. Revisa el historial.';liberarBoton();return;
+      }
+      r=await sb.rpc('prov_registrar_abono_unico',{...solicitud,p_revisados:r.data.revisar});
+    }
+    if(r.error)throw r.error;
+    if(r.data?.ok!==true||!r.data.operacion_id)throw Error('Sin confirmación');
     listo=true; clearTimeout(guardia);
-    var volverA=VISTA;
-    cerrarAbono();
-    toast('Abono registrado.');
-    await refrescarProveedor(PROV_ACTUAL);
-    if(volverA==='vencer') irVencer();
-    else irDetalle(PROV_ACTUAL);
   }catch(e){
-    listo=true; clearTimeout(guardia);
-    msg.className='modal-msg error'; msg.textContent='No se registró el abono ('+(e.message||e)+'). Revisa la conexión e intenta de nuevo.';
-    liberarBoton();
+    const aviso=e.code==='P0001'?'No se aplicó. '+e.message:
+      e.code==='PGRST202'?'El servicio de pagos no está instalado. No se envió el abono.':
+      'No se pudo confirmar el resultado. Revisa el historial de la factura antes de repetir el abono.';
+    if(mismoFormulario()){
+      msg.className='modal-msg error';msg.textContent=aviso;
+      btn.textContent='Revisa el historial';
+    }else toast(aviso,'error');
+    return;
+  }finally{
+    clearTimeout(guardia);abonosEnCurso.delete(id);
   }
+  const volverA=VISTA,volver=mismoFormulario();
+  if(volver)cerrarAbono();
+  const cerrado=formularioAbono;
+  toast('Abono registrado.');
+  await refrescarProveedor(provId);
+  if(!volver||cerrado!==formularioAbono||VISTA!==volverA)return;
+  if(volverA==='vencer')irVencer();
+  else if(PROV_ACTUAL===provId)irDetalle(provId);
 }
 
 /* ---------- modal crear/editar factura ---------- */
@@ -2030,7 +2135,7 @@ async function guardarFactura(){
     btn.disabled=false; btn.textContent='Guardar factura';
     cerrarFactura();
     toast(FAC_EDIT?'Factura actualizada.':'Factura creada.');
-    await cargarDatos(true);
+    if(!await cargarDatos(true)){toast('Factura guardada. Recarga la página para ver los saldos actuales.','error');return;}
     irDetalle(irProv);
   }catch(e){
     msg.className='modal-msg error'; msg.textContent='Error: '+(e.message||e);
@@ -2181,6 +2286,7 @@ async function planDeshacerPago(op){
   if(rf.error) throw rf.error;
   var numDe={}, provIds=[];
   (rf.data||[]).forEach(function(f){ numDe[f.id]=f.num||'(s/n)'; if(provIds.indexOf(f.proveedor_id)<0) provIds.push(f.proveedor_id); });
+  if(partes.some(p=>!Object.hasOwn(numDe,p.factura_id)))throw Error('faltan facturas del pago');
   if(provIds.length!==1) throw new Error('el pago toca facturas de varios proveedores');
   var provId=provIds[0];
   var rv=await sb.from('prov_proveedores').select('id,proveedor,credito_a_favor').eq('id',provId).single();
@@ -2192,7 +2298,7 @@ async function planDeshacerPago(op){
   var antes=r2(rv.data.credito_a_favor||0), generado=0, devuelto=0, despues=antes;
   if(hist&&hist.tipo==='generado'){
     generado=r2(hist.monto);
-    if(antes<generado-0.01) throw new Error('dejó '+fmtUSD(generado)+' de saldo a favor y al proveedor solo le quedan '+fmtUSD(antes)+': una parte ya se usó. Deshaz primero ese "Saldo a favor"');
+    if(antes<generado) throw new Error('dejó '+fmtUSD(generado)+' de saldo a favor y al proveedor solo le quedan '+fmtUSD(antes)+': una parte ya se usó. Deshaz primero ese "Saldo a favor"');
     despues=Math.max(r2(antes-generado),0);
   } else if(hist&&hist.tipo==='aplicado'){
     devuelto=total; despues=r2(antes+devuelto); // el saldo a favor que este pago usó vuelve al proveedor
@@ -2216,41 +2322,20 @@ async function deshacerPago(a){
   if(plan.devuelto>0) aviso+='Usó '+fmtUSD(plan.devuelto)+' de saldo a favor: se le devuelve al proveedor.\n';
   aviso+='\nEsas facturas vuelven a deber lo que este pago les abonó. Queda copia en la auditoría.';
   if(!confirm(aviso)) return;
-  // Cuatro pasos en este orden: rastro → partes del pago → movimiento de saldo a favor → saldo a favor.
-  // Si uno falla a mitad, se dice exactamente cuál, para terminarlo a mano (sin repetir lo que ya se hizo).
-  var paso='guardar el rastro en la auditoría', hecho=false;
   try{
-    var ra=await sb.from('prov_auditoria').insert({ fecha:new Date().toISOString(), usuario:(currentUserApp&&currentUserApp.nombre)||'app', accion:'deshacer_pago',
-      detalle:'Deshizo el pago '+plan.op+' a '+plan.proveedor+' del '+plan.fecha+' ('+plan.metodo+'): $'+plan.total+' en '+plan.partes.length+' parte(s)'+
-        (plan.generado>0?' + $'+plan.generado+' que había quedado a favor':'')+'. Saldo a favor antes $'+plan.antes+', después $'+plan.despues+
-        '. Copia: '+JSON.stringify({ abonos:plan.partes, historial:plan.hist }) });
-    if(ra.error) throw ra.error;
-    paso='quitar las partes del pago';
-    var rd=await sb.from('prov_abonos').delete().eq('operacion_id',plan.op); // el trigger recalcula el abonado de cada factura
-    if(rd.error) throw rd.error;
-    hecho=true; // desde aquí, un fallo deja el pago a medias
-    if(plan.hist){
-      paso='quitar el movimiento del saldo a favor';
-      var rh=await sb.from('prov_historial_creditos').delete().eq('id',plan.hist.id);
-      if(rh.error) throw rh.error;
-    }
-    if(plan.despues!==plan.antes){
-      paso='ajustar el saldo a favor';
-      // Solo si nadie lo cambió desde que se leyó
-      var ru=await sb.from('prov_proveedores').update({ credito_a_favor:plan.despues }).eq('id',plan.provId).eq('credito_a_favor',plan.creditoLeido).select('id');
-      if(ru.error) throw ru.error;
-      if(!(ru.data||[]).length) throw new Error('el saldo a favor cambió mientras tanto');
-    }
+    const r=await sb.rpc('prov_deshacer_pago',{p_operacion:plan.op,p_proveedor:plan.provId,
+      p_partes:plan.partes,p_historial:plan.hist,p_credito:plan.antes});
+    if(r.error)throw r.error;
+    if(r.data?.ok!==true||r.data.partes!==plan.partes.length)throw Error('Sin confirmación');
+    toast('Se revirtió el pago completo.');
   }catch(e){
-    if(!hecho){ toast('No se deshizo el pago ('+(e.message||e)+'). Nada cambió.','error'); return; }
-    alert('El pago quedó deshecho A MEDIAS.\n\nFalló el paso "'+paso+'" ('+(e.message||e)+').\n\nNo lo vuelvas a intentar: avísale a Claude con este mensaje para terminarlo.');
-    await refrescarProveedor(PROV_ACTUAL); irDetalle(PROV_ACTUAL);
-    return;
+    toast(e.code==='P0001'?'No se revirtió el pago. '+e.message:
+      'No se pudo verificar la reversión. Revisa el historial antes de repetirla.','error');
   }
-  toast('Pago deshecho. Las facturas vuelven a deber.');
-  await refrescarProveedor(PROV_ACTUAL);
-  irDetalle(PROV_ACTUAL);
+  await refrescarProveedor(plan.provId);
+  if(PROV_ACTUAL===plan.provId)irDetalle(plan.provId);
 }
+
 async function eliminarAbono(abonoId, facId, monto){
   var a=null, partes=0;
   try{
@@ -2645,6 +2730,7 @@ function toggleSidebarMovil(){
 }
 
 async function logout(){
+  ocultarLiquidez();
   await sb.auth.signOut();
   location.reload();
 }
@@ -2763,6 +2849,684 @@ document.getElementById('edAbCancel').addEventListener('click',cerrarEditAbono);
 document.getElementById('edAbGuardar').addEventListener('click',guardarEditAbono);
 document.getElementById('modalEditAbono').addEventListener('click',function(e){ if(e.target===this) cerrarEditAbono(); });
 
+/* LQ PLAN INICIO */
+// Fechas civiles (días UTC), dinero en centavos. El cobro al cierre sirve para el pago siguiente.
+function distribuirMetas(base,dias,minimo,objetivos){
+  if(![base,minimo,...dias.flatMap(x=>[x.pago,x.adicional,x.retiro]),...objetivos.values()].every(v=>Number.isSafeInteger(v)&&v>=0))
+    throw new Error('Revisa los importes de la proyección.');
+  const abiertos=[],exigencias=new Map();
+  let caja=base;
+  function exigir(fecha,importe){
+    const n=abiertos.length;
+    if(importe>(exigencias.get(n)?.importe||0))exigencias.set(n,{n,importe,fecha});
+  }
+  for(const x of dias){
+    caja-=x.pago+x.adicional;
+    exigir(x.d,minimo-caja);
+    if(x.abre)abiertos.push(x.d);
+    caja-=x.retiro;
+    exigir(x.d,Math.max(minimo,objetivos.get(x.d)||0)-caja);
+  }
+  const urgente=exigencias.get(0)?.importe||0;
+  // Elegir el tramo que más exige por día. Cubrir sus centavos sobrantes al principio.
+  const metas=new Map(),tramos=[];
+  let pos=0,acum=urgente;
+  for(;;){
+    let tramo=null;
+    for(const e of exigencias.values()){
+      if(e.n<=pos||e.importe<=acum)continue;
+      if(!tramo||BigInt(e.importe-acum)*BigInt(tramo.n-pos)>BigInt(tramo.importe-acum)*BigInt(e.n-pos))tramo=e;
+    }
+    if(!tramo)break;
+    const monto=tramo.importe-acum,n=tramo.n-pos,parte=Math.floor(monto/n);
+    for(let k=0;k<n;k++)metas.set(abiertos[pos+k],parte+Number(k<monto%n));
+    tramos.push({desde:abiertos[pos],hasta:abiertos[tramo.n-1],limite:tramo.fecha,monto,n});
+    pos=tramo.n;acum=tramo.importe;
+  }
+  // El cierre es condicional al aporte previo. Se muestra aparte de los cobros del día.
+  let proyectado=base+urgente,neto=0,objetivo=0;
+  const filas=dias.map(x=>{
+    const meta=metas.get(x.d)||0;
+    const antes=proyectado-x.pago-x.adicional;
+    proyectado=antes+meta-x.retiro;
+    objetivo+=meta;
+    neto+=x.neto;
+    return {...x,meta,previoMeta:antes,cierreMeta:proyectado,netoAcumulado:neto,objetivo,desvio:neto-objetivo};
+  });
+  return {filas,tramos,urgente,objetivo};
+}
+
+// Un único contrato para la sesión autorizada y para las pruebas sin red. Dinero en centavos.
+const PlanLiquidez=(()=>{
+ const iso=d=>new Date(d*86400000).toISOString().slice(0,10);
+ function dia(s){
+   const d=Date.parse(s+'T00:00:00Z')/86400000;
+   if(!Number.isInteger(d)||iso(d)!==s)throw Error('Fecha inválida');
+   return d;
+ }
+ function cent(v){
+   if(!Number.isSafeInteger(v)||v<0)throw Error('Importe inválido');
+   return v;
+ }
+ const suma=(xs,f)=>xs.reduce((s,x)=>s+f(x),0);
+ const llave=(fecha,i)=>fecha.slice(0,7)+'/'+i;
+ const fechaMes=(d,i,num)=>{const f=new Date(d*86400000);return Date.UTC(f.getUTCFullYear(),f.getUTCMonth()+i,num)/86400000};
+ function verificar(r){
+   const p=r.plan;
+   if(!p||p.version!==1||p.fecha!==r.fecha)return 'Hace falta conciliar la caja y los acuerdos con el corte actual.';
+   const inicio=dia(p.fecha),act=new Map(r.registros.map(f=>[f.id,f]));
+   if(act.size!==r.registros.length||act.size!==p.facturas.length)return 'Cambió el conjunto de facturas abiertas.';
+   if(cent(p.caja.total)!==cent(p.caja.zelle)+cent(p.caja.efectivo)+cent(p.caja.usdt))throw Error('Caja sin conciliar');
+   cent(p.reserva);cent(p.objetivo);cent(p.ideal);cent(p.futuro);p.cierres.forEach(dia);
+   for(const f of p.facturas){
+     const g=act.get(f.id);
+     if(!g||!f.id||['vence','llegada','saldo','importe','transito'].some(k=>f[k]!==g[k]))
+       return 'Cambió una factura, su saldo o el dinero en tránsito. Revisa el corte antes de calcular metas.';
+     act.delete(f.id);
+     dia(f.vence);dia(f.llegada);
+     const disponible=cent(f.saldo)-cent(f.transito)-cent(f.ajuste);
+     for(const cuotas of [f.base,f.abonos]){
+       if(cuotas.some((c,i)=>dia(c.fecha)<inicio||!cent(c.monto)||(i&&cuotas[i-1].fecha>c.fecha))||disponible<0||
+          ((cuotas.length||dia(f.vence)>=inicio)&&suma(cuotas,c=>c.monto)!==disponible))
+         throw Error('Cuotas sin conciliar');
+     }
+   }
+   if(act.size||suma(p.facturas,f=>f.saldo)!==r.proveedores.deuda||
+     suma(p.facturas,f=>f.transito)!==r.proveedores.transito)throw Error('Saldos sin conciliar');
+   if(p.prestamos.length!==2)throw Error('Préstamos sin conciliar');
+   for(const x of p.prestamos){
+     cent(x.saldo);cent(x.tasa);
+     if(!cent(x.dia)||x.dia>28||dia(x.proximo)<inicio||Number(x.proximo.slice(8))!==x.dia)throw Error('Fecha de interés inválida');
+   }
+   return '';
+ }
+ function opciones(){return {modo:'inicio',calendario:'base',hoy:true,capital:{},anticipos:{},avances:{},vista:'metas',mes:1}}
+ function calcular(p,o){
+   const inicio=dia(p.fecha),fin=fechaMes(inicio,1,0),ultimo=fechaMes(inicio,2,0);
+   const cerrado=new Set(p.cierres),mov=new Map(),prestamos=[],acuerdos=[];
+   function poner(fecha,monto,titulo,medio=''){
+     if(!monto)return;
+     if(!mov.has(fecha))mov.set(fecha,[]);
+     mov.get(fecha).push({monto,titulo,medio});
+   }
+   for(const f of p.facturas){
+     const limite=f.saldo-f.transito-f.ajuste;
+     const cuotas=f[o.calendario].map(c=>({...c}));
+     const lista=Object.hasOwn(o.anticipos,f.id)?o.anticipos[f.id]:[];
+     const anticipos=lista.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha));
+     if(suma(anticipos,a=>cent(a.monto))>limite)throw Error('Los abonos superan el saldo pendiente de '+f.proveedor+' · '+f.numero+'.');
+     for(const anticipo of anticipos){
+       if(!anticipo.monto||dia(anticipo.fecha)<inicio)throw Error('Revisa el abono y la fecha.');
+       let pendiente=anticipo.monto;
+       for(const c of cuotas){
+         if(!pendiente)break;
+         if(c.monto&&anticipo.fecha>c.fecha)throw Error('Ese abono supera la fecha prevista del '+c.fecha.split('-').reverse().join('/')+' para '+f.proveedor+'.');
+         const usar=Math.min(pendiente,c.monto);pendiente-=usar;c.monto-=usar;
+       }
+     }
+     const pagos=[...anticipos,...cuotas.filter(x=>x.monto)].sort((a,b)=>a.fecha.localeCompare(b.fecha));
+     for(const x of pagos)poner(x.fecha,x.monto,f.proveedor+' · '+f.numero,f.medio);
+     acuerdos.push({...f,pagos,anticipos,cuotas:cuotas.filter(x=>x.monto),libre:limite-suma(pagos,x=>x.monto)});
+   }
+   p.prestamos.forEach((x,i)=>{
+     let saldo=x.saldo;
+     for(let m=0;m<=12;m++){
+       const fecha=iso(fechaMes(inicio,m,x.dia));
+       if(fecha<x.proximo)continue;
+       const id=llave(fecha,i),interes=Math.round(saldo*x.tasa/10000),capital=cent(o.capital[id]??0);
+       if(capital>saldo)throw Error('El abono supera el saldo del préstamo en '+fecha+'.');
+       const despues=saldo-capital;
+       prestamos.push({id,i,m,fecha,saldo,interes,capital,despues,siguiente:Math.round(despues*x.tasa/10000)});
+       poner(fecha,interes,'Interés · día '+x.dia);poner(fecha,capital,'Capital voluntario · día '+x.dia);
+       saldo=despues;
+     }
+   });
+   const dias=Array.from({length:ultimo-inicio+1},(_,i)=>{
+     const d=inicio+i,fecha=iso(d),partes=mov.get(fecha)||[];
+     const v=o.avances[fecha];
+     return {d,fecha,partes,pago:suma(partes,x=>x.monto),adicional:0,retiro:0,neto:v?cent(v.cobro)-cent(v.gasto):0,
+       abre:(i!==0||o.hoy)&&!cerrado.has(fecha)&&new Date(d*86400000).getUTCDay()!==0};
+   });
+   const vuelta=dias.find(x=>x.d>fin&&x.abre);
+   if(!vuelta)throw Error('Sin jornadas de reapertura');
+   const apertura=suma(dias.filter(x=>x.d>fin&&x.d<=vuelta.d),x=>x.pago);
+   const mes=dias.filter(x=>x.d<=fin),enero=dias.filter(x=>x.d>fin);
+   const planes={};
+   for(const [tipo,destino] of Object.entries({mes:0,inicio:apertura,reserva:p.reserva,recuperar:p.reserva})){
+     const ambos=tipo==='recuperar';
+     planes[tipo]=distribuirMetas(p.caja.total,ambos?dias:mes,tipo==='reserva'?p.reserva:0,new Map([[ambos?ultimo:fin,destino]]));
+   }
+   const plan=planes[o.modo],a=plan.filas.slice(0,mes.length);
+   const segunda=o.modo==='recuperar'?null:distribuirMetas(a.at(-1).cierreMeta,enero,0,new Map([[ultimo,p.reserva]]));
+   const siguiente=segunda?segunda.filas:plan.filas.slice(mes.length);
+   const filas=[...a,...siguiente];
+   let saldo=p.caja.total,anterior=null,bajo=null,riesgo=null;
+   for(const f of filas){
+     saldo-=f.pago;
+     if(!bajo&&saldo<p.reserva)bajo={fecha:f.fecha,saldo};
+     if(!riesgo&&saldo<0)riesgo={...f,falta:-saldo,hasta:anterior};
+     saldo+=f.neto;
+     if(!riesgo&&saldo<0)riesgo={...f,falta:-saldo,hasta:null,alCierre:true};
+     if(!bajo&&saldo<p.reserva)bajo={fecha:f.fecha,saldo};
+     f.cierreAnotado=saldo;
+     if(f.abre)anterior=f.fecha;
+   }
+   return {planes,filas,acuerdos,prestamos,mes:a,enero:siguiente,apertura,fin,ultimo,vuelta:vuelta.fecha,riesgo,bajo,
+      neto:suma(a,x=>x.meta),pagos:suma(a,x=>x.pago),pagosEnero:suma(siguiente,x=>x.pago),sinPlan:suma(acuerdos,f=>f.libre),
+      urgente:plan.urgente,urgenteSiguiente:segunda?.urgente||0,caja:a.at(-1).cierreMeta};
+ }
+ return {verificar,calcular,opciones,iso,dia,suma};
+})();
+
+// Cada revisión conserva su corte. Un pago real solo se registra en la pantalla de la factura.
+function estadoLiquidez(r){
+  const o=PlanLiquidez.opciones(),v=r.estado||{};
+  for(const k of ['modo','calendario','hoy','capital','anticipos','avances','mes']){
+    if(Object.hasOwn(v,k))o[k]=v[k];
+  }
+  if(!['inicio','reserva','mes','recuperar'].includes(o.modo)||!['base','abonos'].includes(o.calendario)||
+     typeof o.hoy!=='boolean'||!Number.isInteger(o.mes)||o.mes<1||o.mes>12)throw Error('Opciones incompletas');
+  return o;
+}
+function estadoParaGuardar(o){
+  const {vista,...resto}=o;
+  return JSON.parse(JSON.stringify(resto));
+}
+function panelCorte(r,importe,entrada,guardar,cuentas){
+  const p=r.plan,M=PlanLiquidez,hoy=r.fecha;
+  if(!guardar||!p||!Array.isArray(p.facturas)||!Array.isArray(p.prestamos)||!p.caja||!r.registros)return null;
+  const copia=JSON.parse(JSON.stringify(p)),viejas=new Map(copia.facturas.map(f=>[f.id,f]));
+  const cambios=[],revisar=[],eliminadas=new Set(viejas.keys());
+  const fecha=f=>f.split('-').reverse().join('/');
+  const monto=n=>'$'+(n/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  copia.fecha=hoy;
+  copia.facturas=r.registros.map(g=>{
+    const v=viejas.get(g.id);
+    eliminadas.delete(g.id);
+    const etiqueta=cuentas?.(g.id);
+    const f={...(v||{numero:etiqueta?.numero||g.id.slice(-8),proveedor:etiqueta?.proveedor||'Factura nueva',medio:'',nota:'Revisar condiciones con el proveedor.',ajuste:0}),...g};
+    if(g.transito>g.saldo||!g.llegada||!g.vence)throw Error('Verifica las fechas y el tránsito del registro '+g.id.slice(-8)+'.');
+    const cambio=!v||['saldo','vence','llegada','importe','transito'].some(k=>g[k]!==v[k]);
+    const vencidas=v&&[...v.base,...v.abonos].some(t=>t.fecha<hoy);
+    if(cambio||vencidas){
+      const pendiente=g.saldo-g.transito;
+      const id=revisar.length;
+      const propuesta=v?.base?.[0]?.fecha||g.vence;
+      const programar=!(v&&!v.base.length&&g.vence<hoy);
+      const tope=propuesta<hoy?hoy:propuesta;
+      cambios.push(`<article><b>${esc(f.proveedor)} · ${esc(f.numero)}</b>
+        <p>${v?'Antes '+monto(v.saldo)+' · ':''}Saldo actual ${monto(g.saldo)} · En tránsito ${monto(g.transito)} · Vence ${fecha(g.vence)}</p>
+        ${v?.ajuste?'<p>Ajuste anterior de '+monto(v.ajuste)+'. Confirma si sigue pendiente antes de volver a descontarlo.</p>':''}
+        <div class="lp-form"><label>Pago pendiente<input name="dia${id}" type="date" min="${hoy}" value="${tope}"></label>
+        ${entrada('ajuste'+id,'Descuento aún pendiente',cambio?0:f.ajuste)}</div>
+        ${g.vence<hoy?`<label><input type="checkbox" name="flex${id}" ${programar?'':'checked'}> Dejar vencida sin fecha de pago</label>`:''}
+        </article>`);
+      revisar.push({f,id,pendiente});
+    }
+    return f;
+  }).sort((a,b)=>a.vence.localeCompare(b.vence)||a.proveedor.localeCompare(b.proveedor));
+  for(const id of eliminadas){
+    const f=viejas.get(id);
+    cambios.push('<p>'+esc(f.proveedor)+' · '+esc(f.numero)+' ya no figura entre las abiertas. Verifica el pago en el historial.</p>');
+  }
+  const sig=x=>{
+    const d=new Date(hoy+'T00:00:00Z');
+    return [0,1].map(i=>new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+i,x.dia)).toISOString().slice(0,10)).filter(k=>k>=hoy);
+  };
+  const html=`<details id="lp-corte"><summary>Actualizar caja y conciliar saldos</summary>
+    <form><p>Último corte · ${fecha(p.fecha)}. Indica el dinero disponible ahora, descontando salidas y comisiones. Incluye solo movimientos confirmados.</p>
+    <div class="lp-form">${entrada('efectivo','Efectivo',p.caja.efectivo)+entrada('usdt','USDT',p.caja.usdt)+entrada('zelle','Zelle',p.caja.zelle)+entrada('reserva','Reserva',p.reserva)}</div>
+    <h3>Préstamos</h3>
+    ${copia.prestamos.map((x,i)=>`<div class="lp-form">${entrada('saldo'+i,'Capital pendiente · día '+x.dia,x.saldo)}
+     <label>Próximo interés pendiente<select name="proximo${i}" required><option value="">Selecciona la fecha</option>${sig(x).map(k=>`<option value="${k}" ${x.proximo===k?'selected':''}>${fecha(k)}</option>`).join('')}</select></label></div>`).join('')}
+    <p>Si un interés anterior sigue pendiente, resuélvelo antes de cambiar el corte. No se descuentan abonos simulados del capital real.</p>
+    ${cambios.length?'<h3>Revisar cambios</h3><p>Comprueba cada fecha y ajuste. Las facturas modificadas pasan a un solo pago en ambos calendarios al confirmar el nuevo corte.</p>'+cambios.join(''):''}
+    <p>El nuevo corte parte de estos saldos. Reinicia los avances, anticipos y capital simulado. El historial conserva la versión guardada.</p>
+    <label><input name="acepto" type="checkbox" required> Revisé la caja, los préstamos y las facturas.</label>
+    <div class="lp-form"><button type="submit">Guardar nuevo corte</button></div><p role="alert" class="lq-warn"></p></form></details>`;
+  function conectar(c){
+    const form=c.querySelector('#lp-corte form');if(!form)return;
+    form.onsubmit=async e=>{
+      e.preventDefault();const campos=new FormData(form),boton=form.querySelector('button'),aviso=form.querySelector('[role=alert]');
+      try{
+        boton.disabled=true;aviso.textContent='Verificando saldos…';
+        const leer=k=>{if(!campos.get(k)?.trim())throw Error('Completa los importes o indica cero.');return importe(campos.get(k))};
+        const efectivo=leer('efectivo'),usdt=leer('usdt'),zelle=leer('zelle');
+        copia.caja={efectivo,usdt,zelle,total:efectivo+usdt+zelle};copia.reserva=leer('reserva');
+        copia.prestamos.forEach((x,i)=>{x.saldo=leer('saldo'+i);x.proximo=campos.get('proximo'+i)});
+        for(const {f,id,pendiente} of revisar){
+          f.ajuste=leer('ajuste'+id);
+          if(f.ajuste>pendiente)throw Error('El ajuste supera el saldo de '+f.proveedor+'.');
+          const fecha=campos.get('dia'+id),monto=pendiente-f.ajuste;
+          f.base=campos.has('flex'+id)||!monto?[]:[{fecha,monto}];f.abonos=f.base;
+          f.nota='Corte del '+hoy+'. Verifica cualquier acuerdo anterior. '+String(viejas.get(f.id)?.nota||'').slice(-500);
+        }
+        if(revisar.length||eliminadas.size)copia.descripcionAbonos='Se aplican los abonos del calendario vigente. Revisa los importes por factura en Acuerdos.';
+        const opciones=M.opciones();opciones.calendario=r.estado?.calendario||'base';opciones.modo=r.estado?.modo||'inicio';
+        const fallo=M.verificar({...r,plan:copia});if(fallo)throw Error(fallo);
+        M.calcular(copia,opciones);
+        if(!confirm('¿Guardar el nuevo corte con '+monto(copia.caja.total)+' disponibles y '+copia.facturas.length+' facturas abiertas?')){aviso.textContent='';return}
+        await guardar(copia,opciones,true);
+      }catch(err){aviso.textContent=err.message||'Revisa los datos antes de guardar.'}
+      finally{boton.disabled=false}
+    };
+  }
+  return {html,conectar};
+}
+
+function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cuentas=null){
+  const p=r.plan,M=PlanLiquidez;
+  const datosCobros=vistaCobrosLQ(r,privada);
+  let problema='';
+  try{problema=M.verificar(r)}catch{problema='Faltan datos del plan o no cuadran las cifras.'}
+  let panel=null;
+  try{panel=panelCorte(r,importe,entrada,guardar,cuentas)}catch(err){problema=err.message}
+  if(problema){
+    c.innerHTML='<section class="lq lp"><div class="lp-notice" role="alert">'+esc(problema)+' Las metas están en pausa.</div>'+(panel?.html||'')+'</section>'+datosCobros;panel?.conectar(c);
+    const actualizar=c.querySelector('#lq-recargar');if(actualizar)actualizar.onclick=recargar;
+    return null;
+  }
+  const o=anterior||estadoLiquidez(r);
+  let referencia=JSON.stringify(estadoParaGuardar(estadoLiquidez(r)));
+  const hayCambios=()=>referencia!==JSON.stringify(estadoParaGuardar(o));
+  const dinero=n=>(n<0?'−':'')+'$'+(Math.abs(n)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fechas=new Intl.DateTimeFormat('es-VE',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  const formatoMes=new Intl.DateTimeFormat('es-VE',{month:'long',year:'numeric',timeZone:'UTC'});
+  const fecha=s=>fechas.format(new Date(s+'T00:00:00Z')).replaceAll('.','');
+  const tituloMes=s=>formatoMes.format(new Date(s+'T00:00:00Z'));
+  function importe(v){
+    if(v==='')return 0;
+    if(!/^\d{1,10}([,.]\d{1,2})?$/.test(v.trim()))throw Error('Usa dólares sin separadores de miles y hasta dos decimales.');
+    return Math.round(Number(v.trim().replace(',','.'))*100);
+  };
+  function entrada(k,label,v){return `<label>${label}<input name="${k}" inputmode="decimal" autocomplete="off" maxlength="13" placeholder="0,00" value="${v==null?'':(v/100).toFixed(2).replace('.',',')}"></label>`}
+  const linea=(t,n)=>`<div class="lq-row"><span>${t}</span><b>${dinero(n)}</b></div>`;
+  const kpi=(t,n,pie)=>`<article><small>${t}</small><b>${dinero(n)}</b><small>${pie}</small></article>`;
+  const alerta=t=>`<div class="lp-notice">${t}</div>`;
+  const medio=k=>({efectivo:'Efectivo',usdt:'USDT',zelle:'Zelle'})[k]||'Por definir';
+  const opciones=[['metas','Metas diarias'],['acuerdos','Acuerdos'],['prestamos','Préstamos'],['cobros','Cobros y compras']];
+  const botones=(k,list)=>list.map(([v,n])=>`<button type="button" data-lp="${k}" data-v="${v}" aria-pressed="${o[k]===v}">${n}</button>`).join('');
+  const calendarios=()=>`<div class="lp-flex"><div class="lp-form">${botones('calendario',[['base','Calendario base'],['abonos','Con abonos']])}</div>
+   <small>${o.calendario==='base'?'Fechas y descuentos previstos':'Alternativa para las facturas con abonos'}</small></div>`;
+  function tabla(lista){
+    return `<div class="lp-tr"><span>Fecha y detalle</span><span>Meta neta</span><span>Pagos</span><span>Caja con meta</span></div>`+
+      lista.map(f=>`<details data-dia="${f.fecha}"><summary><span>${fecha(f.fecha)}${o.avances[f.fecha]?' · ✓':''}</span>
+        <b class="lq-highlight">${dinero(f.meta)}</b><span>${dinero(f.pago)}</span><span>${dinero(f.cierreMeta)}</span></summary>
+        ${f.partes.map(x=>linea(esc(x.titulo)+(x.medio?' · '+medio(x.medio):''),x.monto)).join('')||'<small>Sin pagos programados.</small>'}
+        ${o.avances[f.fecha]?linea('Neto anotado',f.neto)+linea('Diferencia respecto a la meta',f.neto-f.meta)+linea('Caja con pagos previstos y solo lo anotado',f.cierreAnotado):''}
+        <form class="lp-form" data-avance="${f.fecha}">${entrada('cobro','Cobros nuevos',o.avances[f.fecha]?.cobro)}${entrada('gasto','Gastos del negocio',o.avances[f.fecha]?.gasto)}
+        <button>Anotar avance</button><button type="button" data-quitar="${f.fecha}">Borrar</button></form>
+        <small>Solo movimientos posteriores al saldo inicial. Omite proveedores y préstamos incluidos. Los cobros del domingo cuentan como extra.</small></details>`).join('');
+  }
+  function metas(x){
+    const fin=x.mes.length-1,meta=x.mes[0];
+    const opcionesMeta=[['mes','Cubrir el mes'],['inicio','Cubrir reapertura'],['reserva','Mantener reserva'],['recuperar','Recuperar reserva']];
+    const ref=resumenCobrosLQ(r).referencia;
+    const metaSig=x.mes.find(f=>f.meta>0);
+    const anotadas=x.mes.filter(f=>o.avances[f.fecha]);
+    const avance=M.suma(anotadas,f=>f.neto);
+    const cambios=M.suma(x.acuerdos,f=>f.anticipos.length);
+    const explica={
+      mes:'Cubre los pagos hasta el cierre del mes. La reapertura podría necesitar un aporte adicional.',
+      inicio:'Deja '+dinero(x.apertura)+' para pagar hasta el '+fecha(x.vuelta)+' antes de cobrar. '+(x.caja<p.reserva?'El cierre quedaría '+dinero(p.reserva-x.caja)+' por debajo de la reserva.':''),
+      reserva:'Mantiene al menos '+dinero(p.reserva)+' durante el mes del corte. El mes siguiente se calcula por separado.',
+      recuperar:'Permite usar la reserva y busca volver a '+dinero(p.reserva)+' al cierre de '+tituloMes(x.vuelta)+'. Aquí ves la parte que toca reunir este mes.'
+    };
+    const partes=x.mes.flatMap(f=>f.partes);
+    const fuentes=['efectivo','usdt','zelle'].map(k=>({k,previsto:M.suma(partes.filter(t=>t.medio===k),t=>t.monto)}));
+    const libre=x.pagos-M.suma(fuentes,f=>f.previsto);
+    const hasta=fecha(x.mes.at(-1).fecha);
+    const riesgo=x.riesgo;
+    const advertencias=[];
+    if(x.bajo)advertencias.push('La caja bajaría de '+dinero(p.reserva)+' el '+fecha(x.bajo.fecha)+'.');
+    if(riesgo)advertencias.push('Primer faltante de <b>'+dinero(riesgo.falta)+'</b> '+(riesgo.alCierre?'al cierre del ':'el ')+fecha(riesgo.fecha)+'.'+(riesgo.hasta?' Última jornada previa para reunirlo · '+fecha(riesgo.hasta)+'.':''));
+
+    return `<div class="lp-flex"><div><h2>Cuánto necesitas generar</h2><small>Neto después de gastos · ${tituloMes(p.fecha)}</small></div>
+     <label><input type="checkbox" id="lp-hoy" ${o.hoy?'checked':''}> Contar el resto del día del corte</label></div>
+     <div class="lp-choices">${botones('modo',opcionesMeta.map(([v,t])=>[v,t+'<b>'+dinero(x.planes[v].filas[fin].objetivo)+'</b>']))}</div>
+     <div class="lp-kpis">${kpi('Meta del '+fecha(p.fecha),meta.meta,!meta.meta&&metaSig?'Siguiente · '+fecha(metaSig.fecha):'Cobro neto')}
+       ${kpi('Pagos del mes',x.pagos,'Desde el corte')+kpi('Neto hasta fin de mes',x.neto,'Escenario elegido')+kpi('Caja al cierre',x.caja,'Con las metas cumplidas')}</div>
+     ${x.urgente?alerta('Antes del primer cobro faltan '+dinero(x.urgente)+'. El cierre supone que consigues ese dinero por adelantado.') :''}
+     <p>${explica[o.modo]}</p>
+     ${advertencias.length?alerta('<b>Sin más cobros netos</b> · '+advertencias.join(' ')):''}
+     ${anotadas.length?linea('Neto de las jornadas anotadas',avance)+linea('Diferencia frente a esas metas',avance-M.suma(anotadas,f=>f.meta)):''}
+     ${calendarios()}
+     <p>${o.calendario==='abonos'?esc(p.descripcionAbonos):'El calendario base conserva las fechas de pago elegidas para cada factura.'}
+      Atrasos sin programar · <b>${dinero(x.sinPlan)}</b>. ${cambios?'Hay '+cambios+' anticipos simulados.':''}</p>
+     <details id="lp-fuentes"><summary>Pagos por cuenta hasta el ${hasta} · ${dinero(libre)} sin medio asignado</summary>
+       ${fuentes.map(f=>linea(medio(f.k)+' · saldo inicial',p.caja[f.k])+linea('Pagos previstos',f.previsto)+linea('Después de esos pagos',p.caja[f.k]-f.previsto)).join('')}
+       <p>Solo incluye pagos con medio definido. Aún hay que cubrir los pagos sin asignar y los gastos. El efectivo entregado a un tercero para pagar por Zelle se descuenta del efectivo.</p></details>
+     <article class="lp-days"><h3>${tituloMes(p.fecha)} · abre una fecha para ver sus pagos</h3>${tabla(x.mes)}</article>
+     <details id="lp-siguiente"><summary>${tituloMes(x.vuelta)} · pagos por ${dinero(x.pagosEnero)}</summary>
+     <p>Hasta el ${fecha(x.vuelta)} antes de cobrar se necesitan ${dinero(x.apertura)}. La meta de reserva es ${dinero(p.reserva)}.</p>
+     ${x.urgenteSiguiente?alerta('Para reabrir faltan '+dinero(x.urgenteSiguiente)+'. El siguiente mes supone que aportas ese importe.'):''}
+     <div class="lp-days">${tabla(x.enero)}</div></details>
+     ${panel?.html||''}
+     <details><summary>Caja, fuentes y supuestos</summary>
+      ${linea('Caja del corte',p.caja.total)+linea('Efectivo',p.caja.efectivo)+linea('Zelle disponible',p.caja.zelle)+linea('USDT al corte',p.caja.usdt)}
+      <p>Referencia bruta de ${dinero(ref.diario)} por jornada en Crédito, Apartado y Mayoristas. Faltan abonos del mayor y parte del contado. Las cifras registradas no se agregan al saldo inicial.</p>
+      <p>Se paga antes de cobrar. La meta de los domingos es cero. Se excluyen también ${p.cierres.map(fecha).join(', ')}. Registrar el avance no cambia las metas. Los pagos opcionales y los descuentos están sujetos a confirmación.</p>
+      <p>Objetivo de reserva a largo plazo · ${dinero(p.objetivo)} a ${dinero(p.ideal)}.</p></details>`;
+  }
+  function acuerdos(x){
+    return `<h2>Acuerdos por factura</h2><p>${x.acuerdos.length} facturas · ${dinero(r.proveedores.deuda)} de saldo documental · ${dinero(x.sinPlan)} sin programar.</p>${calendarios()}
+     <div class="lp-flex"><input id="lp-buscar" type="search" aria-label="Buscar proveedor o factura" placeholder="Proveedor o factura">
+      <label><input type="checkbox" id="lp-vencidas"> Solo vencidas</label></div>
+     <div class="lp-acuerdos">${x.acuerdos.map((f,i)=>{
+       const vencida=f.vence<p.fecha;
+       const tope=f.cuotas[0]?.fecha||M.iso(x.ultimo);
+       return `<details data-acuerdo="${i}"><summary><span>${esc(f.proveedor)} · ${esc(f.numero)}
+        <small class="${vencida?'lq-warn':''}">${vencida?'Venció':'Vence'} ${fecha(f.vence)} · ${f.pagos.length?'Plan '+f.pagos.map(t=>fecha(t.fecha)).join(' y '):'Sin fecha de pago'}</small></span>
+        <span>${dinero(f.saldo)}<small>Saldo original pendiente</small></span></summary>
+        <p>${esc(f.nota)}</p><p>Recibida ${fecha(f.llegada)} · Identificador ${esc(f.id.slice(-8))} ${f.medio?'· '+esc(f.medio.toUpperCase()):''}</p>
+        ${f.transito?linea('Ya enviado',f.transito):''}${f.ajuste?linea('Descuento o nota de crédito previstos',f.ajuste):''}
+        ${f.anticipos.map((t,j)=>`<div class="lp-flex"><span>Abono previsto · ${fecha(t.fecha)} · <b>${dinero(t.monto)}</b></span><button type="button" data-anular="${i}" data-pos="${j}">Quitar</button></div>`).join('')}
+        ${f.cuotas.map(t=>linea('Pago del '+fecha(t.fecha),t.monto)).join('')}${f.libre?linea('Sin programar',f.libre):''}
+        ${f.cuotas.length||f.libre?`<form class="lp-form" data-anticipo="${i}">
+        <label>Fecha de abono<input required type="date" min="${p.fecha}" max="${tope}" name="fecha" value="${p.fecha}"></label>
+        ${entrada('monto','Abono previsto',null)}<button>Añadir al plan</button></form>`:''}
+        <p>Se resta primero de las cuotas más antiguas de este registro. El remanente sin fecha queda visible. El plan no modifica la factura.</p></details>`;
+     }).join('')}</div>`;
+  }
+  function prestamos(x){
+    const delMes=x.prestamos.filter(f=>f.m===o.mes),total=M.suma(delMes,f=>f.despues);
+    return `<div class="lp-flex"><h2>Préstamos · capital voluntario</h2>
+       <select aria-label="Mes de los préstamos" id="lp-mes">${x.prestamos.filter(f=>f.i===0&&f.m>0).map(f=>`<option value="${f.m}" ${f.m===o.mes?'selected':''}>${tituloMes(f.fecha)}</option>`).join('')}</select></div>
+       <p>Los intereses se calculan sobre el saldo pendiente. El abono de capital reduce el interés del mes siguiente.</p>
+       ${x.prestamos.filter(f=>!f.m).map(f=>linea('Interés del '+fecha(f.fecha)+' incluido en la meta',f.interes)).join('')}
+       <form data-capital="1"><div class="lq-grid">${delMes.map(f=>`<article><h3>${fecha(f.fecha)} · ${(p.prestamos[f.i].tasa/100).toLocaleString('es-VE')} % mensual</h3>
+        ${linea('Saldo inicial',f.saldo)+linea('Interés del mes',f.interes)+linea('Capital simulado',f.capital)+linea('Saldo al cierre',f.despues)+linea('Próximo interés',f.siguiente)}
+        <div class="lp-form">${entrada('capital'+f.i,'Capital voluntario',f.capital)}</div></article>`).join('')}</div>
+       <div class="lp-form"><button>Simular capital</button><button type="button" id="lp-sin-capital">Quitar simulaciones de capital</button></div></form>
+       <div class="lp-kpis">${kpi('Salida del mes',M.suma(delMes,f=>f.interes+f.capital),'Interés y capital')+
+       kpi('Capital pendiente',total,'Tras los abonos')+kpi('Intereses siguientes',M.suma(delMes,f=>f.siguiente),'Ambos préstamos')+
+       kpi('Ahorro mensual',M.suma(delMes,f=>f.interes-f.siguiente),'Por los abonos de este mes')}</div>
+       <p>Las metas abarcan hasta ${tituloMes(x.vuelta)}. Los meses posteriores solo se muestran en el calendario de préstamos.</p>
+       <details><summary>Calendario de intereses y capital</summary>${x.prestamos.filter(f=>f.m>0).sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(f=>linea(fecha(f.fecha)+' · interés '+dinero(f.interes)+' + capital '+dinero(f.capital),f.interes+f.capital)).join('')}</details>
+       <details><summary>Financiamiento futuro</summary>
+       <p>Solo para estudiar después de reducir la deuda. ${dinero(p.futuro)} posibles quedan fuera de la caja, los pagos y el límite de compra. Tasas ilustrativas sin oferta acordada.</p>
+       ${p.prestamos.map(f=>linea('Interés adicional mensual al '+(f.tasa/100).toLocaleString('es-VE')+' %',Math.round(p.futuro*f.tasa/10000))).join('')}</details>`;
+  }
+  function pintar(mantener){
+    const busqueda=c.querySelector('#lp-buscar')?.value||'',soloVencidas=c.querySelector('#lp-vencidas')?.checked||false;
+    const x=M.calcular(p,o);
+    c.innerHTML=`<section class="lq lp">
+      <div class="lq-head"><div><div class="lp-tags">Proveedores · Liquidez</div>
+        <small>${privada?'Prueba privada sin conexión':'Plan privado'} · ${p.fecha.split('-').reverse().join('/')} · Lectura ${r.hora} Venezuela</small></div>
+        <div class="lp-form">${guardar?'<button id="lp-guardar" type="button">Guardar plan</button>':''}
+        <button type="button" id="lq-recargar">${privada?'Restablecer':'Actualizar'}</button></div></div>
+      ${guardar?`<div role="status" id="lp-estado">${hayCambios()?'Cambios sin guardar':'Guardado · versión '+Number(r.revision)} · Solo tú puedes consultar este plan.</div>`:''}
+      <div class="lp-nav">${botones('vista',opciones)}</div>
+      <div id="lp-alerta" role="alert" class="lq-warn"></div>
+      ${o.vista==='metas'?metas(x):o.vista==='prestamos'?prestamos(x):o.vista==='acuerdos'?acuerdos(x):datosCobros.replace(/<button[^>]*(?:id="lq-recargar"|data-modo="neto")[^>]*>[^<]*<\/button>/,'')}
+      ${guardar?'<p>Guardar conserva los avances y escenarios. Los pagos reales se registran en la factura.</p>':'<p>Solo lectura · Se restablece al salir o recargar.</p>'}
+    </section>`;
+    const el=s=>c.querySelector(s);
+    const advertir=t=>{el('#lp-alerta').textContent=t;el('#lp-alerta').scrollIntoView({block:'nearest'})};
+    function cambiar(fn,detalle){
+      const propuesto=JSON.parse(JSON.stringify(o));
+      try{fn(propuesto);M.calcular(p,propuesto)}
+      catch(e){advertir(e.message);return}
+      Object.assign(o,propuesto);pintar(detalle);
+    }
+    el('#lq-recargar').onclick=()=>recargar();
+    c.querySelectorAll('form').forEach(f=>{f.addEventListener('input',()=>{f.dataset.editado='1'})});
+    if(el('#lp-guardar'))el('#lp-guardar').onclick=async()=>{
+      const sinAplicar=c.querySelector('form[data-editado]');
+      if(sinAplicar){
+        advertir('Primero confirma los datos con el botón de su formulario. Luego guarda el plan.');
+        return;
+      }
+      const btn=el('#lp-guardar'),estado=el('#lp-estado'),contenido=estadoParaGuardar(o);
+      btn.disabled=true;estado.textContent='Guardando…';
+      try{
+        await guardar(p,contenido,false);
+        referencia=JSON.stringify(contenido);
+        estado.textContent='Plan guardado · versión '+r.revision;
+      }catch(e){estado.textContent=e.message}finally{btn.disabled=false}
+    };
+    if(el('#lp-corte'))panel.conectar(c);
+    c.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>cambiar(n=>{n[b.dataset.lp]=b.dataset.v}));
+    if(el('#lp-hoy'))el('#lp-hoy').onchange=e=>cambiar(n=>{n.hoy=e.target.checked});
+    if(el('#lp-mes'))el('#lp-mes').onchange=e=>cambiar(n=>{n.mes=Number(e.target.value)});
+    if(el('#lp-sin-capital'))el('#lp-sin-capital').onclick=()=>cambiar(n=>{n.capital={}});
+    if(el('#lp-buscar')){
+      const filtrar=()=>{
+        const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+        const q=normal(el('#lp-buscar').value.trim());
+        c.querySelectorAll('[data-acuerdo]').forEach(t=>{
+          const f=x.acuerdos[Number(t.dataset.acuerdo)];
+          t.hidden=(el('#lp-vencidas').checked&&f.vence>=p.fecha)||!normal(f.proveedor+' '+f.numero).includes(q);
+        });
+      };
+      el('#lp-buscar').value=busqueda;el('#lp-vencidas').checked=soloVencidas;filtrar();
+      el('#lp-buscar').oninput=filtrar;el('#lp-vencidas').onchange=filtrar;
+    }
+    c.querySelectorAll('form[data-avance],form[data-capital],form[data-anticipo]').forEach(form=>form.onsubmit=e=>{
+      e.preventDefault();const a=new FormData(form),d=form.dataset;
+      if(d.capital)cambiar(n=>x.prestamos.filter(f=>f.m===n.mes).forEach(f=>{n.capital[f.id]=importe(a.get('capital'+f.i))}));
+      if(d.anticipo!=null)cambiar(n=>{
+        const f=x.acuerdos[Number(d.anticipo)],monto=importe(a.get('monto'));
+        if(!monto)throw Error('Indica un monto positivo.');
+        n.anticipos[f.id]=[...f.anticipos,{fecha:a.get('fecha'),monto}];
+      },'[data-acuerdo="'+d.anticipo+'"]');
+      if(d.avance)cambiar(n=>{n.avances[d.avance]={cobro:importe(a.get('cobro')),gasto:importe(a.get('gasto'))}},'[data-dia="'+d.avance+'"]');
+    });
+    c.querySelectorAll('[data-anular]').forEach(b=>b.onclick=()=>cambiar(n=>{const f=x.acuerdos[Number(b.dataset.anular)];n.anticipos[f.id]=f.anticipos.filter((_,j)=>j!==Number(b.dataset.pos))},'[data-acuerdo="'+b.dataset.anular+'"]'));
+    c.querySelectorAll('[data-quitar]').forEach(b=>b.onclick=()=>cambiar(n=>{delete n.avances[b.dataset.quitar]},'[data-dia="'+b.dataset.quitar+'"]'));
+    if(mantener&&el(mantener)){
+      const t=el(mantener);if(t.parentElement.closest('details'))t.parentElement.closest('details').open=true;
+      t.open=true;t.scrollIntoView({block:'nearest'});
+    }
+  }
+  pintar();return o;
+}
+
+
+/* LQ PLAN FIN */
+/* INICIO COBROS COMPARTIDO */
+// Contrato de prov_liquidez_resumen. Fechas civiles, valores enteros en centavos y totales brutos.
+function resumenCobrosLQ(r){
+  const fallo=()=>{throw Error('Corte incompleto o inconsistente')};
+  const dia=f=>{
+    if(typeof f!=='string'||!/^\d{4}-\d\d-\d\d$/.test(f))fallo();
+    const d=new Date(f+'T00:00:00Z');
+    if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==f)fallo();
+    return +d/86400000;
+  };
+  const numeros=(obj,campos)=>{for(const k of campos.split(' '))if(!Number.isSafeInteger(obj[k])||obj[k]<0)fallo()};
+  if(!r||r.version!==1||!Array.isArray(r.dias)||r.dias.length!==31||!Array.isArray(r.compras)||r.compras.length!==7||
+    !/^([01]\d|2[0-3]):[0-5]\d$/.test(r.hora))fallo();
+  const hoy=dia(r.fecha),c=r.mayoristas,d=r.detal,p=r.proveedores;
+  if(r.ultimo_mayor!=null&&dia(r.ultimo_mayor)>hoy)fallo();
+  if(c.primera!=null&&dia(c.primera)>=hoy)fallo();
+  numeros(c,'clientes por_cobrar favor diferencias facturas atrasadas vencido semana despues sin_fecha antiguo tres');
+  numeros(d,'credito apartado credito_vencido apartado_vencido');
+  numeros(r.regularizacion,'cantidad monto');
+  numeros(p,'deuda transito falta exceso facturas semana siguientes atrasado sin_fecha');
+  if(c.antiguo>c.vencido||c.tres>c.por_cobrar||p.atrasado+p.semana+p.siguientes+p.sin_fecha>p.falta)fallo();
+  if(p.deuda-p.transito+p.exceso!==p.falta||d.credito_vencido>d.credito||d.apartado_vencido>d.apartado)fallo();
+  const concilia=c.diferencias===0&&c.por_cobrar===c.vencido+c.semana+c.despues+c.sin_fecha;
+  const fechas=r.dias.map((x,i)=>{
+    if(dia(x.fecha)!==hoy-30+i)fallo();
+    numeros(x,'credito apartado mayor zelle tardio espera revisar observado');
+    const total=x.credito+x.apartado+x.mayor;
+    if(x.zelle>total||x.tardio>total)fallo();
+    return {...x,total,domingo:new Date(x.fecha+'T00:00:00Z').getUTCDay()===0};
+  });
+  const mes=fechas.filter(x=>x.fecha.slice(0,7)===r.fecha.slice(0,7));
+  const suma=k=>mes.reduce((s,x)=>s+x[k],0);
+  const mediana=valores=>{
+    const a=valores.slice().sort((a,b)=>a-b),m=a.length/2;
+    return Math.round((a[Math.floor(m)]+a[Math.ceil(m)-1])/2);
+  };
+  // Un registro tardío pertenece al día del pago. Dejar fuera la última semana para reducir el sesgo.
+  if(!Array.isArray(r.semanas)||r.semanas.length!==8)fallo();
+  const lunes=hoy-(new Date(hoy*86400000).getUTCDay()+6)%7;
+  r.semanas.forEach((x,i)=>{
+    numeros(x,'mayor detal jornadas');
+    if(dia(x.lunes)!==lunes-7*(9-i)||x.jornadas>6)fallo();
+  });
+  const orden=r.semanas.map(x=>x.mayor+x.detal).sort((a,b)=>a-b);
+  // Mediana de cada mitad para los cuartiles. Calcular la serie conjunta antes de tomar medianas.
+  const semanal=mediana(orden);
+  const referencia={
+    semanal,diario:Math.round(semanal/6),
+    bajo:Math.round((orden[1]+orden[2])/12),alto:Math.round((orden[5]+orden[6])/12),
+    mayor:mediana(r.semanas.map(x=>x.mayor)),
+    jornadas:r.semanas.reduce((s,x)=>s+x.jornadas,0),
+    desde:r.semanas[0].lunes,hasta:new Date((lunes-9)*86400000).toISOString().slice(0,10)
+  };
+  const meses=r.compras.slice(0,-1),actual=r.compras.at(-1);
+  const hoyUTC=new Date(hoy*86400000);
+  r.compras.forEach((x,i)=>{
+    numeros(x,'entregas importe tramo');
+    if(dia(x.mes_compra)!==Date.UTC(hoyUTC.getUTCFullYear(),hoyUTC.getUTCMonth()+i-6,1)/86400000)fallo();
+  });
+  const ritmo=meses.every(x=>x.entregas>0)?{
+    mensual:mediana(meses.map(x=>x.importe)),veces:mediana(meses.map(x=>x.entregas)),
+    cierre:actual.importe+mediana(meses.map(x=>x.tramo))
+  }:null;
+  return {mes,suma,concilia,actual,ritmo,referencia};
+}
+function vistaCobrosLQ(r,local=false){
+  const {mes,suma,concilia,actual,ritmo,referencia:h}=resumenCobrosLQ(r);
+  const m=r.mayoristas,d=r.detal,p=r.proveedores;
+  const usd=n=>'$'+(n/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fecha=f=>f.slice(8)+'/'+f.slice(5,7);
+  const fila=(k,n)=>'<div class="lq-row"><span>'+k+'</span><b>'+usd(n)+'</b></div>';
+  const grande=(n,clase='')=>'<strong class="lq-amount '+clase+'">'+usd(n)+'</strong>';
+  const aviso=s=>'<p class="lq-warn">'+s+'</p>';
+  const porcentaje=m.por_cobrar?Math.round(1000*m.vencido/m.por_cobrar)/10:0;
+  const linea=(x,k,t)=>'<span data-label="'+t+'">'+(k==='mayor'&&!x[k]?'Sin registro':usd(x[k]))+'</span>';
+  const dia=x=>'<div class="lq-day"><b>'+fecha(x.fecha)+(x.fecha===r.fecha?' · parcial':x.domingo?' · dom':'')+'</b>'+
+    linea(x,'credito','Crédito')+linea(x,'apartado','Apartados')+linea(x,'mayor','Mayoristas')+linea(x,'total','Total')+
+    (x.tardio?'<small>Incluye '+usd(x.tardio)+' registrados después de esa fecha.</small>':'')+
+    (x.revisar?'<small class="lq-warn">Por revisar fuera del total · '+usd(x.observado)+'</small>':'')+'</div>';
+  return '<section class="lq" aria-label="Cobros y capital"><div class="lq-head"><div><h2>Capital y cobros</h2>'+
+    '<small>'+ (local?'Corte privado':'Última lectura')+' · '+fecha(r.fecha)+'/'+r.fecha.slice(0,4)+' · '+r.hora+' Venezuela</small></div>'+
+    (local?'<button type="button" data-modo="neto">Ver metas diarias</button>':'<button type="button" id="lq-recargar">Actualizar</button>')+'</div>'+
+    aviso('Mayoristas pendiente de conciliación. Los cobros registrados pueden subir y los saldos por cobrar pueden bajar al cargar abonos anteriores.')+
+    '<div class="lq-grid"><article><h3>Cobros registrados del 01/'+r.fecha.slice(5,7)+' al '+fecha(r.fecha)+'</h3>'+grande(suma('total'),'lq-highlight')+
+    fila('Crédito',suma('credito'))+fila('Apartados',suma('apartado'))+fila('Mayoristas · parcial',suma('mayor'))+
+    '<p>Incluye '+usd(mes.at(-1).total)+' del día en curso. Último pago mayorista '+(r.ultimo_mayor?fecha(r.ultimo_mayor)+'/'+r.ultimo_mayor.slice(0,4):'sin fecha')+'.</p>'+
+    '<p>El bruto incluye '+usd(suma('zelle'))+' en Zelle. Conciliar con los cierres antes de usarlo como caja.</p></article>'+
+    '<article><h3>Mayoristas por cobrar · provisional</h3>'+grande(m.por_cobrar)+'<small>'+m.clientes+' clientes con saldo · '+m.facturas+' facturas abiertas</small>'+
+    (concilia?'<div class="lq-bar" aria-hidden="true"><i style="width:'+porcentaje+'%"></i></div>'+
+      fila('Vencido · '+porcentaje.toLocaleString('es-VE')+' %',m.vencido)+fila('Vence en 7 días, incluido hoy',m.semana)+fila('Vence después',m.despues)+(m.sin_fecha?fila('Sin fecha',m.sin_fecha):'')+
+      (m.primera?'<p>'+m.atrasadas+' facturas vencidas. La más antigua venció el '+fecha(m.primera)+'/'+m.primera.slice(0,4)+'.</p>':'')+
+      (m.antiguo?aviso(usd(m.antiguo)+' llevan más de 30 días vencidos.'):''):
+      aviso('Los saldos por cliente y las facturas difieren. Revisa Mayoristas antes de usar los vencimientos.'))+
+    (m.clientes>=3?'<p>Los tres saldos mayores concentran '+usd(m.tres)+' ('+(100*m.tres/m.por_cobrar).toLocaleString('es-VE',{maximumFractionDigits:1})+' %).</p>':'')+
+    '<p>Saldo a favor de clientes separado · '+usd(m.favor)+'</p></article></div>'+
+    '<div class="lq-grid"><article><h3>Créditos por cobrar</h3>'+grande(d.credito)+fila('Vencido',d.credito_vencido)+fila('Pendiente de apartados',d.apartado)+
+    '<p>Los apartados se muestran aparte. Quedan '+usd(d.apartado_vencido)+' con plazo vencido.</p></article>'+
+    '<article><h3>Saldo con proveedores</h3>'+grande(p.deuda)+fila('Enviado en tránsito',p.transito)+fila('Falta enviar según facturas',p.falta)+
+    (p.exceso?aviso('Revisar '+usd(p.exceso)+' en tránsito por encima del saldo de su factura.'):'')+
+    '<p>'+p.facturas+' facturas. Antes de descuentos pendientes, comisiones, ajustes por cambio y préstamos.</p>'+
+    '<details><summary>Vencimientos originales por cubrir</summary>'+fila('Ya vencido',p.atrasado)+fila('Próximos 7 días, incluido hoy',p.semana)+fila('Días 8 a 30',p.siguientes)+
+    (p.sin_fecha?fila('Sin fecha',p.sin_fecha):'')+'<p>Importes pendientes de envío. El calendario negociado puede cambiar estas fechas.</p></details></article></div>'+
+    '<div class="lq-grid"><article><h3>Estimación por jornada · tres sistemas</h3>'+grande(h.diario)+
+    fila('Mediana semanal conjunta',h.semanal)+fila('Mediana semanal de Mayoristas',h.mayor)+
+    '<p>El rango central del promedio diario por semana fue de '+usd(h.bajo)+' a '+usd(h.alto)+'. Incluye Mayoristas como referencia provisional. Faltan el contado por fuera de los sistemas y los gastos.</p>'+
+    '<details><summary>Cómo se estimó el ritmo de cobro</summary><p>Del '+fecha(h.desde)+' al '+fecha(h.hasta)+
+    ' · Ocho semanas de lunes a sábado. Se deja una semana de margen por las cargas tardías. Hubo abonos del mayor en '+h.jornadas+
+    ' de 48 jornadas. Se toma la mediana de los totales semanales de los tres sistemas y se divide entre seis. El rango usa las medianas de las cuatro semanas más bajas y de las cuatro más altas.</p>'+
+    r.semanas.map(x=>fila('Semana del '+fecha(x.lunes),x.detal+x.mayor)).join('')+'</details></article>'+
+    '<article><h3>Compras estimadas al cierre</h3>'+(ritmo?grande(ritmo.cierre)+fila('Recibido en el mes',actual.importe)+fila('Mediana mensual',ritmo.mensual)+
+    '<p>Unas '+ritmo.veces+' recepciones por mes. Se suma a lo recibido la mediana del tramo restante de seis meses cerrados. La frecuencia por sí sola no garantiza capacidad de pago.</p>':
+    '<p>Faltan meses con recepciones para estimar el ritmo habitual.</p>')+'</article></div>'+
+    (suma('revisar')?aviso('Fuera del total por revisar · '+suma('revisar')+' registro(s) por '+usd(suma('observado'))+'. Ver detalle diario.'):'')+
+    (suma('espera')?aviso('Pendiente de confirmación · '+usd(suma('espera'))):'')+
+    '<details id="lq-atraso"><summary>Abonos mayoristas cargados con retraso</summary>'+
+    fila('Cargados en los últimos 7 días · '+r.regularizacion.cantidad+' abonos',r.regularizacion.monto)+
+    '<p>Este control incluye pagos de días anteriores, incluso de otro mes. Se imputan al día del pago y no se vuelven a sumar al registrarlos. El saldo de caja se concilia aparte.</p></details>'+
+    '<details id="lq-dias"><summary>Cobros por día y por sistema</summary><div class="lq-day"><b>Fecha</b><span>Crédito</span><span>Apartados</span><span>Mayoristas</span><span>Total parcial</span></div>'+
+    mes.slice().reverse().map(dia).join('')+'</details><details><summary>Cómo se cuentan los movimientos</summary>'+
+    '<p>Crédito y apartado incluyen abonos confirmados de registros vigentes. Cada parte de un pago mixto cuenta una vez. Mayoristas incluye anticipos al recibirlos. Los descuentos y devoluciones reducen la deuda sin generar efectivo.</p>'+
+    '<p>Se usa la fecha del pago. Un cero indica que no hay cobros válidos registrados para esa fecha. Un pago cargado más tarde actualiza el día original. Los pagos de domingo suman al mes y la meta dominical sigue en cero.</p>'+
+    '<p>La cartera y los cobros brutos se mantienen separados de la caja. Un mismo pago registrado en dos sistemas distintos necesita conciliación por referencia.</p></details></section>';
+}
+/* FIN COBROS COMPARTIDO */
+// La autorización del menú solo controla la navegación. El servidor comprueba cada lectura.
+let secuenciaLiquidez=0,borradorLiquidez=null;
+function descartarBorradorLiquidez(){borradorLiquidez=null}
+function ocultarLiquidez(){
+  descartarBorradorLiquidez();secuenciaLiquidez++;
+  const boton=document.querySelector('#nav [data-sec="liquidez"]');
+  if(boton)boton.hidden=true;
+  if(VISTA==='liquidez')document.getElementById('content').replaceChildren();
+}
+async function habilitarLiquidez(){
+  const usuario=currentUserApp,peticion=++secuenciaLiquidez;
+  if(!usuario?.activo||usuario.rol!=='admin')return;
+  try{
+    const r=await conTimeout(sb.rpc('prov_liquidez_acceso'),12000);
+    if(!r.error&&r.data===true&&peticion===secuenciaLiquidez&&usuario===currentUserApp){
+      document.querySelector('#nav [data-sec="liquidez"]').hidden=false;
+      if(location.hash==='#liquidez'&&VISTA==='lista')await irLiquidez();
+    }
+  }catch{} // Ante un fallo el acceso sigue oculto.
+}
+async function irLiquidez(){
+  const boton=document.querySelector('#nav [data-sec="liquidez"]');
+  const usuario=currentUserApp;
+  if(!boton||boton.hidden||!usuario?.activo||usuario.rol!=='admin')return;
+  cambiarVista('liquidez');setNavActivo('liquidez');PROV_ACTUAL=null;destruirCharts();
+  const n=++secuenciaLiquidez,c=document.getElementById('content');
+  const vigente=()=>n===secuenciaLiquidez&&VISTA==='liquidez'&&usuario===currentUserApp;
+  c.innerHTML='<div class="loading-box" role="status">Consultando cobros y saldos…</div>';
+  window.scrollTo(0,0);
+  try{
+    const {data,error}=await conTimeout(sb.rpc('prov_liquidez_resumen'),15000);
+    if(!vigente())return;
+    if(error?.code==='42501'||(!error&&data?.titular!==usuario.id)){
+      ocultarLiquidez();irLista();return;
+    }
+    if(error||!data||data.fecha!==fechaFlujoVE())throw Error('Corte no disponible');
+    const continuar=borradorLiquidez?.usuario===usuario.id&&borradorLiquidez?.revision===data.revision;
+    const cuentas=id=>{
+      for(const prov of DATA.proveedores){
+        const f=DATA.facturasPorProv[prov.id]?.find(x=>x.id===id);
+        if(f)return {proveedor:prov.proveedor,numero:f.num||id.slice(-8)};
+      }
+    };
+    let ocupado=false;
+    const guardar=async(plan,opciones,esNuevo)=>{
+      if(!vigente()||ocupado)throw Error('Espera a que termine la consulta.');
+      const previa=data.revision;
+      ocupado=true;
+      try{
+        const r=await conTimeout(sb.rpc('prov_liquidez_guardar',{p_revision:previa,p_plan:plan,p_estado:estadoParaGuardar(opciones)}),16000)
+          .catch(()=>{throw Error('Sin confirmación. Actualiza para comprobar la versión antes de volver a guardar.')});
+        if(!vigente())return;
+        if(r.error?.code==='42501'){ocultarLiquidez();irLista();return}
+        if(['40001','23505'].includes(r.error?.code))throw Error('Cambió el corte o la versión. Actualiza antes de guardar.');
+        if(r.error||r.data?.titular!==usuario.id||r.data?.revision!==previa+1)throw Error('No se confirmó el guardado. Actualiza y comprueba la versión.');
+        data.revision=r.data.revision;data.estado=estadoParaGuardar(opciones);
+        if(esNuevo){descartarBorradorLiquidez();await irLiquidez();return}
+        if(borradorLiquidez)borradorLiquidez.revision=data.revision;
+      }finally{ocupado=false}
+    };
+    const estado=montarLiquidez(c,data,irLiquidez,false,continuar?borradorLiquidez.estado:null,guardar,cuentas);
+    borradorLiquidez=estado?{usuario:usuario.id,revision:data.revision,estado}:null;
+  }catch{
+    if(!vigente())return;
+    c.innerHTML='<section class="lq"><h2>Liquidez</h2><p role="alert">No se pudo verificar el corte actual. Los saldos quedan ocultos.</p><button type="button" id="lq-recargar">Reintentar</button></section>';
+  }
+  const refresco=c.querySelector('#lq-recargar');if(refresco)refresco.onclick=irLiquidez;
+}
+sb.auth.onAuthStateChange((evento,sesion)=>{
+  if(evento==='SIGNED_OUT'||(currentUserApp&&sesion?.user?.id!==currentUserApp.id)){
+    ocultarLiquidez();
+    if(currentUserApp){currentUserApp=null;location.reload()}
+  }
+});
+document.addEventListener('visibilitychange',()=>{
+  if(VISTA!=='liquidez')return;
+  if(document.hidden){secuenciaLiquidez++;document.getElementById('content').replaceChildren()}
+  else irLiquidez();
+});
 checkSession();
 </script>
 </body>

@@ -2,6 +2,7 @@
 
 Detalle de lo que ya está hecho. El CLAUDE.md solo guarda las reglas; consultar este archivo cuando una tarea toque una de estas partes.
 
+- **Proveedores (22 de diciembre de 2026).** Liquidez integra metas netas, caja por medio, acuerdos por registro, escenarios de capital e intereses, y cobros de Crédito, Apartados y Mayoristas. El plan se guarda por titular con control de versiones y pide conciliar los cambios del corte. Las proyecciones no registran pagos. Se valida el costo de USDT, el saldo previo y la repetición de solicitudes. La reversión comprueba las partes del pago y el saldo a favor en una transacción.
 - **Proveedores (21 de diciembre de 2026).** El Planificador reparte la meta diaria de lunes a sábado. Los domingos muestra $0 de meta y mantiene las facturas en su fecha original.
 - **Créditos y Apartados (18 de diciembre de 2026).** Al crear o editar un crédito o apartado, el buscador de clientes admite nombres y apellidos con o sin tilde y conserva la escritura original al seleccionar la ficha.
 - **Proveedores (15 de diciembre de 2026).** Se retiraron de Estadísticas los paneles de deuda vencida por antigüedad, pagos a tiempo este mes e historial de cambios con ganancia. Se eliminaron las consultas de facturas y abonos que solo usaban esos paneles.
