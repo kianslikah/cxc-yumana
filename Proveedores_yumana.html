@@ -478,6 +478,108 @@
 }
 
 .lp input[type=date]{-webkit-appearance:none;width:100%!important;max-width:100%}.lp button:disabled{opacity:.6;cursor:wait}
+.lp.lq{max-width:1040px;--esp:clamp(18px,2.15vw,28px);--sombra:var(--surface,#1a1f2b);--acento:var(--gold-soft,#e8c583);color:var(--text);padding-bottom:32px}
+.lp .lp-top,.lp .lp-tools,.lp .lp-tools button{display:flex;align-items:center;gap:10px}
+.lp .lp-top{justify-content:space-between}
+.lp .lp-top h1{font:500 34px/1.2 Fraunces,Georgia,serif;letter-spacing:-.6px;margin-bottom:3px}
+.lp .lp-top small,.lp .lp-sub span{font-size:14px;color:var(--lq-mute)}
+.lp .lp-tools button{font-size:14px;min-height:40px;justify-content:center}
+.lp #lp-guardar:disabled{background:transparent;color:var(--lq-mute);opacity:1;border-color:transparent;cursor:default;padding-inline:4px}
+.lp #lp-estado:not(:empty),.lp #lp-alerta:not(:empty){padding:10px 0;font-size:15px;color:var(--acento)}
+.lp .lp-nav{margin:18px 0 24px;background:transparent;display:flex;flex-wrap:nowrap;gap:clamp(14px,3vw,34px);border:0;border-bottom:1px solid var(--lq-line);border-radius:0;padding:0}
+.lp .lp-nav button,.lp .lp-nav button[aria-pressed=true]{background:transparent;border:0;border-bottom:2px solid transparent;padding:11px 1px;flex:0 0 auto;border-radius:0;font-size:16px;font-weight:500}
+.lp .lp-nav button[aria-pressed=true]{border-bottom-color:var(--acento)}
+.lp .lp-nav button:hover{color:var(--text)}
+.lp .lp-layout{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.lp .lp-bottom{margin-top:20px}
+.lp .lp-layout>article,.lp article.lp-balance{padding:var(--esp);border-radius:18px}
+.lp .lp-layout h3,.lp article h3{font-size:19px;letter-spacing:-.25px;font-weight:600}
+.lp .lp-top h1,.lp h2,.lp h3{text-wrap:balance}
+.lp .lp-hero{background:linear-gradient(125deg,#d4a24e12,transparent 85%),var(--sombra);border-color:#d4a24e55}
+.lp .lp-over{display:block;font-size:16px;color:var(--text);font-weight:500}
+.lp .lp-amount,.lp .lp-mid{font-size:clamp(38px,4.5vw,56px);font-weight:600;color:var(--acento);line-height:1.15;margin:8px 0;letter-spacing:-.045em;overflow-wrap:anywhere}
+.lp .lp-mid{font-size:clamp(28px,3vw,36px);color:var(--text);margin-bottom:18px}
+.lp .lp-pista,.lp .lp-scale,.lp .lp-layout p,.lp .lp-layout small{font-size:14px;line-height:1.5;color:var(--lq-mute)}
+.lp .lp-meter{background:var(--lq-line);height:7px;border-radius:99px;overflow:hidden;margin:24px 0 8px}
+.lp .lp-meter i{display:block;background:var(--green);border-radius:99px;height:100%}
+.lp .lp-flex.lp-scale{margin:0}
+.lp .lp-primary,.lp details.lp-quick>summary{display:block;width:100%;background:var(--acento);border:0;margin:20px 0 0;text-align:center;font-size:15px;font-weight:650;padding:12px 16px;line-height:1.35;color:#181616;border-radius:11px;list-style:none}
+.lp details.lp-quick>summary::-webkit-details-marker,.lp .lp-month>summary::-webkit-details-marker{display:none}
+.lp .lp-primary:hover,.lp details.lp-quick>summary:hover{color:var(--bg);background:#efce93}
+.lp details.lp-quick{border:0;padding:0;background:transparent}
+.lp details.lp-quick[open]>summary{background:var(--surface-2);color:var(--text);margin-bottom:12px}
+.lp .lp-link{display:inline-flex;align-items:center;gap:5px;border:0;padding:5px 0;background:none;font-size:14px;font-weight:500}
+.lp .lp-link span{font-size:19px;line-height:1}
+.lp .lp-link:hover{text-decoration:underline}
+.lp .lp-balance>.lp-link,.lp .lp-upcoming>.lp-link{margin-top:12px}
+.lp .lp-layout .lp-flex:first-child{margin:0 0 12px}
+.lp .lp-layout .lq-row,.lp .lp-balance .lq-row{padding:11px 0;display:flex;align-items:baseline;justify-content:space-between;font-size:15px;color:var(--lq-mute);gap:6px}
+.lp .lp-layout .lq-row b,.lp .lp-balance .lq-row b{font-weight:550;text-align:right;color:var(--text);margin-left:auto;white-space:nowrap}
+.lp .lp-end p{margin-bottom:10px}
+.lp .lp-end small{display:block;margin-top:6px}
+.lp .lp-due{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) max-content 8px;gap:10px;border:0;border-top:1px solid var(--lq-line);border-radius:0;padding:13px 0;align-items:center;color:var(--text);font-size:14px;font-weight:450;text-align:left}
+.lp .lp-due:hover{color:var(--acento)}
+.lp .lp-due span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp .lp-due b{font-weight:550}
+.lp .lp-due span:last-child,.lp .lp-due .lp-date,.lp .lp-caption{color:var(--lq-mute)}
+.lp .lp-aviso{font-size:14px;background:rgba(220,163,80,.07);color:var(--text);border-radius:10px;margin-top:18px;padding:13px 18px}
+.lp .lp-aviso b{color:var(--acento)}
+.lp .lp-sub{margin:0 0 18px}
+.lp .lp-sub h2:first-letter,.lp #lp-siguiente>summary:first-letter,.lp .lp-month>summary span:first-child:first-letter{text-transform:uppercase}
+.lp .lp-change{float:right;color:var(--acento);font-weight:500}
+.lp .lp-tick{display:block;padding:14px 0 6px}
+.lp .lp-tick input,.lp input[type=checkbox]{accent-color:var(--acento)}
+.lp .lp-choices{margin-top:16px}
+.lp .lp-caption{margin:16px 0}
+.lp .lp-acuerdos{margin-top:18px}
+.lp .lp-acuerdos details{border-radius:0;border:0;border-top:1px solid var(--lq-line);background:transparent;margin-top:0;padding:15px 0}
+.lp .lp-acuerdos details[open]{padding:16px;background:var(--sombra);border-radius:14px}
+.lp .lp-acuerdos summary{font-size:15px}
+.lp .lp-acuerdos summary small{margin-top:4px}
+.lp .lp-term{margin:9px 0 22px}
+.lp .lp-term select{width:100%;min-height:46px;font-weight:500;padding-inline:13px;background:var(--bg-2)}
+.lp .lp-split{margin:22px 0 0;padding:17px 0 0;border-top:1px solid var(--lq-line);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lp .lp-split>div+div{border-left:1px solid var(--lq-line);padding-left:16px}
+.lp .lp-split b{display:block;font-size:clamp(16px,1.9vw,22px);margin-top:3px;font-weight:550}
+.lp .lp-under{display:block;text-align:center;margin-top:10px}
+.lp .lp-curve{width:100%;height:88px;color:var(--acento);display:block}
+.lp .lp-chartlabels{margin:18px 0 4px;font-size:14px}
+.lp .lp-chartlabels b:last-child{color:var(--acento)}
+.lp .lp-curve+.lp-chartlabels{margin:6px 0 14px}
+.lp .lp-trend p{margin-top:16px}
+.lp p.lp-previous{margin:17px 0;font-size:14px}
+.lp .lp-monthhead,.lp .lp-month>summary,.lp .lp-compare{display:grid;align-items:center;gap:6px;grid-template-columns:1.12fr 1fr 1fr 1fr 1.25fr;text-align:right;font-weight:400;padding:13px 0;list-style:none}
+.lp .lp-monthhead,.lp div.lp-compare{color:var(--lq-mute);font-size:13px}
+.lp :is(.lp-monthhead,.lp-month>summary,.lp-compare)>:first-child{text-align:left}
+.lp .lp-month>summary span:first-child:before{content:'＋';color:var(--acento);padding-right:6px}
+.lp .lp-month[open]>summary span:first-child:before{content:'−'}
+.lp .lp-month{border:0;background:none;border-radius:0;padding:0;margin:0;border-top:1px solid var(--lq-line)}
+.lp .lp-month>div{padding:12px;background:var(--bg-2);border-radius:10px;margin-bottom:9px}
+.lp .lp-month>div h4{color:var(--acento);font-size:15px;margin-bottom:8px}
+.lp .lp-compare{width:100%;grid-template-columns:1fr 1.2fr 1.2fr;padding:12px 9px;border-color:transparent;color:var(--text)}
+.lp #lp-manual h2{font-size:16px}
+.lp #lp-manual .lp-kpis b{font-size:17px}
+@media(max-width:1100px){.lp .lp-layout{gap:14px}.lp .lp-due{gap:6px;font-size:13px;grid-template-columns:50px minmax(0,1fr) max-content 7px}}
+@media(max-width:760px){
+ .lp .lp-layout{display:flex;flex-direction:column}.lp .lp-bottom{margin-top:14px}
+ .lp .lp-nav{margin:10px 0 18px;justify-content:space-between;gap:2px}
+ .lp .lp-nav button,.lp .lp-nav button[aria-pressed=true]{font-size:clamp(11px,3.28vw,15px);padding-inline:0}
+ .lp .lp-top h1{font-size:28px}.lp .lp-tools button{font-size:13px;padding:8px 10px}
+ .lp .lp-tools button span{display:none}
+ .lp .lp-layout>article{padding:18px}.lp .lp-meter{margin-top:17px}
+ .lp .lp-layout .lq-row{font-size:14px;padding:9px 0}.lp .lp-mid{margin:6px 0 12px}
+ .lp .lp-change{display:block;float:none;margin:5px 0 0 17px;font-size:13px}.lp .lp-due{font-size:13px}
+ .lp .lp-layout h3{font-size:17px}.lp .lp-sub h2{font-size:20px}
+ .lp .lp-over,.lp .lp-top small,.lp .lp-scale{font-size:14px}
+ .lp .lp-monthhead{display:none}.lp .lp-month>summary{display:flex;flex-wrap:wrap;gap:4px 0}
+ .lp .lp-month>summary span:first-child,.lp .lp-month>summary b{width:50%}
+ .lp .lp-month>summary span:nth-child(n+3){flex:1 1 33%;font-size:12px;padding-top:6px;text-align:right;color:var(--lq-mute)}
+ .lp .lp-month>summary span:nth-child(3){text-align:left}
+ .lp .lp-month>summary span:nth-child(3):before{content:'Interés';display:block}
+ .lp .lp-month>summary span:nth-child(4):before{content:'Capital';display:block}
+ .lp .lp-month>summary span:nth-child(5):before{content:'Saldo';display:block}
+ .lp .lp-compare{font-size:13px;padding-inline:3px}
+}
 
 /* LQ ESTILOS FIN */
 </style>
@@ -707,7 +809,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261222-liquidez';
+const APP_VERSION='v20261222-plazos';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -2940,7 +3042,40 @@ const PlanLiquidez=(()=>{
    }
    return '';
  }
- function opciones(){return {modo:'inicio',calendario:'base',hoy:true,capital:{},anticipos:{},avances:{},vista:'metas',mes:1}}
+ // Plazo en meses completos desde el mes que sigue al corte.
+ // Capital e interés en centavos. El último pago cubre exactamente el saldo pendiente.
+ function amortizar(p,meses){
+   if(!Number.isInteger(meses)||meses<1||meses>120)throw Error('Elige de 1 a 120 meses.');
+   const inicio=dia(p.fecha);
+   const prestamos=p.prestamos.map(x=>{
+     const saldo=cent(x.saldo),tasa=cent(x.tasa)/10000;
+     const cuota=tasa?Math.round(saldo*tasa/-Math.expm1(-meses*Math.log1p(tasa))):Math.round(saldo/meses);
+     if(!Number.isSafeInteger(cuota))throw Error('Revisa las tasas y los saldos.');
+     return {saldo,cuota};
+   });
+   const capital={},filas=[];
+   for(let m=1;m<=meses;m++){
+     const partes=p.prestamos.map((x,i)=>{
+       const f=prestamos[i],fecha=iso(fechaMes(inicio,m,x.dia));
+       if(fecha<x.proximo&&f.saldo)throw Error('Confirma la fecha del primer interés en el corte.');
+       const interes=interesMes(f.saldo,x.tasa);
+       const abono=m===meses?f.saldo:Math.max(0,Math.min(f.saldo,f.cuota-interes));
+       f.saldo-=abono;
+       capital[llave(fecha,i)]=abono;
+       return {i,fecha,interes,capital:abono,pago:interes+abono,saldo:f.saldo};
+     });
+     const total=k=>suma(partes,f=>f[k]);
+     filas.push({m,fecha:partes[0].fecha,partes,pago:total('pago'),interes:total('interes'),capital:total('capital'),saldo:total('saldo')});
+   }
+   const deuda=suma(p.prestamos,f=>f.saldo),interes=suma(filas,f=>f.interes);
+   if(suma(filas,f=>f.capital)!==deuda||filas.at(-1).saldo!==0)throw Error('Revisa el calendario de capital.');
+   return {meses,deuda,interes,total:deuda+interes,capital,filas};
+ }
+ function interesMes(saldo,tasa){
+   // Redondeo comercial en centavos sobre el saldo que abre el periodo.
+   return Number((BigInt(cent(saldo))*BigInt(cent(tasa))+5000n)/10000n);
+ }
+ function opciones(){return {modo:'inicio',calendario:'base',hoy:true,plazo:0,capital:{},anticipos:{},avances:{},vista:'metas',mes:1}}
  function calcular(p,o){
    const inicio=dia(p.fecha),fin=fechaMes(inicio,1,0),ultimo=fechaMes(inicio,2,0);
    const cerrado=new Set(p.cierres),mov=new Map(),prestamos=[],acuerdos=[];
@@ -2968,15 +3103,17 @@ const PlanLiquidez=(()=>{
      for(const x of pagos)poner(x.fecha,x.monto,f.proveedor+' · '+f.numero,f.medio);
      acuerdos.push({...f,pagos,anticipos,cuotas:cuotas.filter(x=>x.monto),libre:limite-suma(pagos,x=>x.monto)});
    }
+   const objetivo=o.plazo?amortizar(p,o.plazo):null;
+   const aportes=objetivo?objetivo.capital:o.capital;
    p.prestamos.forEach((x,i)=>{
      let saldo=x.saldo;
-     for(let m=0;m<=12;m++){
+     for(let m=0;m<=Math.max(12,o.plazo||0);m++){
        const fecha=iso(fechaMes(inicio,m,x.dia));
        if(fecha<x.proximo)continue;
-       const id=llave(fecha,i),interes=Math.round(saldo*x.tasa/10000),capital=cent(o.capital[id]??0);
+       const id=llave(fecha,i),interes=interesMes(saldo,x.tasa),capital=cent(aportes[id]??0);
        if(capital>saldo)throw Error('El abono supera el saldo del préstamo en '+fecha+'.');
        const despues=saldo-capital;
-       prestamos.push({id,i,m,fecha,saldo,interes,capital,despues,siguiente:Math.round(despues*x.tasa/10000)});
+       prestamos.push({id,i,m,fecha,saldo,interes,capital,despues,siguiente:interesMes(despues,x.tasa)});
        poner(fecha,interes,'Interés · día '+x.dia);poner(fecha,capital,'Capital voluntario · día '+x.dia);
        saldo=despues;
      }
@@ -3015,15 +3152,16 @@ const PlanLiquidez=(()=>{
       neto:suma(a,x=>x.meta),pagos:suma(a,x=>x.pago),pagosEnero:suma(siguiente,x=>x.pago),sinPlan:suma(acuerdos,f=>f.libre),
       urgente:plan.urgente,urgenteSiguiente:segunda?.urgente||0,caja:a.at(-1).cierreMeta};
  }
- return {verificar,calcular,opciones,iso,dia,suma};
+ return {verificar,calcular,amortizar,opciones,iso,dia,suma};
 })();
 
 // Cada revisión conserva su corte. Un pago real solo se registra en la pantalla de la factura.
 function estadoLiquidez(r){
   const o=PlanLiquidez.opciones(),v=r.estado||{};
-  for(const k of ['modo','calendario','hoy','capital','anticipos','avances','mes']){
+  for(const k of ['modo','calendario','hoy','plazo','capital','anticipos','avances','mes']){
     if(Object.hasOwn(v,k))o[k]=v[k];
   }
+  if(!Number.isInteger(o.plazo)||o.plazo<0||o.plazo>120)o.plazo=0;
   if(!['inicio','reserva','mes','recuperar'].includes(o.modo)||!['base','abonos'].includes(o.calendario)||
      typeof o.hoy!=='boolean'||!Number.isInteger(o.mes)||o.mes<1||o.mes>12)throw Error('Opciones incompletas');
   return o;
@@ -3081,7 +3219,7 @@ function panelCorte(r,importe,entrada,guardar,cuentas){
      <label>Próximo interés pendiente<select name="proximo${i}" required><option value="">Selecciona la fecha</option>${sig(x).map(k=>`<option value="${k}" ${x.proximo===k?'selected':''}>${fecha(k)}</option>`).join('')}</select></label></div>`).join('')}
     <p>Si un interés anterior sigue pendiente, resuélvelo antes de cambiar el corte. No se descuentan abonos simulados del capital real.</p>
     ${cambios.length?'<h3>Revisar cambios</h3><p>Comprueba cada fecha y ajuste. Las facturas modificadas pasan a un solo pago en ambos calendarios al confirmar el nuevo corte.</p>'+cambios.join(''):''}
-    <p>El nuevo corte parte de estos saldos. Reinicia los avances, anticipos y capital simulado. El historial conserva la versión guardada.</p>
+    <p>El nuevo corte parte de estos saldos. Reinicia los avances, anticipos y simulaciones de capital, incluido el plazo. Puedes volver a elegirlo en Préstamos. El historial conserva la versión guardada.</p>
     <label><input name="acepto" type="checkbox" required> Revisé la caja, los préstamos y las facturas.</label>
     <div class="lp-form"><button type="submit">Guardar nuevo corte</button></div><p role="alert" class="lq-warn"></p></form></details>`;
   function conectar(c){
@@ -3121,12 +3259,14 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   try{problema=M.verificar(r)}catch{problema='Faltan datos del plan o no cuadran las cifras.'}
   let panel=null;
   try{panel=panelCorte(r,importe,entrada,guardar,cuentas)}catch(err){problema=err.message}
-  if(problema){
+  if(problema&&(!panel||!p?.prestamos?.length)){
     c.innerHTML='<section class="lq lp"><div class="lp-notice" role="alert">'+esc(problema)+' Las metas están en pausa.</div>'+(panel?.html||'')+'</section>'+datosCobros;panel?.conectar(c);
     const actualizar=c.querySelector('#lq-recargar');if(actualizar)actualizar.onclick=recargar;
     return null;
   }
   const o=anterior||estadoLiquidez(r);
+  if(!anterior&&location.hash==='#liquidez-prestamos')o.vista='prestamos';
+  if(problema&&!['metas','cobros','prestamos'].includes(o.vista))o.vista='metas';
   let referencia=JSON.stringify(estadoParaGuardar(estadoLiquidez(r)));
   const hayCambios=()=>referencia!==JSON.stringify(estadoParaGuardar(o));
   const dinero=n=>(n<0?'−':'')+'$'+(Math.abs(n)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -3144,13 +3284,13 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   const kpi=(t,n,pie)=>`<article><small>${t}</small><b>${dinero(n)}</b><small>${pie}</small></article>`;
   const alerta=t=>`<div class="lp-notice">${t}</div>`;
   const medio=k=>({efectivo:'Efectivo',usdt:'USDT',zelle:'Zelle'})[k]||'Por definir';
-  const opciones=[['metas','Metas diarias'],['acuerdos','Acuerdos'],['prestamos','Préstamos'],['cobros','Cobros y compras']];
+  const opciones=[['metas','Hoy'],['calendario','Calendario'],['prestamos','Préstamos'],['acuerdos','Acuerdos'],['cobros','Cobros']];
   const botones=(k,list)=>list.map(([v,n])=>`<button type="button" data-lp="${k}" data-v="${v}" aria-pressed="${o[k]===v}">${n}</button>`).join('');
   const calendarios=()=>`<div class="lp-flex"><div class="lp-form">${botones('calendario',[['base','Calendario base'],['abonos','Con abonos']])}</div>
    <small>${o.calendario==='base'?'Fechas y descuentos previstos':'Alternativa para las facturas con abonos'}</small></div>`;
   function tabla(lista){
     return `<div class="lp-tr"><span>Fecha y detalle</span><span>Meta neta</span><span>Pagos</span><span>Caja con meta</span></div>`+
-      lista.map(f=>`<details data-dia="${f.fecha}"><summary><span>${fecha(f.fecha)}${o.avances[f.fecha]?' · ✓':''}</span>
+      lista.map(f=>`<details data-dia="${f.fecha}"><summary><span>${fecha(f.fecha)}${o.avances[f.fecha]?' · anotado':''}</span>
         <b class="lq-highlight">${dinero(f.meta)}</b><span>${dinero(f.pago)}</span><span>${dinero(f.cierreMeta)}</span></summary>
         ${f.partes.map(x=>linea(esc(x.titulo)+(x.medio?' · '+medio(x.medio):''),x.monto)).join('')||'<small>Sin pagos programados.</small>'}
         ${o.avances[f.fecha]?linea('Neto anotado',f.neto)+linea('Diferencia respecto a la meta',f.neto-f.meta)+linea('Caja con pagos previstos y solo lo anotado',f.cierreAnotado):''}
@@ -3158,58 +3298,107 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         <button>Anotar avance</button><button type="button" data-quitar="${f.fecha}">Borrar</button></form>
         <small>Solo movimientos posteriores al saldo inicial. Omite proveedores y préstamos incluidos. Los cobros del domingo cuentan como extra.</small></details>`).join('');
   }
+  const nombres={inicio:'Cubrir la reapertura',reserva:'Mantener la reserva',mes:'Cubrir el mes',recuperar:'Recuperar la reserva'};
+  const mesCorto=s=>new Intl.DateTimeFormat('es-VE',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z')).replace('.','');
+  const fechaCorta=s=>new Intl.DateTimeFormat('es-VE',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z')).replace('.','');
+  const resumenPago=t=>t.split(' · ')[0];
+  const navegar=(k,t,abrir='')=>`<button type="button" class="lp-link" data-ir="${k}" data-abrir="${abrir}">${t} <span aria-hidden="true">›</span></button>`;
+  const leyenda=()=>o.calendario==='base'?'Pagos base':'Con abonos';
+  const simulado=x=>x.urgente?alerta('Faltan '+dinero(x.urgente)+' antes de poder cobrar. El cierre supone ese aporte adicional.'):'';
+  const diferencia=(x)=>x.riesgo?`<div class="lp-aviso">Sin más cobros, faltarían <b>${dinero(x.riesgo.falta)}</b> el ${fecha(x.riesgo.fecha)}.${x.riesgo.hasta?' Último día para reunirlo · '+fecha(x.riesgo.hasta)+'.':''}</div>`:'';
   function metas(x){
-    const fin=x.mes.length-1,meta=x.mes[0];
-    const opcionesMeta=[['mes','Cubrir el mes'],['inicio','Cubrir reapertura'],['reserva','Mantener reserva'],['recuperar','Recuperar reserva']];
-    const ref=resumenCobrosLQ(r).referencia;
-    const metaSig=x.mes.find(f=>f.meta>0);
-    const anotadas=x.mes.filter(f=>o.avances[f.fecha]);
-    const avance=M.suma(anotadas,f=>f.neto);
-    const cambios=M.suma(x.acuerdos,f=>f.anticipos.length);
+    const h=x.mes[0],fin=x.mes.at(-1),m=h.meta,anotado=!!o.avances[h.fecha],pendiente=Math.max(0,m-h.neto);
+    const porcentaje=m?Math.min(100,Math.max(0,h.neto*100/m)):0;
+    const siguientes=x.filas.filter(f=>f.pago>0).slice(0,3);
+    const saldoMes=Math.max(0,x.neto-M.suma(x.mes,f=>f.neto));
+    const mensaje=!m?'Hoy no hay meta':!anotado?'Meta neta de hoy':pendiente?'Te falta generar hoy':'Meta de hoy cumplida';
+    const valor=!m?0:pendiente;
+    const totalHoy=!anotado?'Sin avance anotado':h.neto<0?'Gasto neto de '+dinero(-h.neto):'Llevas '+dinero(h.neto);
+    return `<div class="lp-layout">
+      <article class="lp-hero">
+        <div class="lp-over">${mensaje}</div>
+        <div class="lp-amount" id="lp-restante">${dinero(valor)}</div>
+        <div class="lp-pista">${m?'Cobros después de gastos':h.abre?'Ya tienes cubierto el objetivo.':'Los cobros de hoy cuentan como extra.'}</div>
+        <div class="lp-meter"><i style="width:${porcentaje}%"></i></div>
+        <div class="lp-flex lp-scale"><span>${totalHoy}</span><span>Meta ${dinero(m)}</span></div>
+        <details id="lp-anotar" class="lp-quick">
+         <summary>${anotado?'Editar avance de hoy':'Anotar cobros y gastos'}</summary>
+         <form class="lp-form" data-avance="${h.fecha}">${entrada('cobro','Cobros nuevos',o.avances[h.fecha]?.cobro)}${entrada('gasto','Gastos',o.avances[h.fecha]?.gasto)}
+         <button>Anotar avance</button>${anotado?`<button type="button" data-quitar="${h.fecha}">Borrar</button>`:''}</form>
+         <p>Escribe el acumulado desde el corte. Deja fuera los pagos del calendario. Al editar reemplazas la cifra anterior.</p>
+        </details>
+      </article>
+      <article class="lp-balance">
+        <div class="lp-over">Caja del corte</div><div class="lp-mid">${dinero(p.caja.total)}</div>
+        ${linea('Pagos previstos para hoy',h.pago)}
+        ${linea('Caja al cumplir la meta de hoy',h.cierreMeta)}
+        ${panel?navegar('caja','Actualizar caja'):`<small>Consulta sin conexión</small>`}
+      </article>
+    </div>
+    ${simulado(x)}
+    <div class="lp-layout lp-bottom">
+      <article class="lp-upcoming">
+       <div class="lp-flex"><h3>Próximos pagos</h3>${navegar('calendario','Ver calendario')}</div>
+       ${siguientes.map(f=>{
+         const grupos=[...new Set(f.partes.map(t=>resumenPago(t.titulo)))];
+         const etiqueta=grupos.slice(0,2).join(grupos.length>2?', ':' y ')+(grupos.length>2?' y '+(grupos.length-2)+' más':'');
+         return `<button type="button" class="lp-due" data-ir="calendario" data-fecha="${f.fecha}"><span class="lp-date">${fechaCorta(f.fecha)}</span><span>${esc(etiqueta)}</span><b>${dinero(f.pago)}</b><span aria-hidden="true">›</span></button>`;
+       }).join('')||'<p>Sin pagos programados.</p>'}
+       ${x.sinPlan?navegar('acuerdos',dinero(x.sinPlan)+' sin programar','vencidas'):''}
+      </article>
+      <article class="lp-end">
+        <div class="lp-flex"><h3>Hasta el ${fechaCorta(fin.fecha)}</h3>${navegar('calendario','Ajustar','opciones')}</div>
+        <p>${nombres[o.modo]} · ${leyenda()}</p>
+        ${linea('Neto por reunir',saldoMes)}
+        ${linea('Caja prevista si cumples',x.caja)}
+        ${x.caja<p.reserva?`<small>El cierre quedaría ${dinero(p.reserva-x.caja)} por debajo de tu reserva.</small>`:`<small>Reserva de referencia · ${dinero(p.reserva)}</small>`}
+      </article>
+    </div>${diferencia(x)}`;
+  }
+  function calendario(x){
+    const fin=x.mes.at(-1);
     const explica={
-      mes:'Cubre los pagos hasta el cierre del mes. La reapertura podría necesitar un aporte adicional.',
-      inicio:'Deja '+dinero(x.apertura)+' para pagar hasta el '+fecha(x.vuelta)+' antes de cobrar. '+(x.caja<p.reserva?'El cierre quedaría '+dinero(p.reserva-x.caja)+' por debajo de la reserva.':''),
-      reserva:'Mantiene al menos '+dinero(p.reserva)+' durante el mes del corte. El mes siguiente se calcula por separado.',
-      recuperar:'Permite usar la reserva y busca volver a '+dinero(p.reserva)+' al cierre de '+tituloMes(x.vuelta)+'. Aquí ves la parte que toca reunir este mes.'
+      mes:'Cubrir solo los pagos de este mes.',
+      inicio:'Dejar '+dinero(x.apertura)+' para pagar hasta el '+fecha(x.vuelta)+' antes de cobrar.',
+      reserva:'Conservar '+dinero(p.reserva)+' durante este mes.',
+      recuperar:'Volver a tener '+dinero(p.reserva)+' al terminar '+tituloMes(x.vuelta)+'.'
     };
+    return `<div class="lp-flex lp-sub"><h2>${tituloMes(p.fecha)}</h2><span>${leyenda()}</span></div>
+      <details id="lp-ajustes"><summary>${nombres[o.modo]} · ${dinero(x.neto)} netos <span class="lp-change">Cambiar</span></summary>
+      <div class="lp-choices">${botones('modo',Object.entries(nombres).map(([k,v])=>[k,v+'<b>'+dinero(x.planes[k].filas[x.mes.length-1].objetivo)+'</b>']))}</div>
+      <p>${explica[o.modo]}</p>
+      ${calendarios()}
+      <p>${o.calendario==='abonos'?esc(p.descripcionAbonos):'Se usan las fechas de pago de cada factura.'}</p>
+      <label class="lp-tick"><input type="checkbox" id="lp-hoy" ${o.hoy?'checked':''}> Contar lo que queda de hoy</label>
+      <p>Al cambiar el objetivo se recalcula el calendario. Los avances anotados conservan las metas.</p></details>
+      <div class="lp-flex lp-caption"><small>Pagos del mes desde el corte · ${dinero(x.pagos)}</small><small>Caja al ${fechaCorta(fin.fecha)} con metas cumplidas · ${dinero(x.caja)}</small></div>
+      ${simulado(x)}
+      <article class="lp-days">${tabla(x.mes)}</article>
+      <details id="lp-siguiente"><summary>${tituloMes(x.vuelta)} · pagos por ${dinero(x.pagosEnero)}</summary>
+      <p>Antes del primer cobro, hasta el ${fecha(x.vuelta)}, hay pagos por ${dinero(x.apertura)}.</p>
+      ${x.urgenteSiguiente?alerta('Para reabrir faltan '+dinero(x.urgenteSiguiente)+'. El siguiente mes supone que aportas ese importe.'):''}
+      <div class="lp-days">${tabla(x.enero)}</div></details>
+      ${diferencia(x)}
+      <details><summary>Cómo se calcula</summary>
+      <p>La meta se reparte entre días abiertos. Cada pago se cubre antes de cobrar ese día. Los domingos y los cierres tienen meta cero. Los cobros adicionales se anotan aparte.</p>
+      <p>El saldo sin programar de ${dinero(x.sinPlan)} queda fuera de las metas. Revísalo en Acuerdos.</p>
+      <p>${o.plazo?'Se incluye la primera cuota del plazo elegido en '+tituloMes(x.vuelta)+'.':'Las cuotas dependen del capital que hayas incorporado al plan.'} Las fechas, descuentos y abonos del plan son previsiones.</p></details>`;
+  }
+  function caja(x){
     const partes=x.mes.flatMap(f=>f.partes);
     const fuentes=['efectivo','usdt','zelle'].map(k=>({k,previsto:M.suma(partes.filter(t=>t.medio===k),t=>t.monto)}));
     const libre=x.pagos-M.suma(fuentes,f=>f.previsto);
-    const hasta=fecha(x.mes.at(-1).fecha);
-    const riesgo=x.riesgo;
-    const advertencias=[];
-    if(x.bajo)advertencias.push('La caja bajaría de '+dinero(p.reserva)+' el '+fecha(x.bajo.fecha)+'.');
-    if(riesgo)advertencias.push('Primer faltante de <b>'+dinero(riesgo.falta)+'</b> '+(riesgo.alCierre?'al cierre del ':'el ')+fecha(riesgo.fecha)+'.'+(riesgo.hasta?' Última jornada previa para reunirlo · '+fecha(riesgo.hasta)+'.':''));
-
-    return `<div class="lp-flex"><div><h2>Cuánto necesitas generar</h2><small>Neto después de gastos · ${tituloMes(p.fecha)}</small></div>
-     <label><input type="checkbox" id="lp-hoy" ${o.hoy?'checked':''}> Contar el resto del día del corte</label></div>
-     <div class="lp-choices">${botones('modo',opcionesMeta.map(([v,t])=>[v,t+'<b>'+dinero(x.planes[v].filas[fin].objetivo)+'</b>']))}</div>
-     <div class="lp-kpis">${kpi('Meta del '+fecha(p.fecha),meta.meta,!meta.meta&&metaSig?'Siguiente · '+fecha(metaSig.fecha):'Cobro neto')}
-       ${kpi('Pagos del mes',x.pagos,'Desde el corte')+kpi('Neto hasta fin de mes',x.neto,'Escenario elegido')+kpi('Caja al cierre',x.caja,'Con las metas cumplidas')}</div>
-     ${x.urgente?alerta('Antes del primer cobro faltan '+dinero(x.urgente)+'. El cierre supone que consigues ese dinero por adelantado.') :''}
-     <p>${explica[o.modo]}</p>
-     ${advertencias.length?alerta('<b>Sin más cobros netos</b> · '+advertencias.join(' ')):''}
-     ${anotadas.length?linea('Neto de las jornadas anotadas',avance)+linea('Diferencia frente a esas metas',avance-M.suma(anotadas,f=>f.meta)):''}
-     ${calendarios()}
-     <p>${o.calendario==='abonos'?esc(p.descripcionAbonos):'El calendario base conserva las fechas de pago elegidas para cada factura.'}
-      Atrasos sin programar · <b>${dinero(x.sinPlan)}</b>. ${cambios?'Hay '+cambios+' anticipos simulados.':''}</p>
-     <details id="lp-fuentes"><summary>Pagos por cuenta hasta el ${hasta} · ${dinero(libre)} sin medio asignado</summary>
-       ${fuentes.map(f=>linea(medio(f.k)+' · saldo inicial',p.caja[f.k])+linea('Pagos previstos',f.previsto)+linea('Después de esos pagos',p.caja[f.k]-f.previsto)).join('')}
-       <p>Solo incluye pagos con medio definido. Aún hay que cubrir los pagos sin asignar y los gastos. El efectivo entregado a un tercero para pagar por Zelle se descuenta del efectivo.</p></details>
-     <article class="lp-days"><h3>${tituloMes(p.fecha)} · abre una fecha para ver sus pagos</h3>${tabla(x.mes)}</article>
-     <details id="lp-siguiente"><summary>${tituloMes(x.vuelta)} · pagos por ${dinero(x.pagosEnero)}</summary>
-     <p>Hasta el ${fecha(x.vuelta)} antes de cobrar se necesitan ${dinero(x.apertura)}. La meta de reserva es ${dinero(p.reserva)}.</p>
-     ${x.urgenteSiguiente?alerta('Para reabrir faltan '+dinero(x.urgenteSiguiente)+'. El siguiente mes supone que aportas ese importe.'):''}
-     <div class="lp-days">${tabla(x.enero)}</div></details>
-     ${panel?.html||''}
-     <details><summary>Caja, fuentes y supuestos</summary>
-      ${linea('Caja del corte',p.caja.total)+linea('Efectivo',p.caja.efectivo)+linea('Zelle disponible',p.caja.zelle)+linea('USDT al corte',p.caja.usdt)}
-      <p>Referencia bruta de ${dinero(ref.diario)} por jornada en Crédito, Apartado y Mayoristas. Faltan abonos del mayor y parte del contado. Las cifras registradas no se agregan al saldo inicial.</p>
-      <p>Se paga antes de cobrar. La meta de los domingos es cero. Se excluyen también ${p.cierres.map(fecha).join(', ')}. Registrar el avance no cambia las metas. Los pagos opcionales y los descuentos están sujetos a confirmación.</p>
-      <p>Objetivo de reserva a largo plazo · ${dinero(p.objetivo)} a ${dinero(p.ideal)}.</p></details>`;
+    return `<div class="lp-flex lp-sub"><h2>Caja disponible</h2>${navegar('metas','Volver a hoy')}</div>
+      ${panel?.html||''}
+      <article class="lp-days">${linea('Efectivo',p.caja.efectivo)+linea('Zelle disponible',p.caja.zelle)+linea('USDT',p.caja.usdt)+linea('Total del corte',p.caja.total)}</article>
+      <details id="lp-fuentes"><summary>Pagos por cuenta hasta el ${fechaCorta(x.mes.at(-1).fecha)}</summary>
+      ${fuentes.map(f=>linea(medio(f.k)+' · pagos previstos',f.previsto)+linea('Después de esos pagos',p.caja[f.k]-f.previsto)).join('')}
+      ${linea('Sin medio asignado',libre)}
+      <p>Faltan los gastos y los pagos sin medio asignado. El efectivo entregado a terceros para pagar por Zelle se descuenta del efectivo.</p></details>
+      <p>Objetivo de reserva a largo plazo · ${dinero(p.objetivo)} a ${dinero(p.ideal)}.</p>`;
   }
   function acuerdos(x){
-    return `<h2>Acuerdos por factura</h2><p>${x.acuerdos.length} facturas · ${dinero(r.proveedores.deuda)} de saldo documental · ${dinero(x.sinPlan)} sin programar.</p>${calendarios()}
+    return `<h2>Acuerdos</h2><p>${x.acuerdos.length} facturas · ${dinero(r.proveedores.deuda)} de saldo documental · ${dinero(x.sinPlan)} sin programar.</p>${calendarios()}
      <div class="lp-flex"><input id="lp-buscar" type="search" aria-label="Buscar proveedor o factura" placeholder="Proveedor o factura">
       <label><input type="checkbox" id="lp-vencidas"> Solo vencidas</label></div>
      <div class="lp-acuerdos">${x.acuerdos.map((f,i)=>{
@@ -3217,8 +3406,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
        const tope=f.cuotas[0]?.fecha||M.iso(x.ultimo);
        return `<details data-acuerdo="${i}"><summary><span>${esc(f.proveedor)} · ${esc(f.numero)}
         <small class="${vencida?'lq-warn':''}">${vencida?'Venció':'Vence'} ${fecha(f.vence)} · ${f.pagos.length?'Plan '+f.pagos.map(t=>fecha(t.fecha)).join(' y '):'Sin fecha de pago'}</small></span>
-        <span>${dinero(f.saldo)}<small>Saldo original pendiente</small></span></summary>
-        <p>${esc(f.nota)}</p><p>Recibida ${fecha(f.llegada)} · Identificador ${esc(f.id.slice(-8))} ${f.medio?'· '+esc(f.medio.toUpperCase()):''}</p>
+        <span>${dinero(f.saldo)}<small>Saldo pendiente</small></span></summary>
+        <p>${esc(f.nota)}</p><p>Recibida ${fecha(f.llegada)} · Registro ${esc(f.id.slice(-8))} ${f.medio?'· '+esc(f.medio.toUpperCase()):''}</p>
         ${f.transito?linea('Ya enviado',f.transito):''}${f.ajuste?linea('Descuento o nota de crédito previstos',f.ajuste):''}
         ${f.anticipos.map((t,j)=>`<div class="lp-flex"><span>Abono previsto · ${fecha(t.fecha)} · <b>${dinero(t.monto)}</b></span><button type="button" data-anular="${i}" data-pos="${j}">Quitar</button></div>`).join('')}
         ${f.cuotas.map(t=>linea('Pago del '+fecha(t.fecha),t.monto)).join('')}${f.libre?linea('Sin programar',f.libre):''}
@@ -3228,10 +3417,10 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         <p>Se resta primero de las cuotas más antiguas de este registro. El remanente sin fecha queda visible. El plan no modifica la factura.</p></details>`;
      }).join('')}</div>`;
   }
-  function prestamos(x){
+  function manual(x){
     const delMes=x.prestamos.filter(f=>f.m===o.mes),total=M.suma(delMes,f=>f.despues);
-    return `<div class="lp-flex"><h2>Préstamos · capital voluntario</h2>
-       <select aria-label="Mes de los préstamos" id="lp-mes">${x.prestamos.filter(f=>f.i===0&&f.m>0).map(f=>`<option value="${f.m}" ${f.m===o.mes?'selected':''}>${tituloMes(f.fecha)}</option>`).join('')}</select></div>
+    return `<div class="lp-flex"><h2>Capital voluntario</h2>
+       <select aria-label="Mes de los préstamos" id="lp-mes">${x.prestamos.filter(f=>f.i===0&&f.m>0&&f.m<=12).map(f=>`<option value="${f.m}" ${f.m===o.mes?'selected':''}>${tituloMes(f.fecha)}</option>`).join('')}</select></div>
        <p>Los intereses se calculan sobre el saldo pendiente. El abono de capital reduce el interés del mes siguiente.</p>
        ${x.prestamos.filter(f=>!f.m).map(f=>linea('Interés del '+fecha(f.fecha)+' incluido en la meta',f.interes)).join('')}
        <form data-capital="1"><div class="lq-grid">${delMes.map(f=>`<article><h3>${fecha(f.fecha)} · ${(p.prestamos[f.i].tasa/100).toLocaleString('es-VE')} % mensual</h3>
@@ -3247,50 +3436,183 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
        <p>Solo para estudiar después de reducir la deuda. ${dinero(p.futuro)} posibles quedan fuera de la caja, los pagos y el límite de compra. Tasas ilustrativas sin oferta acordada.</p>
        ${p.prestamos.map(f=>linea('Interés adicional mensual al '+(f.tasa/100).toLocaleString('es-VE')+' %',Math.round(p.futuro*f.tasa/10000))).join('')}</details>`;
   }
+  let plazo=o.plazo||12;
+  const meses=n=>n+(n===1?' mes':' meses');
+  function curva(q){
+    const puntos=[q.deuda,...q.filas.map(f=>f.saldo)].map((v,i)=>[Math.round(500*i/q.meses),Math.round(72*(1-v/q.deuda))+4]);
+    const d=puntos.map(([x,y],i)=>(i?'L':'M')+x+','+y).join(' ');
+    return `<svg class="lp-curve" viewBox="0 0 500 82" preserveAspectRatio="none" aria-hidden="true">
+       <defs><linearGradient id="lp-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".23"/><stop offset="100%" stop-color="currentColor" stop-opacity=".01"/></linearGradient></defs>
+       <path d="M0 40H500 M0 76H500" stroke="currentColor" opacity=".19" stroke-dasharray="4 6"/>
+       <path d="${d} L500,80 H0 Z" fill="url(#lp-oro)"/>
+       <path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  function simulacion(){
+    const q=M.amortizar(p,plazo),primero=q.filas[0],ultimo=q.filas.at(-1),aplicado=plazo===o.plazo;
+    const anteriores=p.prestamos.filter(f=>f.proximo.slice(0,7)===p.fecha.slice(0,7)&&f.saldo);
+    const vigente=o.plazo?`Plazo en tu plan · ${meses(o.plazo)}`:Object.keys(o.capital).length?'Tu plan usa abonos manuales':'Tu plan incluye solo intereses';
+    return `<div class="lp-flex lp-sub"><h2>Préstamos</h2><span>${dinero(q.deuda)} de capital</span></div>
+      ${!q.deuda?'<article>Ambos préstamos están saldados en este corte.</article>':`
+      <div class="lp-layout lp-loans">
+        <article class="lp-hero">
+         <label for="lp-plazo" class="lp-over">Quiero pagar todo en</label>
+         <div class="lp-term"><select id="lp-plazo">${Array.from({length:120},(_,i)=>`<option value="${i+1}" ${i+1===plazo?'selected':''}>${meses(i+1)}${(i+1)%12===0?' · '+((i+1)/12)+((i+1)===12?' año':' años'):''}</option>`).join('')}</select></div>
+         <div class="lp-over">Cuota mensual entre los dos</div>
+         <div id="lp-cuota" class="lp-amount" aria-live="polite">${dinero(primero.pago)}</div>
+         <p>Capital e intereses · ${plazo===1?tituloMes(primero.fecha):mesCorto(primero.fecha)+' a '+mesCorto(ultimo.fecha)}</p>
+         <div class="lp-split">${primero.partes.map(f=>`<div><small>Día ${p.prestamos[f.i].dia} · ${String(p.prestamos[f.i].tasa/100).replace('.',',')} %</small><b>${dinero(f.pago)}</b></div>`).join('')}</div>
+         ${problema?'':`<button type="button" id="lp-aplicar" class="lp-primary" ${aplicado?'disabled':''}>${aplicado?'Plazo incluido en el plan':'Usar esta cuota en mi plan'}</button>
+         <small class="lp-under">${aplicado?'Cuota incluida en la proyección. No se envió dinero.':vigente}</small>`}
+        </article>
+        <article class="lp-trend">
+         <h3>Cómo baja tu deuda</h3>
+         <div class="lp-flex lp-chartlabels"><b>${dinero(q.deuda)}</b><b>${dinero(0)}</b></div>
+         ${curva(q)}
+         <div class="lp-flex lp-chartlabels"><small>Inicio</small><small>${mesCorto(ultimo.fecha)}</small></div>
+         ${linea('Intereses del plazo',q.interes)+linea('Total a pagar',q.total)+linea('Última cuota',ultimo.pago)}
+         <p>Al bajar el saldo pagas menos intereses y más capital. El último pago ajusta los centavos.</p>
+        </article>
+      </div>
+      ${anteriores.length?`<p class="lp-previous">Antes de empezar · ${anteriores.map(f=>dinero(Number((BigInt(f.saldo)*BigInt(f.tasa)+5000n)/10000n))+' de interés el '+fechaCorta(f.proximo)).join(' y ')}. Se cuenta aparte.</p>`:''}
+      <details id="lp-tabla-prestamo"><summary>Desglose mes a mes</summary>
+        <p>Abre un mes para ver los dos pagos por separado.</p><div class="lp-payrows">
+          <div class="lp-monthhead"><span>Mes</span><span>Pago</span><span>Interés</span><span>Capital</span><span>Deuda restante</span></div>
+          ${q.filas.map(f=>`<details class="lp-month"><summary><span>${mesCorto(f.fecha)}</span><b>${dinero(f.pago)}</b><span>${dinero(f.interes)}</span><span>${dinero(f.capital)}</span><span>${dinero(f.saldo)}</span></summary>
+            ${f.partes.map(a=>`<div><h4>${fecha(a.fecha)} · ${dinero(a.pago)}</h4>${linea('Interés',a.interes)+linea('Capital',a.capital)+linea('Saldo después del pago',a.saldo)}</div>`).join('')}</details>`).join('')}
+        </div></details>
+      <details id="lp-comparar"><summary>Comparar otros plazos</summary>
+       <div class="lp-compare"><span>Plazo</span><span>Cuota al mes</span><span>Interés total</span></div>
+       ${[...new Set([6,12,18,24,36,plazo])].sort((a,b)=>a-b).map(n=>{
+         const m=M.amortizar(p,n);
+         return `<button type="button" class="lp-compare" data-plazo="${n}" aria-pressed="${n===plazo}"><span>${meses(n)}</span><b>${dinero(m.filas[0].pago)}</b><span>${dinero(m.interes)}</span></button>`;
+       }).join('')}</details>`}`;
+  }
+  function conectarPlazos(){
+    const area=c.querySelector('#lp-simulacion');
+    if(!area)return;
+    function actualizar(n,comparando){
+      if(!Number.isInteger(n)||n<1||n>120)return;
+      const abierto=area.querySelector('#lp-tabla-prestamo')?.open;
+      plazo=n;area.innerHTML=simulacion();conectarPlazos();
+      if(abierto)area.querySelector('#lp-tabla-prestamo').open=true;
+      if(comparando){
+        area.querySelector('#lp-comparar').open=true;
+        area.querySelector('[data-plazo="'+n+'"]').focus({preventScroll:true});
+      }else area.querySelector('#lp-plazo').focus({preventScroll:true});
+    }
+    const s=area.querySelector('#lp-plazo');
+    if(s)s.onchange=()=>actualizar(Number(s.value),false);
+    area.querySelectorAll('[data-plazo]').forEach(b=>b.onclick=()=>actualizar(Number(b.dataset.plazo),true));
+  }
+  function prestamos(x){
+    return `<div id="lp-simulacion">${simulacion()}</div>
+      ${o.plazo?'<button type="button" class="lp-link" id="lp-retirar">Volver a pagar solo intereses</button>':''}
+      <details id="lp-manual"><summary>Planificar abonos a capital por mes</summary>
+       <p>Si eliges importes manuales, reemplazarán el plazo automático. Los intereses se calculan sobre el saldo pendiente.</p>
+       ${manual(x)}
+      </details>`;
+  }
+  function resumenCobros(){
+    const {suma}=resumenCobrosLQ(r);
+    return `<div class="lp-flex lp-sub"><h2>Cobros y compras</h2><span>${tituloMes(r.fecha)}</span></div>
+    <article class="lp-balance"><div class="lp-over">Cobros brutos registrados</div><div class="lp-mid">${dinero(suma('total'))}</div>
+    ${linea('Crédito',suma('credito'))+linea('Apartados',suma('apartado'))+linea('Mayoristas · parcial',suma('mayor'))}
+    <p>La caja se concilia por separado. Los abonos atrasados se cuentan en su fecha de pago.</p></article>
+    <div id="lp-informes"></div>`;
+  }
+  function organizarCobros(){
+    const area=c.querySelector('#lp-informes');if(!area)return;
+    const tmp=document.createElement('div');tmp.innerHTML=datosCobros;
+    const fuente=tmp.querySelector('section.lq');
+    if(!fuente)return;
+    const detalle=fuente.querySelector('#lq-dias');if(detalle)area.append(detalle);
+    fuente.querySelectorAll('.lq-grid>article').forEach((a,i)=>{
+      if(!i)return;
+      const titulo=a.querySelector('h3'),item=document.createElement('details'),res=document.createElement('summary');
+      res.textContent=titulo?.textContent||'Detalle';titulo?.remove();item.append(res,...a.childNodes);area.append(item);
+    });
+    fuente.querySelectorAll(':scope>details,:scope>p.lq-warn').forEach(t=>{
+      if(t.matches('p')&&t.textContent.startsWith('Mayoristas pendiente'))return;
+      area.append(t);
+    });
+  }
   function pintar(mantener){
-    const busqueda=c.querySelector('#lp-buscar')?.value||'',soloVencidas=c.querySelector('#lp-vencidas')?.checked||false;
-    const x=M.calcular(p,o);
+    const busqueda=c.querySelector('#lp-buscar')?.value||'',soloVencidas=c.querySelector('#lp-vencidas')?.checked||mantener==='vencidas';
+    const x=problema?null:M.calcular(p,o),vista=o.vista;
+    const visibles=problema?opciones.filter(([k])=>['metas','prestamos','cobros'].includes(k)):opciones;
+    const pendiente=hayCambios()&&!problema;
+    let cuerpo='';
+    if(vista==='cobros')cuerpo=resumenCobros();
+    else if(problema){
+      cuerpo=vista==='prestamos'?`<p>Calculado con el capital del ${fechaCorta(p.fecha)}. Confirma los saldos para aplicarlo.</p><div id="lp-simulacion">${simulacion()}</div>`:
+        alerta(esc(problema)+' Las metas están en pausa.')+(panel?.html||'')+'<p>Puedes consultar los préstamos y cobros mientras revisas el corte.</p>';
+    }else if(vista==='prestamos')cuerpo=prestamos(x);
+    else if(vista==='calendario')cuerpo=calendario(x);
+    else if(vista==='acuerdos')cuerpo=acuerdos(x);
+    else if(vista==='caja')cuerpo=caja(x);
+    else cuerpo=metas(x);
     c.innerHTML=`<section class="lq lp">
-      <div class="lq-head"><div><div class="lp-tags">Proveedores · Liquidez</div>
-        <small>${privada?'Prueba privada sin conexión':'Plan privado'} · ${p.fecha.split('-').reverse().join('/')} · Lectura ${r.hora} Venezuela</small></div>
-        <div class="lp-form">${guardar?'<button id="lp-guardar" type="button">Guardar plan</button>':''}
-        <button type="button" id="lq-recargar">${privada?'Restablecer':'Actualizar'}</button></div></div>
-      ${guardar?`<div role="status" id="lp-estado">${hayCambios()?'Cambios sin guardar':'Guardado · versión '+Number(r.revision)} · Solo tú puedes consultar este plan.</div>`:''}
-      <div class="lp-nav">${botones('vista',opciones)}</div>
+      <header class="lp-top"><div><h1>Liquidez</h1><small>${fecha(r.fecha)} · ${r.hora}</small></div>
+        <div class="lp-tools">
+         <button type="button" id="lq-recargar" aria-label="${privada?'Restablecer':'Actualizar'}" title="${privada?'Restablecer':'Actualizar'}">
+           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
+           <span>${privada?'Restablecer':'Actualizar'}</span></button>
+         ${guardar&&!problema?`<button id="lp-guardar" type="button" ${pendiente?'':'disabled'}>${pendiente?'Guardar plan':'Guardado'}</button>`:''}
+        </div></header>
+      <div id="lp-estado" role="status"></div>
+      <div class="lp-nav">${botones('vista',visibles)}</div>
       <div id="lp-alerta" role="alert" class="lq-warn"></div>
-      ${o.vista==='metas'?metas(x):o.vista==='prestamos'?prestamos(x):o.vista==='acuerdos'?acuerdos(x):datosCobros.replace(/<button[^>]*(?:id="lq-recargar"|data-modo="neto")[^>]*>[^<]*<\/button>/,'')}
-      ${guardar?'<p>Guardar conserva los avances y escenarios. Los pagos reales se registran en la factura.</p>':'<p>Solo lectura · Se restablece al salir o recargar.</p>'}
+      ${cuerpo}
     </section>`;
     const el=s=>c.querySelector(s);
     const advertir=t=>{el('#lp-alerta').textContent=t;el('#lp-alerta').scrollIntoView({block:'nearest'})};
+    const sinAplicar=()=>c.querySelector('form[data-editado]');
+    const confirmarSalida=()=>!sinAplicar()||confirm('Hay datos sin aplicar. ¿Salir de este formulario y descartarlos?');
     function cambiar(fn,detalle){
       const propuesto=JSON.parse(JSON.stringify(o));
-      try{fn(propuesto);M.calcular(p,propuesto)}
+      try{fn(propuesto);if(!problema)M.calcular(p,propuesto)}
       catch(e){advertir(e.message);return}
       Object.assign(o,propuesto);pintar(detalle);
     }
-    el('#lq-recargar').onclick=()=>recargar();
-    c.querySelectorAll('form').forEach(f=>{f.addEventListener('input',()=>{f.dataset.editado='1'})});
+    el('#lq-recargar').onclick=()=>{if(confirmarSalida())recargar()};
+    c.querySelectorAll('form').forEach(f=>f.addEventListener('input',()=>{f.dataset.editado='1'}));
     if(el('#lp-guardar'))el('#lp-guardar').onclick=async()=>{
-      const sinAplicar=c.querySelector('form[data-editado]');
-      if(sinAplicar){
-        advertir('Primero confirma los datos con el botón de su formulario. Luego guarda el plan.');
-        return;
-      }
+      if(sinAplicar()){advertir('Confirma los datos del formulario antes de guardar el plan.');return}
       const btn=el('#lp-guardar'),estado=el('#lp-estado'),contenido=estadoParaGuardar(o);
-      btn.disabled=true;estado.textContent='Guardando…';
+      const zona=el('.lp');
+      btn.disabled=true;btn.textContent='Guardando…';zona.inert=true;
       try{
         await guardar(p,contenido,false);
         referencia=JSON.stringify(contenido);
-        estado.textContent='Plan guardado · versión '+r.revision;
-      }catch(e){estado.textContent=e.message}finally{btn.disabled=false}
+        btn.textContent='Guardado';estado.textContent='Plan guardado. No se enviaron pagos.';
+        setTimeout(()=>{if(estado.isConnected)estado.textContent=''},3600);
+      }catch(e){estado.textContent=e.message;btn.disabled=false;btn.textContent='Guardar plan'}finally{zona.inert=false}
     };
     if(el('#lp-corte'))panel.conectar(c);
-    c.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>cambiar(n=>{n[b.dataset.lp]=b.dataset.v}));
-    if(el('#lp-hoy'))el('#lp-hoy').onchange=e=>cambiar(n=>{n.hoy=e.target.checked});
-    if(el('#lp-mes'))el('#lp-mes').onchange=e=>cambiar(n=>{n.mes=Number(e.target.value)});
-    if(el('#lp-sin-capital'))el('#lp-sin-capital').onclick=()=>cambiar(n=>{n.capital={}});
-    if(el('#lp-buscar')){
+    conectarPlazos();organizarCobros();
+    c.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{
+      if(!confirmarSalida())return;
+      const cambia=b.dataset.lp==='vista';
+      cambiar(n=>{n[b.dataset.lp]=b.dataset.v},!cambia&&vista==='calendario'?'#lp-ajustes':null);
+      if(cambia)window.scrollTo(0,0);
+    });
+    c.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{
+      if(!confirmarSalida())return;
+      const destino=b.dataset.ir,abrir=b.dataset.abrir;
+      cambiar(n=>{n.vista=destino},b.dataset.fecha?'[data-dia="'+b.dataset.fecha+'"]':destino==='caja'?'#lp-corte':abrir==='opciones'?'#lp-ajustes':abrir);
+      if(!b.dataset.fecha)window.scrollTo(0,0);
+    });
+    if(el('#lp-hoy'))el('#lp-hoy').onchange=e=>cambiar(n=>{n.hoy=e.target.checked},'#lp-ajustes');
+    if(el('#lp-mes'))el('#lp-mes').onchange=e=>cambiar(n=>{n.mes=Number(e.target.value)},'#lp-manual');
+    const limpiar=()=>cambiar(n=>{n.capital={};n.plazo=0;n.mes=1});
+    if(el('#lp-sin-capital'))el('#lp-sin-capital').onclick=limpiar;
+    if(el('#lp-retirar'))el('#lp-retirar').onclick=limpiar;
+    if(el('#lp-simulacion')&&!problema)el('#lp-simulacion').onclick=e=>{
+      if(!e.target.closest('#lp-aplicar')||!confirmarSalida())return;
+      if(Object.keys(o.capital).length&&!confirm('¿Reemplazar los abonos manuales del plan con las nuevas cuotas?'))return;
+      cambiar(n=>{n.plazo=plazo;n.capital={};n.mes=1});
+    };
+      if(el('#lp-buscar')){
       const filtrar=()=>{
         const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
         const q=normal(el('#lp-buscar').value.trim());
@@ -3304,7 +3626,10 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     }
     c.querySelectorAll('form[data-avance],form[data-capital],form[data-anticipo]').forEach(form=>form.onsubmit=e=>{
       e.preventDefault();const a=new FormData(form),d=form.dataset;
-      if(d.capital)cambiar(n=>x.prestamos.filter(f=>f.m===n.mes).forEach(f=>{n.capital[f.id]=importe(a.get('capital'+f.i))}));
+      if(d.capital)cambiar(n=>{
+        if(n.plazo){n.capital={};n.plazo=0}
+        x.prestamos.filter(f=>f.m===n.mes).forEach(f=>{n.capital[f.id]=importe(a.get('capital'+f.i))});
+      },'#lp-manual');
       if(d.anticipo!=null)cambiar(n=>{
         const f=x.acuerdos[Number(d.anticipo)],monto=importe(a.get('monto'));
         if(!monto)throw Error('Indica un monto positivo.');
@@ -3314,8 +3639,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     });
     c.querySelectorAll('[data-anular]').forEach(b=>b.onclick=()=>cambiar(n=>{const f=x.acuerdos[Number(b.dataset.anular)];n.anticipos[f.id]=f.anticipos.filter((_,j)=>j!==Number(b.dataset.pos))},'[data-acuerdo="'+b.dataset.anular+'"]'));
     c.querySelectorAll('[data-quitar]').forEach(b=>b.onclick=()=>cambiar(n=>{delete n.avances[b.dataset.quitar]},'[data-dia="'+b.dataset.quitar+'"]'));
-    if(mantener&&el(mantener)){
-      const t=el(mantener);if(t.parentElement.closest('details'))t.parentElement.closest('details').open=true;
+    if(mantener&&mantener!=='vencidas'&&el(mantener)){
+      const t=el(mantener);for(let pa=t.parentElement.closest('details');pa;pa=pa.parentElement.closest('details'))pa.open=true;
       t.open=true;t.scrollIntoView({block:'nearest'});
     }
   }
@@ -3464,7 +3789,7 @@ async function habilitarLiquidez(){
     const r=await conTimeout(sb.rpc('prov_liquidez_acceso'),12000);
     if(!r.error&&r.data===true&&peticion===secuenciaLiquidez&&usuario===currentUserApp){
       document.querySelector('#nav [data-sec="liquidez"]').hidden=false;
-      if(location.hash==='#liquidez'&&VISTA==='lista')await irLiquidez();
+      if(['#liquidez','#liquidez-prestamos'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
     }
   }catch{} // Ante un fallo el acceso sigue oculto.
 }
