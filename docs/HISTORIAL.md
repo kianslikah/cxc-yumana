@@ -2,6 +2,7 @@
 
 Detalle de lo que ya está hecho. El CLAUDE.md solo guarda las reglas; consultar este archivo cuando una tarea toque una de estas partes.
 
+- **Proveedores (21 de diciembre de 2026).** El Planificador reparte la meta diaria de lunes a sábado. Los domingos muestra $0 de meta y mantiene las facturas en su fecha original.
 - **Créditos y Apartados (18 de diciembre de 2026).** Al crear o editar un crédito o apartado, el buscador de clientes admite nombres y apellidos con o sin tilde y conserva la escritura original al seleccionar la ficha.
 - **Proveedores (15 de diciembre de 2026).** Se retiraron de Estadísticas los paneles de deuda vencida por antigüedad, pagos a tiempo este mes e historial de cambios con ganancia. Se eliminaron las consultas de facturas y abonos que solo usaban esos paneles.
 - **Créditos y Apartados (10 de diciembre de 2026).** La confirmación del abono aparece brevemente al pie de la pantalla y permite seguir usando el buscador.

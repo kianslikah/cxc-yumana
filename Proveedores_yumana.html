@@ -1083,6 +1083,26 @@ function renderDetalle(){
 
 /* ---------- PLANIFICADOR DE FLUJO ---------- */
 let FLUJO_DIAS=30;
+let fechaMetaFlujo='';
+function fechaFlujoVE(){
+  const partes=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const valor=tipo=>partes.find(p=>p.type===tipo).value;
+  return valor('year')+'-'+valor('month')+'-'+valor('day');
+}
+function metaFlujo(saldo,fecha,periodo){
+  const inicio=new Date(fecha+'T00:00:00Z').getUTCDay();
+  let jornadas=0;
+  for(let i=0;i<periodo;i++) if((inicio+i)%7!==0) jornadas++;
+  const diario=jornadas?Math.ceil(Math.round(saldo*100)/jornadas)/100:0;
+  return {jornadas,diario,domingo:inicio===0};
+}
+// Al volver a una pestaña abierta, comprobar si cambió el día en Venezuela.
+function revisarDiaFlujo(){
+  if(VISTA==='flujo' && !document.hidden && fechaMetaFlujo!==fechaFlujoVE()) renderFlujo();
+}
+document.addEventListener('visibilitychange',revisarDiaFlujo);
+window.addEventListener('pageshow',revisarDiaFlujo);
+setInterval(revisarDiaFlujo,60000);
 function irFlujo(){
   cambiarVista('flujo'); PROV_ACTUAL=null;
   setNavActivo('flujo');
@@ -1092,14 +1112,15 @@ function irFlujo(){
 }
 function renderFlujo(){
   var c=document.getElementById('content');
-  var hoy=new Date(); hoy.setHours(0,0,0,0);
+  fechaMetaFlujo=fechaFlujoVE();
+  const hoyFlujo=Date.parse(fechaMetaFlujo+'T00:00:00Z');
   // recolectar todas las facturas pendientes con su saldo y dias hasta vencer
   var items=[];
   DATA.proveedores.forEach(function(p){
     (DATA.facturasPorProv[p.id]||[]).forEach(function(f){
       var saldo=r2((f.monto||0)-(f.abonado||0));
       if(saldo>0.01){
-        var dias=f.vence?diasHasta(f.vence):null;
+        var dias=f.vence?(Date.parse(f.vence+'T00:00:00Z')-hoyFlujo)/86400000:null;
         items.push({ prov:p.proveedor, num:f.num, saldo:saldo, vence:f.vence, dias:dias });
       }
     });
@@ -1115,7 +1136,9 @@ function renderFlujo(){
 
   // total a cubrir = vencido (urgente) + lo que vence en el horizonte
   var totalCubrir=r2(totalVencido+totalHorizonte);
-  var porDia=FLUJO_DIAS>0?r2(totalCubrir/FLUJO_DIAS):totalCubrir;
+  // Solo se excluyen los domingos del reparto. Sus vencimientos siguen en el total.
+  const meta=metaFlujo(totalCubrir,fechaMetaFlujo,FLUJO_DIAS);
+  var porDia=meta.diario;
 
   // ritmo real: promedio diario de pagos del ultimo mes (de stats si esta disponible)
   var ritmoReal=null;
@@ -1136,15 +1159,17 @@ function renderFlujo(){
 
   var chips=[7,15,30,60,90];
   var html=
-    '<div class="page-head"><h1>Planificador de flujo</h1><p>Cuánto necesitas generar por día para pagar todo a tiempo. Elige el horizonte.</p></div>'+
+    '<div class="page-head"><h1>Planificador de flujo</h1><p>La meta se reparte de lunes a sábado. Las facturas conservan su fecha de vencimiento.</p></div>'+
     '<div class="flujo-chips">'+
       chips.map(function(d){ return '<button class="fchip'+(FLUJO_DIAS===d?' active':'')+'" data-d="'+d+'">'+d+' días</button>'; }).join('')+
     '</div>'+
     // numero estrella
     '<div class="flujo-hero">'+
-      '<div class="fh-lbl">Necesitas generar por día</div>'+
-      '<div class="fh-num">'+fmtUSD(porDia)+'</div>'+
-      '<div class="fh-sub">para cubrir '+fmtUSD(totalCubrir)+' en '+FLUJO_DIAS+' días'+
+      '<div class="fh-lbl">'+(meta.domingo?'Meta de hoy · domingo':'Meta diaria · lunes a sábado')+'</div>'+
+      '<div class="fh-num">'+fmtUSD(meta.domingo?0:porDia)+'</div>'+
+      '<div class="fh-sub" style="margin-bottom:8px">'+
+        (meta.domingo?'De lunes a sábado · <b>'+fmtUSD(porDia)+'</b> por día':'Domingo · '+fmtUSD(0)+' de meta')+'</div>'+
+      '<div class="fh-sub">'+fmtUSD(totalCubrir)+' a cubrir · '+meta.jornadas+' días con meta de '+FLUJO_DIAS+
       (totalVencido>0.01?' · <span class="fh-urgente">incluye '+fmtUSD(totalVencido)+' ya vencido</span>':'')+'</div>'+
     '</div>'+
     // mini cards
@@ -1155,7 +1180,7 @@ function renderFlujo(){
     '</div>';
 
   // comparacion con ritmo real
-  if(ritmoReal!==null && ritmoReal>0){
+  if(!meta.domingo && ritmoReal!==null && ritmoReal>0){
     if(ritmoReal>=porDia){
       html+='<div class="ritmo-box ritmo-ok">Tu ritmo actual de pagos es de <b>'+fmtUSD(ritmoReal)+'/día</b> (promedio del último mes). Vas <b>holgado</b>: cubres lo que necesitas ('+fmtUSD(porDia)+'/día) sin apretarte.</div>';
     } else {
