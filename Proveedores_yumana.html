@@ -581,6 +581,138 @@
  .lp .lp-compare{font-size:13px;padding-inline:3px}
 }
 
+.content:has(>.lp-amplia){max-width:1440px}
+.lp.lq.lp-amplia{max-width:1360px;--lp-azul:#9ccafa}
+.lp .lp-mensual{container-type:inline-size}
+.lp .lp-franja,.lp .lp-franja h2{margin:0}
+.lp .lp-franja h2{font:500 clamp(21px,2.3vw,30px)/1.2 Fraunces,Georgia,serif;text-align:center;min-width:8em}
+.lp :is(.lp-franja h2,#lp-titulo-dia):first-letter{text-transform:uppercase}
+.lp .lp-selector,.lp .lp-cambiar,.lp .lp-leyenda{display:flex;gap:8px;align-items:center}
+.lp .lp-selector button{height:40px;width:40px;padding:0;display:grid;place-items:center}
+.lp .lp-selector button:disabled{opacity:.35;cursor:default}
+.lp .lp-cambiar{gap:3px}
+.lp .lp-cambiar button:not([aria-pressed=true]),.lp .lp-filtros button:not([aria-pressed=true]){color:var(--lq-mute);border-color:transparent}
+.lp .lp-escenario{color:var(--lq-mute);margin:5px 0;font-size:14px}
+.lp .lp-escenario button.lp-link{padding:0;min-height:36px}
+.lp .lp-cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg-2);border-radius:16px;border:1px solid var(--lq-line);padding:16px 0}
+.lp .lp-cifras>div{padding-inline:clamp(12px,2cqw,24px);border-left:1px solid var(--lq-line)}
+.lp .lp-cifras>div:first-child{border:0;color:var(--acento)}
+.lp .lp-cifras b{display:block;font-size:clamp(18px,2.45cqw,29px);font-weight:500;letter-spacing:-.025em}
+.lp .lp-mensual .lp-aviso{margin:10px 0 0;font-size:14px;padding:10px 14px}
+.lp #lp-cuenta{padding:0;border:0;background:transparent;margin:9px 0}
+.lp #lp-cuenta summary{font-weight:500;color:var(--acento);padding:7px 0}
+.lp #lp-cuenta[open]{padding:6px 15px 15px;background:var(--bg-2)}
+.lp #lp-cuenta .lq-row{font-size:15px}
+.lp #lp-cuenta h3{margin-top:16px}
+.lp .lp-filtros{gap:5px}
+.lp .lp-leyenda{gap:20px;margin:14px 0 8px;font-size:14px}
+.lp .lp-leyenda>span:before{content:'';display:inline-block;height:9px;width:9px;margin-right:7px;background:var(--acento);border-radius:50%}
+.lp .lp-leyenda>span+span:before{background:var(--lp-azul)}
+.lp .lp-leyenda small{margin-left:auto}
+.lp .lp-cuadricula,.lp .lp-semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.lp .lp-semana{text-align:center;font-size:14px;color:var(--lq-mute);padding:8px 0}
+.lp .lp-cuadricula{border:1px solid var(--lq-line);border-radius:15px;overflow:hidden;background:var(--lq-line)}
+.lp .lp-cuadricula>*{background:var(--bg)}
+.lp .lp-cuadricula .lp-celda,.lp .lp-antes{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:clamp(7px,1cqw,15px);min-width:0;min-height:clamp(104px,10cqw,145px);text-align:left;background:var(--bg-2);border:0;border-radius:0;line-height:1.3;font-variant-numeric:tabular-nums;font-weight:500;font-size:clamp(13px,1.47cqw,19px);color:var(--text)}
+.lp .lp-antes{color:var(--muted);background:var(--bg);min-height:44px}
+.lp .lp-cuadricula .lp-inhabil{background:#10131b}
+.lp .lp-cuadricula .lp-celda:hover{background:var(--surface-2)}
+.lp .lp-celda:focus-visible{outline-offset:-2px}
+.lp .lp-num{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.lp .lp-num em{font-size:12px;font-weight:500;font-style:normal;color:var(--acento)}
+.lp .lp-num i{height:7px;width:7px;border-radius:50%;margin-left:auto;background:#64ca91}
+.lp .lp-celda[aria-current]{box-shadow:inset 0 0 0 2px var(--gold);background:#292620}
+.lp .lp-celda b{font-weight:550;color:var(--acento);letter-spacing:-.02em}
+.lp .lp-celda.lp-inhabil b{color:var(--lq-mute);font-weight:400}
+.lp .lp-paga{color:var(--lp-azul)}
+.lp .lp-celda .lp-paga{font-size:.91em}
+.lp .lp-proveedor{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:var(--lq-mute);font-size:clamp(11px,1.12cqw,14px);font-weight:400}
+.lp .lp-breve{display:none}
+.lp #lp-detalle{margin:auto;width:min(510px,94vw);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;color:var(--text);background:var(--surface);border:1px solid var(--lq-line);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:var(--shadow)}
+.lp #lp-detalle::backdrop{background:#030609bb;backdrop-filter:blur(3px)}
+.lp #lp-detalle .lp-flex{margin:0}
+.lp #lp-detalle .lp-split{margin:12px 0 0;padding-top:12px}
+.lp #lp-detalle h3{margin:20px 0 5px}
+.lp #lp-detalle .lq-row{font-size:14px;overflow-wrap:anywhere}
+.lp #lp-detalle .lq-row b{white-space:nowrap}
+.lp #lp-detalle details{background:var(--bg-2)}
+.lp #lp-detalle .lp-form{margin-bottom:10px}
+.lp #lp-ver-mes{margin:9px auto 0;justify-content:center;display:flex;min-height:36px}
+.lp .lp-filtros{justify-content:flex-start;margin:18px 0}
+.lp .lp-flexibles{margin-bottom:15px;background:var(--bg-2);color:var(--acento)}
+.lp .lp-pagos{border-block:1px solid var(--lq-line)}
+.lp .lp-orden{padding:0;margin:0;border-radius:0;background:transparent;border:0;color:var(--text)}
+.lp .lp-orden+.lp-orden{border-top:1px solid var(--lq-line)}
+.lp .lp-orden summary{display:grid;grid-template-columns:105px minmax(0,1fr) minmax(0,1.1fr) 134px 16px;align-items:center;gap:10px;list-style:none;font-weight:500;font-size:16px;line-height:1.28;padding:16px 10px}
+.lp .lp-orden summary::-webkit-details-marker{display:none}
+.lp .lp-orden summary:hover,.lp .lp-orden[open]>summary{background:var(--bg-2)}
+.lp .lp-orden summary:after{content:'›';justify-self:center;color:var(--acento);font-size:21px}
+.lp .lp-orden[open] summary:after{transform:rotate(90deg)}
+.lp .lp-orden summary b{text-align:right;font-weight:550}
+.lp .lp-orden small{display:block;font-size:13px;margin-top:3px;font-weight:400;line-height:1.4}
+.lp .lp-orden .lp-cuando small{margin:0 0 3px}
+.lp .lp-orden .lp-nombre{overflow-wrap:anywhere}
+.lp .lp-motivo{font-size:14px}
+.lp .lp-motivo.proteger,.lp .lp-razon strong{color:var(--acento)}
+.lp .lp-motivo.riesgo{color:#ffad89}
+.lp .lp-razon{padding:5px 14px 15px;overflow-wrap:anywhere}
+.lp .lp-razon p{font-size:14px}
+.lp .lp-razon button{margin:9px 20px 0 0}
+.lp .lp-regla{padding:9px 12px;margin-bottom:12px;background:var(--bg-2)}
+.lp .lp-regla summary{color:var(--acento);font-size:14px}
+.lp .lp-regla select{display:block;width:100%;height:40px}
+@container(max-width:710px){
+ .lp .lp-celda .lp-exacto,.lp .lp-proveedor,.lp .lp-semana .lp-exacto{display:none}
+ .lp .lp-breve{display:inline}
+ .lp .lp-leyenda .lp-exacto{display:none}
+ .lp .lp-cuadricula .lp-celda,.lp .lp-antes{font-size:clamp(12px,2.55cqw,16px);padding:8px 3px;text-align:center;min-height:82px}
+ .lp .lp-antes{min-height:34px}
+ .lp .lp-num{justify-content:center}
+ .lp .lp-num i{margin:0}
+ .lp .lp-celda .lp-paga{font-size:1em}
+ .lp .lp-cifras{grid-template-columns:1fr 1fr;row-gap:12px}
+ .lp .lp-cifras>div:nth-child(3){border:0}
+ .lp .lp-cifras b{font-size:clamp(17px,4.85cqw,22px)}
+ .lp .lp-escenario,.lp .lp-escenario button.lp-link{font-size:13px}
+}
+@container(max-width:530px){
+ .lp .lp-franja{gap:5px}
+ .lp .lp-franja h2{min-width:0;font-size:clamp(15px,4.6cqw,22px)}
+ .lp .lp-escenario{gap:3px}
+ .lp .lp-selector{gap:6px}
+ .lp .lp-selector button{width:32px;min-height:36px;height:36px}
+ .lp .lp-cambiar button{padding:5px 8px;font-size:13px}
+ .lp .lp-cifras{padding:10px 0;row-gap:8px}
+ .lp .lp-cifras small{font-size:12px}
+ .lp .lp-leyenda,.lp .lp-leyenda small,.lp .lp-semana{font-size:12px}
+ .lp .lp-leyenda{gap:12px;margin:12px 0 4px}
+ .lp .lp-mensual .lp-aviso{font-size:13px}
+ .lp .lp-cuadricula .lp-celda{font-size:clamp(11px,3.65cqw,15px);padding:7px 0;min-height:70px}
+ .lp .lp-num{font-size:13px}
+ .lp .lp-num em{display:none}
+}
+@media(max-width:1050px){
+ .lp .lp-orden summary{grid-template-columns:78px 1fr 1fr max-content 12px;font-size:14px;gap:8px}
+}
+@media(max-width:760px){
+ .lp .lp-nav{overflow-x:auto;gap:18px;scrollbar-width:thin}
+ .lp .lp-nav button,.lp .lp-nav button[aria-pressed=true]{font-size:14px}
+ .lp .lp-orden summary{grid-template-columns:66px 1fr max-content;gap:4px;padding:13px 0;font-size:14px}
+ .lp .lp-orden summary:after{display:none}
+ .lp .lp-orden small{font-size:12px}
+ .lp .lp-orden .lp-cuando{grid-row:1/3}
+ .lp .lp-orden .lp-motivo{grid-row:2;grid-column:2/4;display:flex;gap:3px 8px;align-items:baseline;flex-wrap:wrap;font-size:13px}
+ .lp .lp-filtros{display:grid;gap:4px;grid-template-columns:auto 1fr}
+ .lp .lp-filtros button{font-size:13px;padding:7px}.lp .lp-filtros button:not([aria-pressed=true]){border-color:var(--lq-line)}
+ .lp .lp-flexibles{font-size:13px}
+}
+
+@media(max-width:520px){
+ .lp .lp-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;border:0}
+ .lp .lp-nav button,.lp .lp-nav button[aria-pressed=true]{font-size:14px;min-height:39px;padding:7px 0}
+ .lp .lp-nav button:not([aria-pressed=true]){border-color:var(--lq-line)}
+}
+
 /* LQ ESTILOS FIN */
 </style>
 </head>
@@ -3079,10 +3211,10 @@ const PlanLiquidez=(()=>{
  function calcular(p,o){
    const inicio=dia(p.fecha),fin=fechaMes(inicio,1,0),ultimo=fechaMes(inicio,2,0);
    const cerrado=new Set(p.cierres),mov=new Map(),prestamos=[],acuerdos=[];
-   function poner(fecha,monto,titulo,medio=''){
+   function poner(fecha,monto,titulo,medio='',prestamo=false){
      if(!monto)return;
      if(!mov.has(fecha))mov.set(fecha,[]);
-     mov.get(fecha).push({monto,titulo,medio});
+     mov.get(fecha).push({monto,titulo,medio,prestamo});
    }
    for(const f of p.facturas){
      const limite=f.saldo-f.transito-f.ajuste;
@@ -3114,7 +3246,7 @@ const PlanLiquidez=(()=>{
        if(capital>saldo)throw Error('El abono supera el saldo del préstamo en '+fecha+'.');
        const despues=saldo-capital;
        prestamos.push({id,i,m,fecha,saldo,interes,capital,despues,siguiente:interesMes(despues,x.tasa)});
-       poner(fecha,interes,'Interés · día '+x.dia);poner(fecha,capital,'Capital voluntario · día '+x.dia);
+       poner(fecha,interes,'Interés · día '+x.dia,'',true);poner(fecha,capital,'Capital voluntario · día '+x.dia,'',true);
        saldo=despues;
      }
    });
@@ -3152,7 +3284,75 @@ const PlanLiquidez=(()=>{
       neto:suma(a,x=>x.meta),pagos:suma(a,x=>x.pago),pagosEnero:suma(siguiente,x=>x.pago),sinPlan:suma(acuerdos,f=>f.libre),
       urgente:plan.urgente,urgenteSiguiente:segunda?.urgente||0,caja:a.at(-1).cierreMeta};
  }
- return {verificar,calcular,amortizar,opciones,iso,dia,suma};
+ // Avisos informativos. Las fechas de revisión nunca mueven pagos ni crean descuentos.
+ function prioridades(p,o,x){
+   const hoy=dia(p.fecha),cerrados=new Set(p.cierres);
+   const jornada=d=>new Date(d*86400000).getUTCDay()!==0&&!cerrados.has(iso(d));
+   function habil(d){while(!jornada(d))d--;return d}
+   function fechaExpresa(texto,referencia){
+     const num=texto.match(/\b(\d\d)\/(\d\d)\/(\d{4})\b/);
+     const nom=texto.match(/\b(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?: de (\d{4}))?\b/i);
+     if(!num&&!nom)return '';
+     const mes=num?+num[2]:1+'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ').indexOf(nom[2].toLowerCase());
+     const anio=+(num||nom)[3]||Number(referencia.slice(0,4))+(mes-Number(referencia.slice(5,7))>6?-1:mes-Number(referencia.slice(5,7))< -6?1:0);
+     const valor=anio+'-'+String(mes).padStart(2,'0')+'-'+(num||nom)[1].padStart(2,'0');
+     try{dia(valor);return valor}catch{return ''}
+   }
+   const lista=[],sinFecha=[];
+   for(const [indice,f] of x.acuerdos.entries()){
+     if(!f.pagos.length&&!f.libre)continue;
+     const manual=Object.hasOwn(o.avisos||{},f.id)?o.avisos[f.id]:null;
+     const nota=String(f.nota||''),revisar=/^Corte del |^Revisar condiciones/i.test(nota);
+     const pago=f.pagos[0],fin=f.pagos.at(-1)?.fecha||f.vence;
+     // Solo indicios de las notas existentes. Si el corte cambió, exigir verificación.
+     const condicion=revisar?'':nota;
+     const llegada=condicion.match(/debe recibir el dinero a más tardar el (\d\d\/\d\d\/\d{4})/i);
+     const previo=condicion.match(/pagar antes del (\d\d\/\d\d\/\d{4})/i);
+     const tope=condicion.match(/pagar a más tardar el ([^.]+?) para conservar/i);
+     const revisarEn=condicion.match(/revisar (?:el (?:sábado )?|por separado el )(\d{1,2} de [a-z]+(?: de \d{4})?)/i);
+     const opcional=condicion.match(/(?:plazo de pronto pago vence el |opción de pagar .{1,65}? hasta el )([^.]+?)(?: ahorraría|\.|$)/i);
+     const descuento=!!(previo||tope||llegada)||/descuento|mantiene .{0,12}%|% manuscrito|descontar el|trato especial|proforma ya concede|precio promocional|descontados.*plazo/i.test(condicion);
+     const flexible=/plazo flexible|referencia flexible|según caja y respuesta|flexibilidad|margen de unos días|abonos semanales flexibles|concede hasta \d+ días|por abonos hasta/i.test(condicion);
+     const porVerificar=/confirmar el plazo|error de ingreso|revisar por separado|verificar el .*%|plazo de pronto pago/i.test(condicion);
+     const tipo=manual?.tipo||(revisar||porVerificar?'confirmar':descuento?'descuento':flexible||!pago?'flexible':/prioridad de pago/i.test(condicion)?'puntual':'previsto');
+     let limite=manual?.limite||'',margen=manual?.margen||0;
+     let comparar='';
+     if(!manual){
+       const expreso=fechaExpresa((llegada||previo||tope)?.[1]||'',fin);
+       limite=expreso&&previo?iso(dia(expreso)-1):expreso;
+       if(!limite&&tope){
+         const breve=tope[1].match(/^(lunes|martes|miércoles|jueves|viernes|sábado|domingo) (\d{1,2})$/i);
+         if(breve){
+           const candidato=f.vence.slice(0,8)+breve[2].padStart(2,'0');
+           const semana=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+           try{if(semana[new Date(dia(candidato)*86400000).getUTCDay()]===breve[1].toLowerCase())limite=candidato}catch{}
+         }
+       }
+       if(llegada&&limite&&/puede tardar cuatro/i.test(condicion))margen=4;
+       comparar=fechaExpresa((opcional||revisarEn)?.[1]||'',fin);
+     }
+     const vencida=f.vence<p.fecha;
+     const referencia=limite||fin;
+     const gestionar=habil(dia(referencia)-margen);
+     const riesgo=!!pago&&!!(limite||margen)&&dia(fin)>dia(referencia)-margen;
+     const revisarAntes=comparar&&comparar<fin&&comparar>=p.fecha?comparar:'';
+     const fechaPago=pago?.fecha||'';
+     const iniciar=!manual&&/pagos solicitados desde el/i.test(condicion)&&p.fecha<=fin;
+     const accion=pago?Math.min(habil(dia(fechaPago)),gestionar,iniciar?hoy:Infinity,revisarAntes?habil(dia(revisarAntes)):Infinity):gestionar;
+     const prioridad=riesgo?0:tipo==='descuento'||tipo==='confirmar'||revisarAntes?1:tipo==='puntual'?2:tipo==='flexible'?4:3;
+     const item={indice,tipo,limite,margen,riesgo,vencida,revisarAntes,accion:iso(accion),fechaPago,fin,prioridad,monto:pago?.monto||0};
+     if(pago)lista.push(item);
+     if(f.libre)sinFecha.push({...item,monto:f.libre});
+   }
+   for(const f of x.prestamos){
+     if(f.m>1||!(f.interes+f.capital))continue;
+     lista.push({prestamo:f,accion:iso(habil(dia(f.fecha))),fechaPago:f.fecha,tipo:'puntual',prioridad:2,monto:f.interes+f.capital});
+   }
+   lista.sort((a,b)=>a.accion.localeCompare(b.accion)||a.prioridad-b.prioridad||a.fechaPago.localeCompare(b.fechaPago)||b.monto-a.monto);
+   return {lista,sinFecha,hasta:iso(hoy+6)};
+ }
+
+ return {verificar,prioridades,calcular,amortizar,opciones,iso,dia,suma};
 })();
 
 // Cada revisión conserva su corte. Un pago real solo se registra en la pantalla de la factura.
@@ -3160,6 +3360,13 @@ function estadoLiquidez(r){
   const o=PlanLiquidez.opciones(),v=r.estado||{};
   for(const k of ['modo','calendario','hoy','plazo','capital','anticipos','avances','mes']){
     if(Object.hasOwn(v,k))o[k]=v[k];
+  }
+  if(v.avisos&&typeof v.avisos==='object'){
+    o.avisos=Object.fromEntries(Object.entries(v.avisos).filter(([id,t])=>{
+      if(!r.plan.facturas.some(f=>f.id===id)||!t||!['puntual','descuento','confirmar','flexible','previsto'].includes(t.tipo))return false;
+      if(!Number.isInteger(t.margen)||t.margen<0||t.margen>90||typeof t.limite!=='string')return false;
+      try{if(t.limite)PlanLiquidez.dia(t.limite);return true}catch{return false}
+    }));
   }
   if(!Number.isInteger(o.plazo)||o.plazo<0||o.plazo>120)o.plazo=0;
   if(!['inicio','reserva','mes','recuperar'].includes(o.modo)||!['base','abonos'].includes(o.calendario)||
@@ -3241,6 +3448,11 @@ function panelCorte(r,importe,entrada,guardar,cuentas){
         }
         if(revisar.length||eliminadas.size)copia.descripcionAbonos='Se aplican los abonos del calendario vigente. Revisa los importes por factura en Acuerdos.';
         const opciones=M.opciones();opciones.calendario=r.estado?.calendario||'base';opciones.modo=r.estado?.modo||'inicio';
+        const avisos=estadoLiquidez(r).avisos;
+        if(avisos)opciones.avisos=Object.fromEntries(Object.entries(avisos).filter(([id])=>{
+          const f=copia.facturas.find(a=>a.id===id),previa=viejas.get(id);
+          return f&&previa&&f.llegada===previa.llegada&&f.vence===previa.vence;
+        }));
         const fallo=M.verificar({...r,plan:copia});if(fallo)throw Error(fallo);
         M.calcular(copia,opciones);
         if(!confirm('¿Guardar el nuevo corte con '+monto(copia.caja.total)+' disponibles y '+copia.facturas.length+' facturas abiertas?')){aviso.textContent='';return}
@@ -3252,6 +3464,7 @@ function panelCorte(r,importe,entrada,guardar,cuentas){
   return {html,conectar};
 }
 
+const opcionesVistaLQ=new WeakMap();
 function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cuentas=null){
   const p=r.plan,M=PlanLiquidez;
   const datosCobros=vistaCobrosLQ(r,privada);
@@ -3284,19 +3497,20 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   const kpi=(t,n,pie)=>`<article><small>${t}</small><b>${dinero(n)}</b><small>${pie}</small></article>`;
   const alerta=t=>`<div class="lp-notice">${t}</div>`;
   const medio=k=>({efectivo:'Efectivo',usdt:'USDT',zelle:'Zelle'})[k]||'Por definir';
-  const opciones=[['metas','Hoy'],['calendario','Calendario'],['prestamos','Préstamos'],['acuerdos','Acuerdos'],['cobros','Cobros']];
+  const opciones=[['metas','Hoy'],['calendario','Calendario'],['prioridades','Prioridades'],['prestamos','Préstamos'],['acuerdos','Acuerdos'],['cobros','Cobros']];
   const botones=(k,list)=>list.map(([v,n])=>`<button type="button" data-lp="${k}" data-v="${v}" aria-pressed="${o[k]===v}">${n}</button>`).join('');
   const calendarios=()=>`<div class="lp-flex"><div class="lp-form">${botones('calendario',[['base','Calendario base'],['abonos','Con abonos']])}</div>
    <small>${o.calendario==='base'?'Fechas y descuentos previstos':'Alternativa para las facturas con abonos'}</small></div>`;
+  function formAvance(f){return `<form class="lp-form" data-avance="${f.fecha}">${entrada('cobro','Cobros nuevos',o.avances[f.fecha]?.cobro)}${entrada('gasto','Gastos del negocio',o.avances[f.fecha]?.gasto)}
+        <button>Anotar avance</button><button type="button" data-quitar="${f.fecha}">Borrar</button></form>
+        <small>Solo movimientos posteriores al saldo inicial. Omite proveedores y préstamos incluidos. Los cobros del domingo cuentan como extra.</small>`}
   function tabla(lista){
     return `<div class="lp-tr"><span>Fecha y detalle</span><span>Meta neta</span><span>Pagos</span><span>Caja con meta</span></div>`+
       lista.map(f=>`<details data-dia="${f.fecha}"><summary><span>${fecha(f.fecha)}${o.avances[f.fecha]?' · anotado':''}</span>
         <b class="lq-highlight">${dinero(f.meta)}</b><span>${dinero(f.pago)}</span><span>${dinero(f.cierreMeta)}</span></summary>
         ${f.partes.map(x=>linea(esc(x.titulo)+(x.medio?' · '+medio(x.medio):''),x.monto)).join('')||'<small>Sin pagos programados.</small>'}
         ${o.avances[f.fecha]?linea('Neto anotado',f.neto)+linea('Diferencia respecto a la meta',f.neto-f.meta)+linea('Caja con pagos previstos y solo lo anotado',f.cierreAnotado):''}
-        <form class="lp-form" data-avance="${f.fecha}">${entrada('cobro','Cobros nuevos',o.avances[f.fecha]?.cobro)}${entrada('gasto','Gastos del negocio',o.avances[f.fecha]?.gasto)}
-        <button>Anotar avance</button><button type="button" data-quitar="${f.fecha}">Borrar</button></form>
-        <small>Solo movimientos posteriores al saldo inicial. Omite proveedores y préstamos incluidos. Los cobros del domingo cuentan como extra.</small></details>`).join('');
+        ${pruebaMes?'':formAvance(f)}</details>`).join('');
   }
   const nombres={inicio:'Cubrir la reapertura',reserva:'Mantener la reserva',mes:'Cubrir el mes',recuperar:'Recuperar la reserva'};
   const mesCorto=s=>new Intl.DateTimeFormat('es-VE',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z')).replace('.','');
@@ -3338,7 +3552,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     ${simulado(x)}
     <div class="lp-layout lp-bottom">
       <article class="lp-upcoming">
-       <div class="lp-flex"><h3>Próximos pagos</h3>${navegar('calendario','Ver calendario')}</div>
+       <div class="lp-flex"><h3>Próximos pagos</h3>${navegar('prioridades','Qué pagar primero')}</div>
        ${siguientes.map(f=>{
          const grupos=[...new Set(f.partes.map(t=>resumenPago(t.titulo)))];
          const etiqueta=grupos.slice(0,2).join(grupos.length>2?', ':' y ')+(grupos.length>2?' y '+(grupos.length-2)+' más':'');
@@ -3355,34 +3569,190 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       </article>
     </div>${diferencia(x)}`;
   }
-  function calendario(x){
-    const fin=x.mes.at(-1);
+  function ajustesCalendario(x){
     const explica={
       mes:'Cubrir solo los pagos de este mes.',
       inicio:'Dejar '+dinero(x.apertura)+' para pagar hasta el '+fecha(x.vuelta)+' antes de cobrar.',
       reserva:'Conservar '+dinero(p.reserva)+' durante este mes.',
       recuperar:'Volver a tener '+dinero(p.reserva)+' al terminar '+tituloMes(x.vuelta)+'.'
     };
-    return `<div class="lp-flex lp-sub"><h2>${tituloMes(p.fecha)}</h2><span>${leyenda()}</span></div>
-      <details id="lp-ajustes"><summary>${nombres[o.modo]} · ${dinero(x.neto)} netos <span class="lp-change">Cambiar</span></summary>
+    return `<details id="lp-ajustes"><summary>${fechaCorta(p.fecha)} · ${nombres[o.modo]} · ${dinero(x.neto)} netos <span class="lp-change">Cambiar</span></summary>
       <div class="lp-choices">${botones('modo',Object.entries(nombres).map(([k,v])=>[k,v+'<b>'+dinero(x.planes[k].filas[x.mes.length-1].objetivo)+'</b>']))}</div>
       <p>${explica[o.modo]}</p>
       ${calendarios()}
       <p>${o.calendario==='abonos'?esc(p.descripcionAbonos):'Se usan las fechas de pago de cada factura.'}</p>
       <label class="lp-tick"><input type="checkbox" id="lp-hoy" ${o.hoy?'checked':''}> Contar lo que queda de hoy</label>
-      <p>Al cambiar el objetivo se recalcula el calendario. Los avances anotados conservan las metas.</p></details>
-      <div class="lp-flex lp-caption"><small>Pagos del mes desde el corte · ${dinero(x.pagos)}</small><small>Caja al ${fechaCorta(fin.fecha)} con metas cumplidas · ${dinero(x.caja)}</small></div>
-      ${simulado(x)}
-      <article class="lp-days">${tabla(x.mes)}</article>
-      <details id="lp-siguiente"><summary>${tituloMes(x.vuelta)} · pagos por ${dinero(x.pagosEnero)}</summary>
-      <p>Antes del primer cobro, hasta el ${fecha(x.vuelta)}, hay pagos por ${dinero(x.apertura)}.</p>
-      ${x.urgenteSiguiente?alerta('Para reabrir faltan '+dinero(x.urgenteSiguiente)+'. El siguiente mes supone que aportas ese importe.'):''}
-      <div class="lp-days">${tabla(x.enero)}</div></details>
-      ${diferencia(x)}
-      <details><summary>Cómo se calcula</summary>
-      <p>La meta se reparte entre días abiertos. Cada pago se cubre antes de cobrar ese día. Los domingos y los cierres tienen meta cero. Los cobros adicionales se anotan aparte.</p>
-      <p>El saldo sin programar de ${dinero(x.sinPlan)} queda fuera de las metas. Revísalo en Acuerdos.</p>
-      <p>${o.plazo?'Se incluye la primera cuota del plazo elegido en '+tituloMes(x.vuelta)+'.':'Las cuotas dependen del capital que hayas incorporado al plan.'} Las fechas, descuentos y abonos del plan son previsiones.</p></details>`;
+      <p>Al cambiar el objetivo se recalcula el calendario. Los avances anotados conservan las metas.</p></details>`;
+  }
+  // La vista y el escenario temporal nunca forman parte del estado que se guarda.
+  const enlaceMes=!anterior&&!problema&&location.hash==='#liquidez-calendario-12';
+  const temporal=opcionesVistaLQ.get(o);
+  let mesVista=temporal?.mesVista??(enlaceMes?1:0),pruebaMes=temporal?.pruebaMes??(enlaceMes?12:0),enLista=temporal?.enLista||false;
+  if(!anterior&&!problema){
+    if(enlaceMes||location.hash==='#liquidez-calendario')o.vista='calendario';
+    if(location.hash==='#liquidez-prioridades')o.vista='prioridades';
+  }
+  const flecha=atras=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${atras?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
+  function mini(n){
+    if(!n)return '0';
+    if(n<100000)return n<100?'&lt;1':String(Math.round(n/100));
+    const u=n>=99995000?100000000:100000;
+    return (n/u).toFixed(n>=100*u?0:1).replace(/\.0$/,'').replace('.',',')+(u===100000?'k':'M');
+  }
+  const marca=n=>`<span class="lp-exacto">${dinero(n)}</span><span class="lp-breve">${mini(n)}</span>`;
+  function cuadricula(filas){
+    const a=filas[0],desde=a.d-Number(a.fecha.slice(8))+1,offset=(new Date(desde*86400000).getUTCDay()+6)%7;
+    const dias=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+    const titulos=dias.map(d=>`<span><span class="lp-exacto">${d}</span><span class="lp-breve">${d.slice(0,3)}</span></span>`).join('');
+    let html='<span aria-hidden="true"></span>'.repeat(offset);
+    for(let i=1;i<=a.d-desde;i++)html+=`<span class="lp-antes" title="Anterior al corte">${i}</span>`;
+    for(const f of filas){
+      const num=Number(f.fecha.slice(8)),dia=fecha(f.fecha),hoy=p.fecha===f.fecha;
+      const proveedores=[...new Set(f.partes.map(t=>t.prestamo?'Préstamo':resumenPago(t.titulo)))];
+      const pista=proveedores.length?proveedores[0]+(proveedores.length>1?' +'+(proveedores.length-1):''):'';
+      const anotado=o.avances[f.fecha]?' · Neto anotado '+dinero(f.neto):'';
+      const label=dia+' · Meta '+dinero(f.meta)+' · Pagos '+dinero(f.pago)+' · Caja al cierre '+dinero(f.cierreMeta)+anotado;
+      html+=`<button type="button" class="lp-celda ${!f.abre?'lp-inhabil':''}" data-cal-dia="${f.fecha}" ${hoy?'aria-current="date"':''} aria-haspopup="dialog" aria-label="${label}" title="${label}">
+        <span class="lp-num">${num}${hoy?'<em>Hoy</em>':''}${anotado?'<i></i>':''}</span>
+        <b>${marca(f.meta)}</b>${f.pago?`<span class="lp-paga">${marca(f.pago)}</span><span class="lp-proveedor">${esc(pista)}</span>`:''}
+        </button>`;
+    }
+    return `<div class="lp-leyenda"><span>Meta neta</span><span>Pagos</span><small class="lp-breve">USD · k = mil</small><small class="lp-exacto">Elige un día para ver el detalle</small></div>
+      <div class="lp-semana">${titulos}</div><div class="lp-cuadricula">${html}</div>`;
+  }
+  function detalleDia(f){
+    const listado=f.partes.map(t=>linea(esc(t.titulo)+(t.medio?' · '+medio(t.medio):''),t.monto)).join('');
+    return `<dialog id="lp-detalle" aria-labelledby="lp-titulo-dia" data-dia="${f.fecha}">
+      <div class="lp-flex"><h2 id="lp-titulo-dia">${fecha(f.fecha)}</h2><button type="button" id="lp-cerrar">Cerrar</button></div>
+      ${pruebaMes?`<small>Simulación · préstamos a ${meses(pruebaMes)}</small>`:''}
+      <div class="lp-split"><div><small>Meta neta</small><b class="lq-highlight">${dinero(f.meta)}</b></div><div><small>Pagos previstos</small><b class="lp-paga">${dinero(f.pago)}</b></div></div>
+      ${!f.abre?'<p>Sin meta. Deja el dinero listo desde la jornada anterior.</p>':''}
+      <h3>Pagos del día</h3>${listado||'<small>Sin pagos programados.</small>'}
+      <h3>Caja si cumples las metas</h3>
+      ${linea('Al abrir',f.previoMeta+f.pago)+linea('Tras pagar, antes de cobrar',f.previoMeta)+linea('Al cierre',f.cierreMeta)}
+      ${f.previoMeta===0?'<p class="lq-warn">La caja quedaría en cero antes de cobrar.</p>':''}
+      ${o.avances[f.fecha]?linea('Neto anotado',f.neto)+linea('Diferencia con la meta',f.neto-f.meta):''}
+      <div role="alert" class="lq-warn"></div>
+      ${pruebaMes?'<p>Vuelve a Mi plan para anotar un avance.</p>':`<details id="lp-editar-dia"><summary>${o.avances[f.fecha]?'Editar avance':'Anotar avance'}</summary>${formAvance(f)}</details>`}
+      </dialog>`;
+  }
+  function tramosMes(filas){
+    const tramos=[];
+    for(const f of filas.filter(f=>f.abre)){
+      let t=tramos.at(-1);
+      if(!t||Math.abs(t.mayor-f.meta)>1){
+        t={inicio:f.fecha,fin:f.fecha,n:0,mayor:f.meta,menor:f.meta};
+        tramos.push(t);
+      }
+      t.fin=f.fecha;t.n++;
+      t.menor=Math.min(f.meta,t.menor);
+    }
+    if(!tramos.length)return '';
+    return `<h3>Metas por jornada abierta</h3>${tramos.map(t=>linea((t.n>1?fechaCorta(t.inicio)+' a '+fechaCorta(t.fin):fechaCorta(t.inicio))+' · '+t.n+(t.n>1?' días':' día'),t.mayor)).join('')}
+      ${tramos.some(t=>t.mayor!==t.menor)?'<small>Se muestra la meta más alta de cada tramo. El calendario distribuye los centavos.</small>':''}`;
+  }
+  function resumenMes(x,filas){
+    const total=M.suma(filas,f=>f.meta),jornadas=filas.filter(f=>f.abre).length,pagos=M.suma(filas,f=>f.pago);
+    const cierre=filas.at(-1).cierreMeta,base=mesVista?x.caja:p.caja.total;
+    const prestamos=M.suma(x.prestamos.filter(f=>f.m===mesVista),f=>f.interes+f.capital);
+    const extra=mesVista?x.urgenteSiguiente:x.urgente;
+    const primero=filas.find(f=>f.abre),antes=primero?M.suma(filas.filter(f=>f.d<=primero.d),f=>f.pago):pagos;
+    return `<div class="lp-cifras">
+      <div><small>Meta neta${mesVista?'':' desde el corte'}</small><b>${dinero(total)}</b></div>
+      <div><small>Promedio · ${jornadas} días</small><b>${jornadas?dinero(Math.round(total/jornadas)):'—'}</b></div>
+      <div><small>Pagos previstos</small><b>${dinero(pagos)}</b></div>
+      <div><small>Caja al cierre</small><b>${dinero(cierre)}</b></div>
+      </div>
+      ${mesVista&&antes>=base&&antes?`<div class="lp-aviso">${dinero(antes)} en pagos antes del primer cobro del ${fechaCorta(primero.fecha)}. ${antes===base?'Agotan la caja inicial.':''}</div>`:''}
+      ${extra?alerta('Faltan '+dinero(extra)+' antes de empezar a cobrar. La proyección supone que aportas esa cantidad.'):''}
+      ${mesVista&&x.urgente?alerta('El saldo inicial supone un aporte previo de '+dinero(x.urgente)+' en el mes anterior.'):''}
+      <details id="lp-cuenta"><summary>Ver cálculo · ${leyenda()}</summary>
+       ${linea('Proveedores',pagos-prestamos)+linea('Préstamos · capital e intereses',prestamos)+linea('Caja al cierre con las metas',cierre)+linea(mesVista?'Menos caja inicial proyectada':'Menos caja del corte',-base)+(extra?linea('Menos aporte previo necesario',-extra):'')+linea('Neto a generar',total)}
+       ${tramosMes(filas)}
+       <p>Cobros después de gastos del negocio. Se paga antes de cobrar ese día, por eso la meta diaria varía según los vencimientos. Los domingos y cierres tienen meta cero. Anotar avances no sube las metas.</p>
+       ${mesVista?`<p>El saldo inicial supone que cumpliste las metas del mes anterior. Reserva al final del mes · ${dinero(p.reserva)}.</p>`:''}
+       ${x.sinPlan?`<p>Quedan fuera ${dinero(x.sinPlan)} sin fecha de pago. Consulta Prioridades.</p>`:''}
+      </details>`;
+  }
+  function calendario(x,seleccion){
+    const filas=mesVista?x.enero:x.mes,detalle=filas.find(f=>f.fecha===seleccion);
+    const elegido=pruebaMes||o.plazo,fechaMes=filas[0].fecha;
+    const nom=t=>tituloMes(t).replace(' de ',' ');
+    const rotulo=pruebaMes?'Simulación · '+meses(pruebaMes):elegido?'Mi plan · '+meses(elegido):Object.keys(o.capital).length?'Mi plan · abonos manuales':'Mi plan · solo intereses';
+    return `<div class="lp-mensual">
+      <div class="lp-flex lp-franja"><div class="lp-selector">
+        <button aria-label="Mes anterior" type="button" data-cal-mes="0" ${mesVista?'':'disabled'}>${flecha(true)}</button>
+        <h2 aria-live="polite">${nom(fechaMes)}</h2>
+        <button aria-label="Mes siguiente" type="button" data-cal-mes="1" ${mesVista?'disabled':''}>${flecha(false)}</button></div>
+        <div class="lp-cambiar"><button type="button" data-lista="0" aria-pressed="${!enLista}">Mes</button><button type="button" data-lista="1" aria-pressed="${enLista}">Lista</button></div>
+      </div>
+      <div class="lp-flex lp-escenario"><span>${rotulo}</span>
+       ${pruebaMes?'<button type="button" class="lp-link" id="lp-simular">Volver a Mi plan</button>':o.plazo!==12?'<button type="button" class="lp-link" id="lp-simular">Simular 12 meses</button>':navegar('prestamos','Cambiar plazo')}</div>
+      ${resumenMes(x,filas)}
+      ${enLista?`<article class="lp-days">${tabla(filas)}</article>`:cuadricula(filas)}
+      ${!enLista&&detalle?detalleDia(detalle):''}
+      ${pruebaMes?'<p>La simulación no cambia tu plan. Para incorporar la cuota, elige el plazo en Préstamos.</p>':ajustesCalendario(x)}
+      </div>`;
+  }
+  let filtroOrden=temporal?.filtroOrden||"semana";
+  const tiposAviso={descuento:'Proteger descuento',puntual:'Pago puntual',confirmar:'Confirmar condiciones',flexible:'Con margen',previsto:'Según el plan'};
+  function regla(f,i){
+    const a=o.avisos?.[f.id];
+    return `<details class="lp-regla"><summary>${a?'Editar aviso de pago':'Definir aviso de pago'}</summary>
+    <p>Solo cambia el orden de revisión en Prioridades. La fecha de pago y la meta se conservan.</p>
+    <form class="lp-form" data-regla="${i}">
+      <label>Condición<select name="tipo">${Object.entries(tiposAviso).map(([k,v])=>`<option value="${k}" ${k===(a?.tipo||'previsto')?'selected':''}>${v}</option>`).join('')}</select></label>
+      <label>Fecha límite acordada<input type="date" name="limite" value="${a?.limite||''}"></label>
+      <label>Días de transferencia<input type="number" name="margen" value="${a?.margen||0}" min="0" max="90" step="1" required></label>
+      <button>Aplicar aviso</button>${a?`<button type="button" data-reset-regla="${i}">Quitar aviso</button>`:''}
+    </form><p>Sin límite indicado se usa el último pago previsto. Guarda el plan para conservar el aviso.</p></details>`;
+  }
+  function ordenPagos(x){
+    const {lista,sinFecha,hasta}=M.prioridades(p,o,x);
+    const ahora=lista.filter(t=>t.accion<=hasta),despues=lista.filter(t=>t.accion>hasta);
+    const flexibles=lista.filter(t=>t.tipo==='flexible'&&!t.riesgo);
+    const pendientes=lista.filter(t=>t.riesgo||t.revisarAntes||t.tipo==='descuento'||t.tipo==='confirmar'||t.margen||t.limite);
+    function fila(t,libre=false){
+      const f=x.acuerdos[t.indice],prestamo=t.prestamo;
+      const nombre=f?esc(f.proveedor):'Préstamo del día '+p.prestamos[prestamo.i].dia;
+      const motivo=libre?'Sin fecha de pago':t.riesgo?'Revisar margen':t.revisarAntes?'Revisar antes':tiposAviso[t.tipo];
+      const etiqueta=libre?fechaCorta(f.vence):t.accion<=p.fecha?'Hoy':fechaCorta(t.accion);
+      const anticipo=f&&f.pagos.length>1;
+      const accion=libre?'Venció':t.accion<p.fecha?'Revisar':t.accion<t.fechaPago?'Gestionar':'Previsto';
+      const estado=libre?'':t.riesgo?'riesgo':t.prioridad===1?'proteger':'';
+      const meta=libre?'':`${anticipo?'Abono':'Pago'} ${fechaCorta(t.fechaPago)}`;
+      const cuando=t.limite?` · Límite ${fechaCorta(t.limite)}`:'';
+      const medioPago=f?.medio?' · '+medio(f.medio):'';
+      const aux=libre?'Saldo sin programar':t.riesgo&&!t.margen?'La fecha prevista supera el límite.':t.riesgo?`Con ese margen, el pago podría llegar tarde.`:
+       t.revisarAntes?`Revisa la condición del ${fechaCorta(t.revisarAntes)} antes de adelantar.`:t.accion<t.fechaPago?'Prepara el pago con anticipación.':'';
+      const clave=prestamo?'cuota-'+prestamo.id:libre?'libre-'+t.indice:'pago-'+t.indice;
+      return `<details class="lp-orden" data-orden="${clave}">
+       <summary><span class="lp-cuando"><small>${accion}</small>${etiqueta}</span>
+        <span class="lp-nombre">${nombre}<small>${f?esc(f.numero):prestamo.capital?'Capital e intereses':'Intereses'}${medioPago}</small></span>
+        <span class="lp-motivo ${estado}">${motivo}<small>${meta}${cuando}</small></span>
+        <b>${dinero(t.monto)}</b></summary>
+       <div class="lp-razon">
+        ${aux?`<strong>${aux}</strong>`:''}
+        ${f?`<p>${t.vencida?'Venció':'Vence'} el ${fecha(f.vence)} · Saldo pendiente ${dinero(f.saldo)}${f.transito?' · En tránsito '+dinero(f.transito):''}${f.ajuste?' · Ajuste previsto '+dinero(f.ajuste):''}</p>
+          ${anticipo?`<p>Pagos previstos · ${f.pagos.map(z=>fechaCorta(z.fecha)+' por '+dinero(z.monto)).join(' · ')}</p>`:''}
+          ${t.margen?`<p>Margen de transferencia · ${t.margen} días corridos. Confirma horarios y feriados.</p>`:''}
+          <p>${esc(f.nota)}</p>${navegar('acuerdos','Ver acuerdo y ajustar aviso','[data-acuerdo=&quot;'+t.indice+'&quot;]')}`:
+          linea('Interés',prestamo.interes)+linea('Capital',prestamo.capital)}
+        ${!libre&&M.dia(t.fechaPago)<=x.ultimo?`<button class="lp-link" type="button" data-ir="calendario" data-fecha="${t.fechaPago}">Ver día del pago ›</button>`:''}
+       </div></details>`;
+    }
+    const grupo=(items,libre)=>items.map(t=>fila(t,libre)).join('')||'<p>Sin pagos en este grupo.</p>';
+    return `<div class="lp-flex lp-sub"><h2>Qué pagar primero</h2><span>${leyenda()} · ${fechaCorta(p.fecha)}</span></div>
+     <p>Ordenado por cuándo gestionarlo. Si coinciden, verás primero los riesgos de transferencia y los descuentos. Abre cada fila para comprobar las condiciones de la nota.</p>
+     <div class="lp-flex lp-filtros">${[['semana','7 días'],['vigilar','Descuentos y avisos'],['flex','Con margen'],['todos','Todos']].map(([k,t])=>`<button type="button" data-orden-filtro="${k}" aria-pressed="${filtroOrden===k}">${t}</button>`).join('')}</div>
+     ${sinFecha.length?`<details class="lp-flexibles"><summary>${dinero(x.sinPlan)} vencidos sin programar · ${sinFecha.length} facturas</summary><p>Se mantienen visibles y fuera de la meta hasta que programes un abono.</p>${grupo(sinFecha,true)}</details>`:''}
+     <div class="lp-pagos">${grupo(filtroOrden==='vigilar'?pendientes:filtroOrden==='todos'?lista:filtroOrden==='flex'?flexibles:ahora,false)}</div>
+     ${filtroOrden==='semana'&&despues.length?`<button type="button" class="lp-link" data-orden-filtro="todos">Ver los siguientes pagos ›</button>`:''}
+     <details><summary>Cómo se ordena</summary>
+       <p>Se muestra el próximo pago de cada factura y las cuotas de los dos meses del calendario. Los abonos previstos siguen pendientes hasta registrarlos y conciliar el corte.</p>
+       <p>Si el pago cae en domingo o cierre, se avisa la jornada anterior. Se restan los días de transferencia indicados y se conserva el vencimiento original.</p>
+       <p>Las condiciones detectadas en las notas son orientativas. Verifica el descuento con el proveedor o define un aviso en Acuerdos. Ningún aviso mueve dinero ni cambia la programación.</p>
+     </details>`;
   }
   function caja(x){
     const partes=x.mes.flatMap(f=>f.partes);
@@ -3408,6 +3778,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         <small class="${vencida?'lq-warn':''}">${vencida?'Venció':'Vence'} ${fecha(f.vence)} · ${f.pagos.length?'Plan '+f.pagos.map(t=>fecha(t.fecha)).join(' y '):'Sin fecha de pago'}</small></span>
         <span>${dinero(f.saldo)}<small>Saldo pendiente</small></span></summary>
         <p>${esc(f.nota)}</p><p>Recibida ${fecha(f.llegada)} · Registro ${esc(f.id.slice(-8))} ${f.medio?'· '+esc(f.medio.toUpperCase()):''}</p>
+        ${regla(f,i)}
         ${f.transito?linea('Ya enviado',f.transito):''}${f.ajuste?linea('Descuento o nota de crédito previstos',f.ajuste):''}
         ${f.anticipos.map((t,j)=>`<div class="lp-flex"><span>Abono previsto · ${fecha(t.fecha)} · <b>${dinero(t.monto)}</b></span><button type="button" data-anular="${i}" data-pos="${j}">Quitar</button></div>`).join('')}
         ${f.cuotas.map(t=>linea('Pago del '+fecha(t.fecha),t.monto)).join('')}${f.libre?linea('Sin programar',f.libre):''}
@@ -3462,6 +3833,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
          <p>Capital e intereses · ${plazo===1?tituloMes(primero.fecha):mesCorto(primero.fecha)+' a '+mesCorto(ultimo.fecha)}</p>
          <div class="lp-split">${primero.partes.map(f=>`<div><small>Día ${p.prestamos[f.i].dia} · ${String(p.prestamos[f.i].tasa/100).replace('.',',')} %</small><b>${dinero(f.pago)}</b></div>`).join('')}</div>
          ${problema?'':`<button type="button" id="lp-aplicar" class="lp-primary" ${aplicado?'disabled':''}>${aplicado?'Plazo incluido en el plan':'Usar esta cuota en mi plan'}</button>
+         <button type="button" id="lp-ver-mes" class="lp-link">Ver metas diarias con esta cuota ›</button>
          <small class="lp-under">${aplicado?'Cuota incluida en la proyección. No se envió dinero.':vigente}</small>`}
         </article>
         <article class="lp-trend">
@@ -3547,11 +3919,16 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       cuerpo=vista==='prestamos'?`<p>Calculado con el capital del ${fechaCorta(p.fecha)}. Confirma los saldos para aplicarlo.</p><div id="lp-simulacion">${simulacion()}</div>`:
         alerta(esc(problema)+' Las metas están en pausa.')+(panel?.html||'')+'<p>Puedes consultar los préstamos y cobros mientras revisas el corte.</p>';
     }else if(vista==='prestamos')cuerpo=prestamos(x);
-    else if(vista==='calendario')cuerpo=calendario(x);
+    else if(vista==='calendario'){
+      const seleccion=mantener?.startsWith('[data-dia=')?mantener.match(/\d{4}-\d{2}-\d{2}/)?.[0]:null;
+      if(seleccion)mesVista=Number(seleccion> x.mes.at(-1).fecha);
+      cuerpo=calendario(pruebaMes?M.calcular(p,{...o,plazo:pruebaMes,capital:{}}):x,seleccion);
+    }
+    else if(vista==='prioridades')cuerpo=ordenPagos(x);
     else if(vista==='acuerdos')cuerpo=acuerdos(x);
     else if(vista==='caja')cuerpo=caja(x);
     else cuerpo=metas(x);
-    c.innerHTML=`<section class="lq lp">
+    c.innerHTML=`<section class="lq lp${vista==='calendario'?' lp-amplia':''}">
       <header class="lp-top"><div><h1>Liquidez</h1><small>${fecha(r.fecha)} · ${r.hora}</small></div>
         <div class="lp-tools">
          <button type="button" id="lq-recargar" aria-label="${privada?'Restablecer':'Actualizar'}" title="${privada?'Restablecer':'Actualizar'}">
@@ -3564,8 +3941,12 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       <div id="lp-alerta" role="alert" class="lq-warn"></div>
       ${cuerpo}
     </section>`;
+    opcionesVistaLQ.set(o,{mesVista,pruebaMes,enLista,filtroOrden});
     const el=s=>c.querySelector(s);
-    const advertir=t=>{el('#lp-alerta').textContent=t;el('#lp-alerta').scrollIntoView({block:'nearest'})};
+    const advertir=t=>{
+      const aviso=el('#lp-detalle [role=alert]')||el('#lp-alerta');
+      aviso.textContent=t;aviso.scrollIntoView({block:'nearest'});
+    };
     const sinAplicar=()=>c.querySelector('form[data-editado]');
     const confirmarSalida=()=>!sinAplicar()||confirm('Hay datos sin aplicar. ¿Salir de este formulario y descartarlos?');
     function cambiar(fn,detalle){
@@ -3590,15 +3971,63 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     };
     if(el('#lp-corte'))panel.conectar(c);
     conectarPlazos();organizarCobros();
+    const cuadro=el('#lp-detalle');
+    if(cuadro){
+      const cerrar=()=>{
+        if(!confirmarSalida())return;
+        cuadro.close();
+        el('[data-cal-dia="'+cuadro.dataset.dia+'"]')?.focus({preventScroll:true});
+        cuadro.remove();
+      };
+      cuadro.oncancel=e=>{e.preventDefault();cerrar()};
+      cuadro.onclick=e=>{if(e.target===cuadro){
+        const d=cuadro.getBoundingClientRect();
+        if(e.clientX<d.left||e.clientX>d.right||e.clientY<d.top||e.clientY>d.bottom)cerrar();
+      }};
+      el('#lp-cerrar').onclick=cerrar;
+      cuadro.showModal();
+    }
+    c.querySelectorAll('[data-cal-dia]').forEach(b=>b.onclick=()=>pintar('[data-dia="'+b.dataset.calDia+'"]'));
+    c.querySelectorAll('[data-cal-mes],[data-lista],[data-orden-filtro],#lp-simular').forEach(b=>b.onclick=()=>{
+      if(!confirmarSalida())return;
+      if(b.dataset.calMes!=null)mesVista=Number(b.dataset.calMes);
+      if(b.dataset.lista!=null)enLista=b.dataset.lista==='1';
+      if(b.dataset.ordenFiltro)filtroOrden=b.dataset.ordenFiltro;
+      if(b.id==='lp-simular'){
+        pruebaMes=pruebaMes?0:12;
+        if(pruebaMes)mesVista=1;
+      }
+      pintar();
+      if(b.dataset.ordenFiltro)el('.lp-filtros').scrollIntoView({block:'nearest'});
+    });
+    c.querySelectorAll('form[data-regla]').forEach(form=>form.onsubmit=e=>{
+      e.preventDefault();
+      const a=new FormData(form),i=Number(form.dataset.regla),f=x.acuerdos[i];
+      cambiar(n=>{
+        const limite=a.get('limite'),margen=Number(a.get('margen')),tipo=a.get('tipo');
+        if(limite)M.dia(limite);
+        if(!Object.hasOwn(tiposAviso,tipo)||!Number.isInteger(margen)||margen<0||margen>90)throw Error('Revisa los días de transferencia.');
+        n.avisos={...n.avisos,[f.id]:{tipo,limite,margen}};
+      },'[data-acuerdo="'+i+'"]');
+    });
+    c.querySelectorAll('[data-reset-regla]').forEach(b=>b.onclick=()=>{
+      const i=Number(b.dataset.resetRegla);
+      if(confirmarSalida())cambiar(n=>{delete n.avisos[x.acuerdos[i].id]},'[data-acuerdo="'+i+'"]');
+    });
+
     c.querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{
       if(!confirmarSalida())return;
       const cambia=b.dataset.lp==='vista';
+      if(cambia&&b.dataset.v!=='calendario')pruebaMes=0;
       cambiar(n=>{n[b.dataset.lp]=b.dataset.v},!cambia&&vista==='calendario'?'#lp-ajustes':null);
       if(cambia)window.scrollTo(0,0);
     });
     c.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{
       if(!confirmarSalida())return;
       const destino=b.dataset.ir,abrir=b.dataset.abrir;
+      pruebaMes=0;
+      if(destino==='calendario'){mesVista=0;enLista=false}
+      if(destino==='acuerdos'&&abrir?.startsWith('[data-acuerdo='))filtroOrden='semana';
       cambiar(n=>{n.vista=destino},b.dataset.fecha?'[data-dia="'+b.dataset.fecha+'"]':destino==='caja'?'#lp-corte':abrir==='opciones'?'#lp-ajustes':abrir);
       if(!b.dataset.fecha)window.scrollTo(0,0);
     });
@@ -3608,6 +4037,11 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     if(el('#lp-sin-capital'))el('#lp-sin-capital').onclick=limpiar;
     if(el('#lp-retirar'))el('#lp-retirar').onclick=limpiar;
     if(el('#lp-simulacion')&&!problema)el('#lp-simulacion').onclick=e=>{
+      if(e.target.closest('#lp-ver-mes')){
+        if(!confirmarSalida())return;
+        pruebaMes=o.plazo===plazo?0:plazo;mesVista=1;enLista=false;
+        cambiar(n=>{n.vista='calendario'});window.scrollTo(0,0);return;
+      }
       if(!e.target.closest('#lp-aplicar')||!confirmarSalida())return;
       if(Object.keys(o.capital).length&&!confirm('¿Reemplazar los abonos manuales del plan con las nuevas cuotas?'))return;
       cambiar(n=>{n.plazo=plazo;n.capital={};n.mes=1});
@@ -3639,7 +4073,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     });
     c.querySelectorAll('[data-anular]').forEach(b=>b.onclick=()=>cambiar(n=>{const f=x.acuerdos[Number(b.dataset.anular)];n.anticipos[f.id]=f.anticipos.filter((_,j)=>j!==Number(b.dataset.pos))},'[data-acuerdo="'+b.dataset.anular+'"]'));
     c.querySelectorAll('[data-quitar]').forEach(b=>b.onclick=()=>cambiar(n=>{delete n.avances[b.dataset.quitar]},'[data-dia="'+b.dataset.quitar+'"]'));
-    if(mantener&&mantener!=='vencidas'&&el(mantener)){
+    if(!cuadro&&mantener&&mantener!=='vencidas'&&el(mantener)){
       const t=el(mantener);for(let pa=t.parentElement.closest('details');pa;pa=pa.parentElement.closest('details'))pa.open=true;
       t.open=true;t.scrollIntoView({block:'nearest'});
     }
@@ -3789,7 +4223,7 @@ async function habilitarLiquidez(){
     const r=await conTimeout(sb.rpc('prov_liquidez_acceso'),12000);
     if(!r.error&&r.data===true&&peticion===secuenciaLiquidez&&usuario===currentUserApp){
       document.querySelector('#nav [data-sec="liquidez"]').hidden=false;
-      if(['#liquidez','#liquidez-prestamos'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
+      if(['#liquidez','#liquidez-prestamos','#liquidez-calendario','#liquidez-calendario-12','#liquidez-prioridades'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
     }
   }catch{} // Ante un fallo el acceso sigue oculto.
 }

@@ -2,6 +2,7 @@
 
 Detalle de lo que ya está hecho. El CLAUDE.md solo guarda las reglas; consultar este archivo cuando una tarea toque una de estas partes.
 
+- **Calendario y prioridades de Liquidez (22 de diciembre de 2026).** Vista mensual de metas, pagos y caja por día. El simulador permite consultar el efecto de una cuota sin aplicarla. Prioridades organiza las gestiones por fecha, condiciones y tránsito, con avisos por registro y saldos sin programar visibles.
 - **Liquidez en Proveedores (22 de diciembre de 2026).** Hoy separa la meta neta, el avance, la caja y los pagos próximos. El calendario agrupa los escenarios. En Préstamos se puede comparar plazos por cuota mensual, fechas, intereses y saldo hasta liquidar. Solo aplicar el plazo incorpora capital al plan. Se puede volver a solo intereses.
 - **Proveedores (22 de diciembre de 2026).** Liquidez integra metas netas, caja por medio, acuerdos por registro, escenarios de capital e intereses, y cobros de Crédito, Apartados y Mayoristas. El plan se guarda por titular con control de versiones y pide conciliar los cambios del corte. Las proyecciones no registran pagos. Se valida el costo de USDT, el saldo previo y la repetición de solicitudes. La reversión comprueba las partes del pago y el saldo a favor en una transacción.
 - **Proveedores (21 de diciembre de 2026).** El Planificador reparte la meta diaria de lunes a sábado. Los domingos muestra $0 de meta y mantiene las facturas en su fecha original.
