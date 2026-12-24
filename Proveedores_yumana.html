@@ -728,6 +728,29 @@
 .lp .lc-entradas .lq-row{font-size:14px}
 .lp .lp-cuadricula .lc-prev:focus-visible{outline-offset:-2px}
 @media(max-width:650px){.lp .lc-plan{display:grid;gap:6px}.lp .lc-plan .lp-link{font-size:13px;text-align:left;white-space:normal}.lp .lp-cuadricula .lc-prev{text-align:center;padding:4px 1px}}
+.lp .lc-compras .lp-form{margin:0}
+.lp .lc-compras [data-presupuesto],.lp .lc-compras .lq-row span:first-letter{text-transform:capitalize}
+.lp .lc-compras article{min-width:0;padding:20px}
+.lp .lc-compras p,.lp .lc-compras small {line-height:1.52;font-size:14px;color:var(--lq-mute)}
+.lp .lc-compras small {display:block;margin:12px 0}
+.lp .lc-compras .lp-balance p:first-of-type{color:var(--text);font-size:16px}
+.lp .lc-compras .lp-balance{background:linear-gradient(125deg,rgba(212,162,78,.065),transparent 85%);border-color:rgba(212,162,78,.45)}
+.lp .lc-compras .lp-amount{font-size:clamp(30px,4vw,43px)}
+.lp .lc-compras .lq-row{gap:12px;min-width:0;flex-wrap:wrap}
+.lp .lc-compras .lq-row span{flex:1 1 155px;min-width:0}
+.lp .lc-compras .lq-row b{text-align:right;margin-left:auto;overflow-wrap:anywhere}
+.lp .lc-compras details{margin-top:14px}
+.lp .lc-compras details h3{margin-top:19px}
+.lp .lc-compras #lc-form{align-items:end}
+.lp .lc-compras #lc-resultado:focus{outline:none}
+@media(max-width:650px){
+ .lp .lp-nav:has([data-v=compras]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 3px}
+ .lp .lp-nav:has([data-v=compras]) button{font-size:clamp(11px,3vw,14px);padding-inline:0}
+ .lp .lc-compras article,.lp .lc-compras article.lp-balance{padding:15px}
+ .lp .lc-compras .lp-sub{gap:10px;margin-bottom:12px}
+ .lp .lc-compras .lq-row{gap:6px}
+}
+
 /* LQ ESTILOS FIN */
 </style>
 </head>
@@ -3371,6 +3394,112 @@ const PlanLiquidez=(()=>{
 })();
 
 // Cada revisión conserva su corte. Un pago real solo se registra en la pantalla de la factura.
+// Proyección de solo lectura. Todos los importes son centavos.
+// Las facturas conservan sus cuotas y los abonos aplicados por registro.
+function plazoCompraLQ(r,coleccion){
+  const historial=r.compras.slice(0,-1),m=new Map(historial.map(f=>[f.mes_compra.slice(0,7),0]));
+  const dias=[],vistos=new Set();
+  for(const lista of Object.values(coleccion||{}))for(const f of lista){
+    const mes=String(f.llegada).slice(0,7);
+    if(!m.has(mes))continue;
+    if(vistos.has(f.id))return null;
+    vistos.add(f.id);
+    const t=Math.round(Number(f.monto)*100);
+    if(!Number.isSafeInteger(t)||t<0)return null;
+    m.set(mes,m.get(mes)+t);
+    if(!f.vence||f.vence<f.llegada)return null;
+    dias.push(PlanLiquidez.dia(f.vence)-PlanLiquidez.dia(f.llegada));
+  }
+  if(!dias.length||historial.some(f=>m.get(f.mes_compra.slice(0,7))!==f.importe))return null;
+  return dias.sort((a,b)=>a-b)[Math.floor((dias.length-1)/2)];
+}
+function financiarLQ(p,monto,tasa,plazo){
+  if(!Number.isSafeInteger(monto)||monto<1||monto>999999999999||
+     !Number.isInteger(tasa)||tasa<0||tasa>10000||!Number.isInteger(plazo)||plazo<1||plazo>120)
+    throw Error('Revisa el importe, la tasa mensual y el plazo de 1 a 120 meses.');
+  const M=PlanLiquidez,capital=M.suma(p.prestamos,t=>t.saldo);
+  const adicional={saldo:monto,tasa,dia:1,proximo:p.fecha};
+  const simular=prestamos=>M.amortizar({...p,prestamos},plazo);
+  const nuevo=simular([adicional]),conjunto=simular([...p.prestamos,adicional]);
+  const actuales=simular(p.prestamos);
+  const pausa=plazo>3?M.amortizar({...p,prestamos:[adicional]},plazo-3):null;
+  const total=t=>M.suma(t.filas[0].partes,k=>k.pago);
+  const interes=t=>M.suma(t.filas[0].partes,k=>k.interes);
+  return {deuda:capital+monto,capital,cuota:total(nuevo),cuotaTotal:total(conjunto),
+    interes:interes(nuevo),actual:interes(actuales),interesTotal:interes(conjunto),
+    coste:M.suma(nuevo.filas,t=>M.suma(t.partes,k=>k.interes)),plazo,
+    trasPausa:pausa?{cuota:total(pausa),coste:interes(nuevo)*3+pausa.interes}:null,
+    pagos:nuevo.filas.map(t=>M.suma(t.partes,k=>k.pago))};
+}
+function presupuestoLQ(r,o,x,plazo=30){
+  const M=PlanLiquidez,p=r.plan,h=resumenCobrosLQ(r),inicio=M.dia(p.fecha);
+  if(!Number.isInteger(plazo)||plazo<0||plazo>366)throw Error('Revisa los plazos de las facturas.');
+  const dt=new Date(inicio*86400000),primer=i=>Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth()+i,1)/86400000;
+  const cierres=new Set(p.cierres),salidas=new Map();
+  function sumar(fecha,monto,esDeuda){
+    const t=salidas.get(fecha)||{compras:0,deuda:0};
+    t[esDeuda?'deuda':'compras']+=monto;salidas.set(fecha,t);
+  }
+  for(const f of x.acuerdos)for(const q of f.pagos)sumar(q.fecha,q.monto,false);
+  for(const t of x.prestamos)sumar(t.fecha,t.interes+t.capital,true);
+  const periodo=i=>{
+    const desde=i?primer(i):inicio,hasta=primer(i+1)-1,pago=desde+plazo;
+    const fin=Math.max(primer(i+2)-1,pago),serie=[];
+    let jornadas=0,mensual=0,prestamos=0,siguiente=0,n=0;
+    for(let d=inicio;d<=fin;d++){
+      const fecha=M.iso(d),t=salidas.get(fecha)||{compras:0,deuda:0};
+      const sale=t.compras+t.deuda;
+      if(d>=desde&&d<=hasta){mensual+=sale;prestamos+=t.deuda}
+      if(d>hasta&&d<primer(i+2))siguiente+=sale;
+      // No proyectar cobros para hoy. Restar los gastos anotados tras el corte.
+      const gasto=o.avances[fecha]?.gasto||0;
+      const abre=d>inicio&&!cierres.has(fecha)&&new Date(d*86400000).getUTCDay()!==0;
+      serie.push({fecha,d,sale,gasto,abre});
+      if(abre&&d>=desde&&d<=hasta)jornadas++;
+      if(abre)n++;
+    }
+    const evaluar=(diario,cuotas=[])=>{
+      if(!Number.isSafeInteger(diario)||diario<0)throw Error('Revisa la entrada diaria.');
+      let saldo=p.caja.total-p.reserva,pico=Infinity,menor=Infinity,contado=Infinity,fechaPico='',cruce='';
+      for(const t of serie){
+        // Para el ensayo de deuda se cubre la cuota al abrir cada mes futuro.
+        const indice=t.d>=primer(2)?1:t.d>=primer(1)?0:-1;
+        const cuota=indice>=0&&t.d===primer(indice+1)?(cuotas[indice]||0):0;
+        const salida=t.sale+t.gasto+cuota;
+        saldo-=salida;
+        if(!cruce&&saldo<0)cruce=t.fecha;
+        if(saldo<pico){pico=saldo;fechaPico=t.fecha}
+        if(t.d>=desde)contado=Math.min(contado,saldo);
+        if(t.d>=pago)menor=Math.min(menor,saldo);
+        if(t.abre)saldo+=diario;
+      }
+      // Ninguna compra se financia con la recuperación posterior a una ruptura previa.
+      return {margen:pico<0?0:menor,contado:pico<0?0:contado,deficit:Math.max(0,-pico),
+        cruce,fechaPico,cierre:saldo+p.reserva};
+    };
+    // Saldo mínimo de apertura para un mes aislado. Nunca sumar esta prueba
+    // al margen desde el corte. Si se cobró algo hoy, ya está en la caja.
+    function apertura(diario,primeraCuota=0){
+      if(!Number.isSafeInteger(diario)||diario<0||!Number.isSafeInteger(primeraCuota)||primeraCuota<0)
+        throw Error('Revisa la entrada neta y la cuota.');
+      let pico=0,salidas=primeraCuota,cobrado=0,fecha=M.iso(desde),antes=0;
+      for(const t of serie){
+        if(t.d<desde||t.d>hasta)continue;
+        salidas+=t.sale+t.gasto;
+        if(salidas-cobrado>pico){pico=salidas-cobrado;fecha=t.fecha;antes=cobrado}
+        if(t.abre)cobrado+=diario;
+      }
+      return {pico,fecha,antes,inicio:p.reserva+pico,neto:cobrado-salidas,
+        media:jornadas?Math.ceil(salidas/jornadas):null};
+    }
+    const caja=evaluar(0),bajo=evaluar(h.referencia.bajo),central=evaluar(h.referencia.diario);
+    return {desde:M.iso(desde),hasta:M.iso(hasta),fin:M.iso(fin),pago:M.iso(pago),mensual,
+      siguiente,prestamos,jornadas,n,evaluar,apertura,caja,bajo,central};
+  };
+  return {h,plazo,periodos:[periodo(0),periodo(1)],sinFecha:x.sinPlan,
+    incierto:p.cajaPendiente||p.prestamos.some(t=>t.interesPorRevisar)||p.facturas.some(f=>f.ajustePendiente||f.revisarCondicion)};
+}
+
 function estadoLiquidez(r){
   const o=PlanLiquidez.opciones(),v=r.estado||{};
   for(const k of ['modo','calendario','hoy','plazo','capital','anticipos','avances','mes']){
@@ -3579,7 +3708,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   const kpi=(t,n,pie)=>`<article><small>${t}</small><b>${dinero(n)}</b><small>${pie}</small></article>`;
   const alerta=t=>`<div class="lp-notice">${t}</div>`;
   const medio=k=>({efectivo:'Efectivo',usdt:'USDT',zelle:'Zelle'})[k]||'Por definir';
-  const opciones=[['metas','Hoy'],['calendario','Calendario'],['prioridades','Prioridades'],['prestamos','Préstamos'],['acuerdos','Acuerdos'],['cobros','Cobros']];
+  const opciones=[['metas','Hoy'],['calendario','Calendario'],['prioridades','Prioridades'],['compras','Compras'],['prestamos','Préstamos'],['acuerdos','Acuerdos'],['cobros','Cobros']];
   const botones=(k,list)=>list.map(([v,n])=>`<button type="button" data-lp="${k}" data-v="${v}" aria-pressed="${o[k]===v}">${n}</button>`).join('');
   const calendarios=()=>`<div class="lp-flex"><div class="lp-form">${botones('calendario',[['base','Calendario base'],['abonos','Con abonos']])}</div>
    <small>${o.calendario==='base'?'Fechas y descuentos previstos':'Alternativa para las facturas con abonos'}</small></div>`;
@@ -3754,6 +3883,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   if(!anterior){
     if(enlaceMes||location.hash==='#liquidez-calendario')o.vista='calendario';
     if(location.hash==='#liquidez-prioridades')o.vista='prioridades';
+    if(location.hash==='#liquidez-compras')o.vista='compras';
   }
   const flecha=atras=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${atras?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
   function mini(n){
@@ -4058,14 +4188,122 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   function prestamos(x){
     return `<div id="lp-simulacion">${simulacion()}</div>
       ${o.plazo?'<button type="button" class="lp-link" id="lp-retirar">Volver a pagar solo intereses</button>':''}
+      <div>${navegar('compras','Evaluar un préstamo adicional','#lc-fin')}</div>
       <details id="lp-manual"><summary>Planificar abonos a capital por mes</summary>
        <p>Si eliges importes manuales, reemplazarán el plazo automático. Los intereses se calculan sobre el saldo pendiente.</p>
        ${manual(x)}
       </details>`;
   }
+  let periodoCompra=temporal?.periodoCompra||0;
+  let ensayoCompra=temporal?.ensayoCompra||null;
+  function comprasDelMes(x){
+    let plazo=null;
+    try{plazo=plazoCompraLQ(r,typeof DATA==='object'?DATA.facturasPorProv:{})}catch{}
+    const base=presupuestoLQ(r,o,x,plazo??30),a=base.periodos[periodoCompra];
+    const {h,sinFecha,incierto}=base,ref=h.referencia;
+    const mes=d=>tituloMes(d).split(' ')[0];
+    const corto=d=>fechaCorta(d);
+    const limite=incierto?null:a.caja.margen;
+    const muestra=incierto?a.central.margen:limite;
+    const sinMargen=muestra===0;
+    const titulo=sinMargen?'Compras adicionales por ahora':incierto?'Margen por confirmar':'Cubierto con la caja del corte';
+    const grande=sinMargen?dinero(0):incierto?'En revisión':dinero(limite);
+    const motivo=sinMargen&&a.central.deficit?'Con el saldo de referencia y los cobros parciales, la reserva quedaría corta desde el '+corto(a.central.cruce)+'.':
+      incierto?'Confirma la caja y revisa los avisos antes de comprometer nuevas compras.':
+      'Se cubren los pagos fechados y la reserva sin contar cobros futuros. Descuenta también los gastos que falten.';
+    const montoLibre=sinFecha?'<p>Hay '+dinero(sinFecha)+' sin fecha de pago. Siguen pendientes y quedan fuera del cálculo.</p>':'';
+    const proximo=base.periodos[1],prueba=proximo.apertura(ref.diario);
+    const ensayo=ensayoCompra;
+    const resultados=ensayo?detalleEnsayo(ensayo):'';
+    function detalleEnsayo(s){
+      const n=financiarLQ(p,s.monto,s.tasa,s.plazo);
+      const vigente=base.periodos[1].prestamos;
+      const diario=s.neto??ref.diario,normal=proximo.apertura(diario),nuevo=proximo.apertura(diario,n.cuota);
+      const bruto=base.periodos[0].evaluar(diario,n.pagos);
+      return '<div id="lc-resultado" tabindex="-1"><h3>Si se invierte todo al recibirlo</h3>'+
+        linea('Capital total al inicio',n.deuda)+
+        linea('Solo intereses del préstamo nuevo · primer mes',n.interes)+
+        linea('Intereses iniciales de todos los préstamos',n.interesTotal)+
+        '<p>Si solo pagas intereses, en '+s.plazo+' meses pagarías '+dinero(n.interes*s.plazo)+' de intereses nuevos y todavía deberías '+dinero(s.monto)+' de capital adicional.</p>'+
+        '<h3>Si devuelves capital cada mes</h3>'+
+        linea('Cuota nueva · '+s.plazo+' meses',n.cuota)+linea('Intereses nuevos en todo el plazo',n.coste)+
+        linea('Ahorro frente a pagar solo intereses',n.interes*s.plazo-n.coste)+
+        linea('Cuota nueva más préstamos previstos en '+mes(base.periodos[1].desde),n.cuota+vigente)+
+        linea('Si amortizas toda la deuda en '+s.plazo+' meses',n.cuotaTotal)+
+        (n.trasPausa?'<p>Si los primeros tres meses pagas solo intereses, después la cuota nueva sube a '+dinero(n.trasPausa.cuota)+' por '+(s.plazo-3)+' meses. El interés total sería '+dinero(n.trasPausa.coste)+'.</p>':'')+
+        '<p>Cuotas mensuales iguales, con ajuste de centavos al final. Los préstamos actuales conservan sus tasas. Para agruparlos habría que confirmar sus fechas finales.</p>'+
+        '<h3>Reserva al comenzar '+mes(proximo.desde)+'</h3>'+
+        linea('Neto disponible por jornada · ejemplo',diario)+
+        linea('Caja mínima al abrir sin el préstamo',normal.inicio)+
+        linea('Caja mínima con la cuota nueva',nuevo.inicio)+
+        '<div class="lq-row"><span>Día de mayor presión</span><b>'+corto(nuevo.fecha)+'</b></div>'+
+        '<p>Se aparta la primera cuota al abrir el mes y se pagan los compromisos antes de los cobros del día. '+(s.neto==null?'La referencia diaria supone que queda libre la mediana bruta de los tres sistemas.':'La cifra diaria es el neto de tu ejemplo tras gastos, antes de proveedores y préstamos.')+' No se estima retorno del proyecto.</p>'+
+        '<div class="lp-aviso">'+(bruto.deficit?'Desde el corte de referencia, faltarían hasta <b>'+dinero(bruto.deficit)+'</b> para mantener la reserva el '+corto(bruto.fechaPico)+'.':'El ejemplo cubre la primera cuota y los pagos previstos hasta fin de '+mes(proximo.desde)+'.')+
+        ' Sigue pendiente comprobar los demás meses y las fechas definitivas de capital.</div></div>';
+    }
+    return `<div class="lc-compras">
+      <div class="lp-flex lp-sub"><h2>Cuánto puedes comprar</h2><div class="lp-form">${base.periodos.map((t,i)=>'<button type="button" data-presupuesto="'+i+'" aria-pressed="'+(periodoCompra===i)+'">'+mes(t.desde)+'</button>').join('')}</div></div>
+      <div class="lp-layout">
+        <article class="lp-balance"><div class="lp-over">${titulo}</div>
+          <div class="lp-amount" id="lc-limite">${grande}</div>
+          <p>${motivo}</p>
+          <small>${incierto?'Estimación provisional. ':''}Se revisa cada día hasta el ${corto(a.fin)}. ${leyenda()}.</small>
+          ${montoLibre}
+          <div class="lp-flex">${navegar('prioridades','Revisar pagos')}${navegar('calendario','Ver calendario')}</div>
+        </article>
+        <article><h3>Compromisos que ya tienes</h3>
+          ${linea(mes(a.desde)+' · proveedores desde el '+corto(a.desde),a.mensual-a.prestamos)}
+          ${linea(mes(a.desde)+' · préstamos',a.prestamos)}
+          ${linea(mes(M.iso(M.dia(a.hasta)+1))+' · pagos ya previstos',a.siguiente)}
+          ${linea('Reserva protegida',p.reserva)}
+          <small>Los dos meses parten de la misma caja. Cada cálculo supone que todavía no hiciste la otra compra. Evita sumar los límites.</small>
+        </article>
+      </div>
+      <details id="lc-apertura"><summary>Caja para abrir ${mes(proximo.desde)} · ${proximo.jornadas} días de cobro</summary>
+        ${linea('Pagos del mes',proximo.mensual)}
+        ${prueba.media!=null?linea('Neto diario para cubrir el total del mes',prueba.media):'<p>No hay jornadas de cobro en el calendario.</p>'}
+        <p>La media cubre el total al cierre. El ejemplo comprueba si la caja alcanza también para los pagos anteriores.</p>
+        ${linea('Si quedaran libres por día',ref.diario)}
+        ${linea('Pagos acumulados hasta el '+corto(prueba.fecha),prueba.pico+prueba.antes)}
+        ${linea('Menos lo reunido antes de pagar',prueba.antes)}
+        ${linea('Más la reserva',p.reserva)}
+        ${linea('Caja necesaria al abrir el mes',prueba.inicio)}
+        <p>Ejemplo basado en los cobros brutos registrados de los tres sistemas. El neto real todavía depende del contado, las comisiones y los gastos. Este ejemplo empieza el primer día del mes y deja fuera las compras nuevas.</p>
+      </details>
+      <details id="lc-ritmo"><summary>Historial de compras${h.ritmo?' · '+dinero(h.ritmo.mensual)+' al mes':''}</summary>
+       ${h.ritmo?linea('Mediana de los seis meses cerrados',h.ritmo.mensual)+linea('Recibido este mes',h.actual.importe)+linea('Estimación al cierre por ritmo histórico',h.ritmo.cierre)+
+       '<p>Mediana de '+h.ritmo.veces+' recepciones por mes. Para estimar el cierre se añade la mediana de lo que se recibió después de este día en esos seis meses.</p>':'<p>Faltan meses completos con compras para estimar la frecuencia.</p>'}
+       ${r.compras.map(t=>linea(tituloMes(t.mes_compra)+' · '+t.entregas+' recepciones',t.importe)).join('')}
+       <small>Una recepción agrupa las facturas del mismo proveedor recibidas el mismo día. Los importes ya recibidos están en el historial. Solo sus saldos pendientes afectan los pagos.</small>
+      </details>
+      <details id="lc-prueba"><summary>Cómo se protege la reserva</summary>
+        ${linea('Saldo de referencia · '+corto(p.fechaCaja)+(sinCaja?' · pendiente de actualizar':''),p.caja.total)}
+        ${linea('Mediana diaria de cobros parciales',ref.diario)}
+        <p>Crédito, Apartados y Mayoristas durante ocho semanas cerradas, del ${corto(ref.desde)} al ${corto(ref.hasta)}. La carga de Mayoristas es parcial. Falta conciliar contado, gastos y comisiones.</p>
+        <h3>Si se repiten los cobros registrados</h3>
+        ${linea(a.central.deficit?'Mayor faltante para la reserva · '+corto(a.central.fechaPico):'Margen estimado con el plazo indicado',a.central.deficit||a.central.margen)}
+        ${linea((a.bajo.deficit?'Faltante':'Margen')+' con jornadas de '+dinero(ref.bajo),a.bajo.deficit||a.bajo.margen)}
+        <p>Referencia bruta para comparar. El segundo escenario usa el cuartil inferior. Se prueban cobros desde mañana, después de los pagos de cada día. Se excluyen domingos y cierres.</p>
+        <h3>Cuánto está cubierto hoy</h3>
+        ${incierto?'<p>Confirma la caja y resuelve las alertas para ver el margen respaldado.</p>':linea('Al contado el '+corto(a.desde),a.caja.contado)+linea('Con pago el '+corto(a.pago),a.caja.margen)}
+        <p>Se supone una sola compra el ${corto(a.desde)}, con pago completo a ${base.plazo} días ${plazo==null?'como ejemplo por falta de historial conciliado':'según la mediana del plazo registrado'}. Si vence antes o hay que adelantar para conservar un descuento, revisa el pago al contado.</p>
+        <p>El margen respaldado usa la caja del corte y resta los pagos fechados y los gastos anotados desde el corte. No anticipa cobros ni suma cartera, inventario o financiación posible. Si la reserva falla antes del pago, el margen es cero. Faltan los gastos y pedidos aún sin registrar.</p>
+      </details>
+      <details id="lc-fin" ${ensayo?'open':''}><summary>Evaluar un préstamo adicional</summary>
+       <p>Simulación privada. El importe se destina íntegramente al proyecto. Si dejas el neto diario vacío, se probará con la mediana de cobros parciales. El cálculo no mueve dinero ni modifica el plan.</p>
+       <form id="lc-form" class="lp-form">${entrada('importeExtra','Dinero nuevo',ensayo?.monto??null)}${entrada('tasaExtra','Interés mensual sobre saldo (%)',ensayo?.tasa??Math.min(...p.prestamos.map(t=>t.tasa)))}
+         <label>Meses<input name="plazoExtra" type="number" min="1" max="120" required value="${ensayo?.plazo??24}"></label>
+         ${entrada('netoExtra','Neto por día · opcional',ensayo?.neto??null)}
+         <button type="submit">Comparar</button>${ensayo?'<button type="button" id="lc-borrar">Quitar ejemplo</button>':''}
+       </form><div role="alert" class="lq-warn" id="lc-error"></div>
+       ${resultados}
+      </details>
+    </div>`;
+  }
+
   function resumenCobros(){
     const {suma}=resumenCobrosLQ(r);
-    return `<div class="lp-flex lp-sub"><h2>Cobros y compras</h2><span>${tituloMes(r.fecha)}</span></div>
+    return `<div class="lp-flex lp-sub"><h2>Cobros</h2>${navegar('compras','Ver margen de compras')}</div>
     <article class="lp-balance"><div class="lp-over">Cobros brutos registrados</div><div class="lp-mid">${dinero(suma('total'))}</div>
     ${linea('Crédito',suma('credito'))+linea('Apartados',suma('apartado'))+linea('Mayoristas · parcial',suma('mayor'))}
     <p>La caja se concilia por separado. Los abonos atrasados se cuentan en su fecha de pago.</p></article>
@@ -4099,6 +4337,9 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       if(seleccion)mesVista=Number(seleccion> x.mes.at(-1).fecha);
       cuerpo=calendario(pruebaMes?M.calcular(p,{...o,plazo:pruebaMes,capital:{}}):x,seleccion);
     }
+    else if(vista==='compras'){
+      try{cuerpo=comprasDelMes(x)}catch{cuerpo=alerta('No se pudo calcular el margen. Revisa los plazos y vuelve a actualizar.')}
+    }
     else if(vista==='prioridades')cuerpo=ordenPagos(x);
     else if(vista==='acuerdos')cuerpo=acuerdos(x);
     else if(vista==='caja')cuerpo=caja(x);
@@ -4117,7 +4358,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       <div id="lp-alerta" role="alert" class="lq-warn"></div>
       ${cuerpo}
     </section>`;
-    opcionesVistaLQ.set(o,{mesVista,pruebaMes,enLista,filtroOrden});
+    opcionesVistaLQ.set(o,{mesVista,pruebaMes,enLista,filtroOrden,periodoCompra,ensayoCompra});
     const el=s=>c.querySelector(s);
     const advertir=t=>{
       const aviso=el('#lp-detalle [role=alert]')||el('#lp-alerta');
@@ -4207,6 +4448,26 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       cambiar(n=>{n.vista=destino},b.dataset.fecha?'[data-dia="'+b.dataset.fecha+'"]':destino==='caja'?'#lp-corte':abrir==='opciones'?'#lp-ajustes':abrir);
       if(!b.dataset.fecha)window.scrollTo(0,0);
     });
+    c.querySelectorAll('[data-presupuesto]').forEach(t=>t.onclick=()=>{
+      if(!confirmarSalida())return;
+      periodoCompra=Number(t.dataset.presupuesto);pintar();
+    });
+    const frmExtra=el('#lc-form');
+    if(frmExtra){
+      frmExtra.onsubmit=e=>{
+        e.preventDefault();
+        try{
+          const form=new FormData(frmExtra);
+          if(!form.get('tasaExtra').trim())throw Error('Indica la tasa mensual, incluso si es cero.');
+          const monto=importe(form.get('importeExtra')),tasa=importe(form.get('tasaExtra')),plazo=Number(form.get('plazoExtra'));
+          financiarLQ(p,monto,tasa,plazo);
+          const neto=form.get('netoExtra').trim()?importe(form.get('netoExtra')):null;
+          ensayoCompra={monto,tasa,plazo,neto};pintar('#lc-resultado');
+          el('#lc-resultado')?.focus({preventScroll:true});
+        }catch(e){el('#lc-error').textContent=e.message}
+      };
+      if(el('#lc-borrar'))el('#lc-borrar').onclick=()=>{ensayoCompra=null;pintar('#lc-fin')};
+    }
     if(el('#lp-hoy'))el('#lp-hoy').onchange=e=>cambiar(n=>{n.hoy=e.target.checked},'#lp-ajustes');
     if(el('#lp-mes'))el('#lp-mes').onchange=e=>cambiar(n=>{n.mes=Number(e.target.value)},'#lp-manual');
     const limpiar=()=>cambiar(n=>{n.capital={};n.plazo=0;n.mes=1});
@@ -4431,7 +4692,7 @@ async function habilitarLiquidez(){
     const r=await conTimeout(sb.rpc('prov_liquidez_acceso'),12000);
     if(!r.error&&r.data===true&&peticion===secuenciaLiquidez&&usuario===currentUserApp){
       document.querySelector('#nav [data-sec="liquidez"]').hidden=false;
-      if(['#liquidez','#liquidez-prestamos','#liquidez-calendario','#liquidez-calendario-12','#liquidez-prioridades'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
+      if(['#liquidez','#liquidez-prestamos','#liquidez-calendario','#liquidez-calendario-12','#liquidez-prioridades','#liquidez-compras'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
     }
   }catch{} // Ante un fallo el acceso sigue oculto.
 }
