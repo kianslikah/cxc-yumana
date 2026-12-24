@@ -320,6 +320,13 @@ async function cargarApps(rol){
           destino=enlaceProv.href;
         }
       }
+      if (/(?:^|\/)mayorista\.html(?:[?#]|$)/.test(destino)) {
+        var enlaceMayor = new URL(destino, location.href);
+        if (enlaceMayor.origin===location.origin && enlaceMayor.pathname==='/mayorista.html') {
+          enlaceMayor.searchParams.set('v','20261224credito');
+          destino=enlaceMayor.href;
+        }
+      }
       var clickable = destino!=='#';
       var tag = clickable ? 'a' : 'div';
       var href = clickable ? ('href="'+escP(destino)+'"') : '';
