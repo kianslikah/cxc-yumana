@@ -457,6 +457,23 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
 @media print{.mc-box,.mc-bar,.mc-small,.mc-caja,#mcVenta{display:none!important}}
 .mc-bar[hidden]{display:none}
 #nfGuardar:disabled{opacity:.52;cursor:not-allowed}
+#modalPDF{z-index:410}
+#modalPDF .modal{max-width:426px;padding:20px 22px 24px}
+#modalPDF [hidden],#envPDF[hidden],#envAviso[hidden]{display:none!important}
+#modalPDF .btn,#envPDF{min-height:46px;text-decoration:none;margin:0;white-space:normal}
+#modalPDF .btn:disabled{opacity:.58;cursor:wait}
+#modalPDF h2{font-size:23px;line-height:1.18;margin:3px 0 18px}
+.pdf-cab,.pdf-fila,.pdf-ficha{display:flex;align-items:center;gap:10px}
+.pdf-cab{justify-content:space-between;font-size:13px;color:var(--gold-bright);margin:-8px 0 6px}
+#pdfCerrar{font:inherit;cursor:pointer;color:var(--text-2);background:none;border:0;min-height:42px;padding:0 2px 0 10px}
+.pdf-ficha{background:var(--surface-2);border:1px solid var(--border);padding:14px;border-radius:12px;font-size:16px;overflow-wrap:anywhere}
+.pdf-ficha svg{color:var(--gold);flex:none}
+#pdfInfo{font-size:13px;color:var(--text-2);margin-top:4px}
+#pdfAviso,#envAviso{color:var(--text-2);font-size:14px;line-height:1.45;overflow-wrap:anywhere;margin:14px 0}
+#pdfAviso.fallo,#envAviso{color:var(--red-soft)}
+.pdf-fila,#modalPDF #pdfDescargar{margin-top:9px}
+.pdf-fila .btn{flex:1;min-width:0;padding:10px 8px}
+@media(max-width:370px){#modalPDF .modal{padding:16px}.pdf-cab{font-size:12px}}
 </style>
 </head>
 <body>
@@ -890,6 +907,30 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
   <div class="fs-res" id="cbpResultados"></div>
 </div>
 
+<!-- El archivo se prepara antes del toque que abre la hoja del teléfono. -->
+<div class="modal-overlay" id="modalPDF" role="dialog" aria-modal="true" aria-labelledby="pdfTitulo" aria-describedby="pdfAviso" data-no-cerrar-afuera>
+  <div class="modal">
+    <div class="pdf-cab">
+      <span>Mercantil Yumana · Mayoristas</span>
+      <button type="button" id="pdfCerrar" aria-label="Cerrar el documento">Cerrar</button>
+    </div>
+    <h2 id="pdfTitulo">Documento PDF</h2>
+    <div class="pdf-ficha">
+      <svg width="35" height="42" viewBox="0 0 32 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+        <path d="M5 1h14l8 8v27H5z M19 1v9h8 M10 17h12 M10 23h12 M10 29h7"/>
+      </svg>
+      <div><strong id="pdfCliente"></strong><div id="pdfInfo"></div></div>
+    </div>
+    <div id="pdfAviso" role="status" aria-live="polite"></div>
+    <button type="button" id="pdfCompartir" class="btn btn-primary btn-block">Compartir PDF</button>
+    <a id="pdfDescargar" class="btn btn-block" hidden>Descargar PDF</a>
+    <div class="pdf-fila">
+      <a id="pdfVer" class="btn btn-ghost" target="_blank" rel="noopener" hidden>Abrir PDF</a>
+      <button type="button" id="pdfImprimir" class="btn btn-ghost">Imprimir</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== MODAL ENVIAR MENSAJE ===== -->
 <!-- z-index mayor: se abre encima de "Pago registrado" sin cerrarlo -->
 <div class="modal-overlay" id="modalEnviar" style="z-index:350;">
@@ -902,6 +943,8 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
     </div>
     <div style="display:flex; flex-direction:column; gap:8px;">
       <button class="btn btn-primary btn-block" id="envCompartir">Compartir (elegir chat o grupo)</button>
+      <button type="button" class="btn btn-ghost btn-block" id="envPDF" hidden>Compartir PDF</button>
+      <div role="status" id="envAviso" hidden></div>
       <div id="envDirectos" style="display:none; flex-direction:column; gap:8px;"></div>
       <button class="btn btn-ghost btn-block" id="envCopiar">Copiar texto</button>
     </div>
@@ -1328,6 +1371,7 @@ function entrarApp(){
 
 // Respaldo de location.reload() al salir: vacía memoria y pantalla por si la recarga tarda o no ocurre.
 function limpiarSesion(){
+  pdfCerrar(false);pdfEl('envPDF').onclick=null;pdfEl('envPDF').hidden=true;
   mcLimpiar();
   CLIENTES = []; FACTURAS = []; ABONOS = []; ITEMS = []; PRECIOS_CLI = []; USUARIOS = []; PEDIDOS_CAJA = [];
   PAPELERA = { cli: [], fac: [], abo: [] };
@@ -1930,7 +1974,7 @@ async function guardarFactura(){
   if(!esEdicion && ok){
     // Ofrecer mandar al grupo del cliente la factura con el saldo total de su cuenta
     var mEnv = mensajeFacturaConSaldo(facturaId);
-    if(mEnv) abrirEnviar(mEnv.texto, mEnv.telefono, mEnv.grupo);
+    if(mEnv) abrirEnviar(mEnv.texto, mEnv.telefono, mEnv.grupo, pdfNotaAccion(facturaId));
   }
 }
 
@@ -2987,10 +3031,302 @@ async function recalcularFacturasCliente(clienteId){
 // "no partir" que no cabía saltaba entera a la hoja siguiente y dejaba la primera casi en blanco (Tío Badia).
 var CSS_IMPRESION = 'tr { page-break-inside:avoid; break-inside:avoid; } thead { display:table-header-group; } h2 { page-break-after:avoid; break-after:avoid; }';
 
+// PDF administrativo. Se reutiliza el mismo documento del botón Imprimir, sin consultar cuentas nuevas.
+var pdfActivo=null, pdfBiblioteca=null;
+function pdfEl(id){return document.getElementById(id);}
+function pdfCargar(){
+  if(window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+  if(pdfBiblioteca)return pdfBiblioteca;
+  pdfBiblioteca=new Promise(function(resolve,reject){
+    var tag=document.createElement('script');
+    function listo(){
+      clearTimeout(reloj);tag.onload=tag.onerror=null;
+      if(window.jspdf && window.jspdf.jsPDF)resolve(window.jspdf.jsPDF);
+      else{pdfBiblioteca=null;tag.remove();reject(Error('PDF no disponible'));}
+    }
+    var reloj=setTimeout(listo,15000);
+    tag.onload=tag.onerror=listo;
+    tag.src='vendor/jspdf-4.2.1.umd.min.js';
+    document.head.appendChild(tag);
+  });
+  return pdfBiblioteca;
+}
+function pdfAvisar(texto,fallo){
+  pdfEl('pdfAviso').textContent=texto;
+  pdfEl('pdfAviso').classList.toggle('fallo',!!fallo);
+}
+function pdfCerrar(devolver){
+  var d=pdfActivo;
+  pdfActivo=null;
+  pdfEl('modalPDF').classList.remove('active');
+  ['pdfVer','pdfDescargar'].forEach(function(id){
+    var a=pdfEl(id);a.hidden=true;a.removeAttribute('href');a.removeAttribute('download');
+  });
+  ['pdfCliente','pdfTitulo','pdfAviso','pdfInfo'].forEach(function(id){pdfEl(id).textContent='';});
+  if(d&&d.url) URL.revokeObjectURL(d.url);
+  if(devolver&&d&&d.origen&&d.origen.isConnected)d.origen.focus({preventScroll:true});
+}
+function pdfPuedeCompartir(archivo){
+  try{return !!archivo && typeof navigator.share==='function' && typeof navigator.canShare==='function' && navigator.canShare({files:[archivo]});}
+  catch(e){return false;}
+}
+var PDF_ALTERNATIVA='Abre el PDF y toca Compartir, o descárgalo y adjúntalo en WhatsApp como documento.';
+function pdfMostrar(html,cliente,titulo,nombre){
+  if(!esAdmin()||!cliente){toast('Revisa el cliente y vuelve a intentarlo.','e');return;}
+  pdfCerrar(false);
+  var d=pdfActivo={html:html,titulo:titulo,nombre:nombre+'.pdf',grupo:cliente.whatsapp_grupo,origen:document.activeElement};
+  pdfEl('pdfTitulo').textContent=titulo;
+  pdfEl('pdfCliente').textContent=cliente.nombre;
+  pdfEl('modalPDF').classList.add('active');
+  pdfEl('modalPDF').querySelector('.modal').scrollTop=0;
+  pdfEl('pdfCerrar').focus({preventScroll:true});
+  pdfPreparar(d);
+}
+async function pdfPreparar(d){
+  var b=pdfEl('pdfCompartir');
+  b.hidden=false;b.disabled=true;b.textContent='Preparando PDF…';
+  pdfEl('pdfInfo').textContent='Documento PDF';
+  pdfAvisar('El documento se prepara en este dispositivo.');
+  try{
+    var Motor=await pdfCargar();
+    if(pdfActivo!==d || !esAdmin())return;
+    var doc=pdfDibujar(Motor,d);
+    var blob=doc.output('blob');
+    if(!blob||!blob.size)throw Error('Archivo vacío');
+    var paginas=doc.getNumberOfPages();
+    pdfEl('pdfInfo').textContent=paginas+(paginas===1?' página':' páginas')+' · '+Math.max(1,Math.round(blob.size/1024))+' KB';
+    d.url=URL.createObjectURL(blob);
+    ['pdfVer','pdfDescargar'].forEach(function(id){var a=pdfEl(id);a.href=d.url;a.hidden=false;});
+    pdfEl('pdfDescargar').download=d.nombre;
+    try{d.archivo=new File([blob],d.nombre,{type:'application/pdf'});}catch(e){d.archivo=null;}
+    b.hidden=!pdfPuedeCompartir(d.archivo);
+    b.textContent='Compartir PDF';b.disabled=false;
+    pdfAvisar(b.hidden?'Este navegador no admite compartir archivos. '+PDF_ALTERNATIVA:
+      'Toca Compartir PDF, elige WhatsApp y '+(d.grupo?'busca el grupo «'+d.grupo+'».':'selecciona el chat o grupo del cliente.'));
+  }catch(e){
+    if(pdfActivo!==d)return;
+    b.disabled=false;b.textContent='Reintentar';
+    pdfAvisar('No se pudo preparar el archivo. Comprueba la conexión o usa Imprimir para guardar una copia en PDF.',true);
+  }
+}
+function pdfCompartir(){
+  var d=pdfActivo,b=pdfEl('pdfCompartir');
+  if(!d||!esAdmin()||b.disabled)return;
+  if(!d.url){pdfPreparar(d);return;}
+  if(!pdfPuedeCompartir(d.archivo)){pdfAvisar(PDF_ALTERNATIVA,true);return;}
+  b.disabled=true;
+  pdfAvisar('Elige WhatsApp. Si el menú no aparece, '+PDF_ALTERNATIVA.charAt(0).toLowerCase()+PDF_ALTERNATIVA.slice(1));
+  // Safari necesita el gesto directo. No esperar una consulta ni generar el archivo aquí.
+  function terminar(error){
+    if(pdfActivo!==d)return;
+    b.disabled=false;
+    if(!error)pdfAvisar('Revisa en WhatsApp si quedó enviado al chat correcto.');
+    else if(error.name==='AbortError')pdfAvisar('Se cerró el menú. Puedes volver a compartir o descargar el PDF.');
+    else pdfAvisar('No se pudo abrir el menú. '+PDF_ALTERNATIVA,true);
+  }
+  try{navigator.share({files:[d.archivo]}).then(function(){terminar();},terminar);}
+  catch(e){terminar(e);}
+}
+function pdfImprimir(){
+  if(!pdfActivo || !esAdmin())return;
+  try{
+    var win=window.open('','_blank');
+    if(!win)throw Error('Ventana bloqueada');
+    win.document.open();win.document.write(conBarraVolver(pdfActivo.html));win.document.close();
+    win.focus();win.print();
+  }catch(e){pdfAvisar('No se abrió la impresión. Habilita las ventanas emergentes o descarga el PDF.',true);}
+}
+pdfEl('pdfCerrar').onclick=function(){pdfCerrar(true);};
+pdfEl('pdfCompartir').onclick=pdfCompartir;
+pdfEl('pdfImprimir').onclick=pdfImprimir;
+pdfEl('pdfDescargar').onclick=function(){pdfAvisar('Si se abre la vista previa, toca Compartir. También puedes adjuntar el archivo desde Descargas en WhatsApp.');};
+pdfEl('modalPDF').addEventListener('click',function(e){if(e.target===this)pdfCerrar(true);});
+pdfEl('modalPDF').addEventListener('keydown',function(e){
+  if(e.key==='Escape'){e.stopPropagation();pdfCerrar(true);}
+  if(e.key==='Tab'){
+    var primero=pdfEl('pdfCerrar'),ultimo=pdfEl('pdfImprimir');
+    if(e.shiftKey&&e.target===primero){e.preventDefault();ultimo.focus();}
+    else if(!e.shiftKey&&e.target===ultimo){e.preventDefault();primero.focus();}
+  }
+});
+
+// Transcribe a PDF las secciones y celdas del mismo documento de impresión.
+// No hay una segunda fórmula de saldo ni se incluyen datos del panel de crédito.
+function pdfDibujar(Motor,d){
+  var plantilla=document.createElement('template');
+  plantilla.innerHTML=d.html;
+  var raiz=plantilla.content,nota=!!raiz.querySelector('.totales');
+  var doc=new Motor({unit:'pt',format:'a4',compress:true,putOnlyUsedFonts:true});
+  doc.setProperties({title:d.titulo,author:'Mercantil Yumana'});
+  var oro='#9c7330',crema='#f5ead2',oscuro='#201c18',gris='#625d56',verde='#146844',rojo='#a6282b';
+  var x=34,ancho=527,fin=789,y=0,pag=0;
+  function txt(n){return n?n.textContent.replace(/\s+/g,' ').trim().normalize('NFC'):'';}
+  function leer(sel){return txt(raiz.querySelector(sel));}
+  var cliente=leer('.cli b'),fecha=leer('.doc b');
+  function letra(pt,fuerte){doc.setFont('helvetica',fuerte?'bold':'normal');doc.setFontSize(pt);}
+  function fondo(ix,iy,w,h,color){doc.setFillColor(color);doc.rect(ix,iy,w,h,'F');}
+  function regla(iy){fondo(x,iy,ancho,0.6,'#dfd9ce');}
+  function escribe(s,ix,iy,pt,fuerte,color,derecha,max){
+    if(!s)return;
+    letra(pt,fuerte);
+    // Símbolos y modelos fuera del alfabeto de las fuentes PDF estándar.
+    if(/[^\x20-\x7e\xa0-\xff]/.test(s)){
+      var can=document.createElement('canvas'),ctx=can.getContext('2d');
+      var font=(fuerte?'bold ':'')+(pt*3)+'px Arial,sans-serif';
+      ctx.font=font;can.width=Math.ceil(ctx.measureText(s).width)+6;can.height=Math.ceil(pt*4.7);
+      ctx.font=font;ctx.fillStyle=color||oscuro;ctx.fillText(s,2,pt*3.35);
+      var w=Math.min(can.width/3,max||ancho);
+      doc.addImage(can,'PNG',derecha?ix-w:ix,iy-pt*1.12,w,can.height/3);
+      return;
+    }
+    if(max && doc.getTextWidth(s)>max)letra(pt*max/doc.getTextWidth(s),fuerte);
+    doc.setTextColor(color||oscuro);doc.text(s,ix,iy,{align:derecha?'right':'left'});
+  }
+  function lineas(s,w,pt,fuerte){letra(pt,fuerte);return doc.splitTextToSize(s||' ',w-3);}
+  function pagina(){
+    if(pag++)doc.addPage();
+    escribe('MERCANTIL YUMANA',x,43,17,true,oro);
+    escribe('VENTAS AL MAYOR    /    SOCOPÓ, BARINAS',x,57,8,true,gris);
+    escribe(d.titulo,x+ancho,42,12,true,oscuro,true,240);
+    escribe(fecha,x+ancho,57,9,false,gris,true);
+    fondo(x,67,ancho,2,oro);y=82;
+    if(pag>1){escribe(cliente,x,y+8,11,true,oscuro,false,ancho);y+=23;}
+  }
+  function reservar(h){if(y+h>fin)pagina();}
+  function parrafo(s,color){
+    if(!s)return;
+    lineas(s,ancho,9.5,false).forEach(function(l){reservar(14);escribe(l,x,y+10,9.5,false,color||gris,false,ancho);y+=13;});
+    y+=9;
+  }
+  function seccion(s){
+    reservar(67);escribe(s,x,y+14,12,true,oro,false,ancho);y+=23;
+  }
+  function tabla(tab,banda,pie,titulo){
+    var mov=tab.classList.contains('mov'),prod=tab.classList.contains('items');
+    var anchos=mov?[71,181,83,83,109]:prod?[50,276,98,103]:[72,108,203,144];
+    var tam=prod?10:9.2;
+    var rotulos=Array.from(tab.tHead.rows[0].cells);
+    var encabezado=(banda?26:0)+22;
+    var remate=pie?26:0;
+    function cab(){
+      if(banda){
+        fondo(x,y,ancho,26,oro);
+        escribe(banda[0],x+9,y+17,10.5,true,'#ffffff',false,124);
+        escribe(banda[1],x+146,y+17,9,false,'#ffffff',false,220);
+        escribe(banda[2],x+ancho-9,y+17,10,true,'#ffffff',true,144);
+        y+=26;
+      }
+      fondo(x,y,ancho,22,crema);
+      var ix=x;
+      rotulos.forEach(function(th,i){
+        var der=th.classList.contains('num');
+        escribe(txt(th).toUpperCase(),der?ix+anchos[i]-8:ix+8,y+14,8.5,true,oscuro,der,anchos[i]-14);
+        ix+=anchos[i];
+      });y+=22;
+    }
+    var filas=Array.from(tab.tBodies[0].rows);
+    if(tab.tFoot)filas=filas.concat(Array.from(tab.tFoot.rows));
+    var datos=filas.map(function(tr){
+      var i=0,n=1,total=tr.parentNode===tab.tFoot;
+      var celdas=Array.from(tr.cells).map(function(td){
+        var w=anchos.slice(i,i+td.colSpan).reduce(function(a,b){return a+b;},0);i+=td.colSpan;
+        var fuerte=total||!!td.querySelector('b')||td.classList.contains('sal')||td.classList.contains('precio');
+        var der=td.classList.contains('num');
+        var ls=der?[txt(td)]:lineas(txt(td),w-16,tam,fuerte);
+        n=Math.max(n,ls.length);return {w:w,der:der,fuerte:fuerte,ls:ls};
+      });
+      return {n:n,celdas:celdas,total:total,clara:tr.classList.contains('fac')};
+    });
+    var entero=encabezado+remate+datos.reduce(function(s,f){return s+f.n*13+9;},0);
+    // Mantener un bloque corto junto. Las tablas largas repiten sus encabezados.
+    reservar((titulo?23:0)+(entero<=250?entero:encabezado+Math.min(125,datos.length?datos[0].n*13+9:22)));
+    if(titulo)seccion(titulo);
+    cab();
+    datos.forEach(function(f,i){
+      var offset=0,extra=i===datos.length-1?remate:(i===datos.length-2&&datos[i+1].total?22:0);
+      while(offset<f.n){
+        var faltan=f.n-offset;
+        if(fin-y<22+extra || (faltan*13+9+extra<=fin-105-encabezado && y+faltan*13+9+extra>fin)){
+          pagina();cab();
+        }
+        var n=Math.min(faltan,Math.floor((fin-y-9-extra)/13)),h=n*13+9,ix=x;
+        if(n<=0)throw Error('No hay espacio para la fila');
+        if(f.total||f.clara||i%2===1)fondo(x,y,ancho,h,f.total?crema:'#faf8f4');
+        f.celdas.forEach(function(c){
+          c.ls.slice(offset,offset+n).forEach(function(l,j){
+            escribe(l,c.der?ix+c.w-8:ix+8,y+14+j*13,tam,c.fuerte,oscuro,c.der,c.w-14);
+          });ix+=c.w;
+        });
+        y+=h;regla(y);offset+=n;
+      }
+    });
+    if(pie){
+      fondo(x,y,ancho,26,crema);
+      escribe(pie,x+ancho-9,y+17,9.6,true,oscuro,true,ancho-18);y+=26;
+    }
+    y+=10;
+  }
+  pagina();
+  var contacto=leer('.cli div:first-child span').replace(/^·\s*/,''),vence=leer('.cli div:nth-child(2) span');
+  var nombres=lineas(cliente,ancho-26,13,true);
+  var info=[contacto,vence].filter(Boolean).join('   ·   ');
+  var lineasInfo=info?lineas(info,ancho-26,9.5,false):[];
+  var alto=20+nombres.length*16+lineasInfo.length*13;
+  if(alto>260){parrafo(cliente,oscuro);parrafo(info);}
+  else{
+    fondo(x,y,ancho,alto,'#faf6ec');fondo(x,y,3,alto,oro);
+    y+=10;
+    nombres.forEach(function(l){escribe(l,x+12,y+12,13,true,oscuro,false,ancho-26);y+=16;});
+    lineasInfo.forEach(function(l){escribe(l,x+12,y+10,9.5,false,gris,false,ancho-26);y+=13;});y+=22;
+  }
+  if(nota){
+    tabla(raiz.querySelector('table.items'));
+    reservar(77);
+    raiz.querySelectorAll('.totales .row').forEach(function(r){
+      var grande=r.classList.contains('grand');
+      if(grande)fondo(x+ancho-245,y,245,24,crema);
+      var color=grande?(r.classList.contains('ok')?verde:rojo):oscuro;
+      escribe(txt(r.children[0]),x+ancho-236,y+16,10,true,color);
+      escribe(txt(r.children[1]),x+ancho-8,y+16,11,true,color,true,133);y+=24;
+    });
+    y+=8;parrafo(leer('.notas'));reservar(65);y+=42;
+    raiz.querySelectorAll('.firma div').forEach(function(el,i){
+      fondo(x+293*i,y,234,.65,gris);escribe(txt(el),x+293*i,y+14,9,false,gris);
+    });
+  }else{
+    raiz.querySelectorAll('.resumen > div').forEach(function(r,i){
+      var ix=x+i*178;
+      fondo(ix,y,171,50,i===2?crema:'#f7f6f4');
+      var etiqueta=txt(r.children[0]);
+      escribe(etiqueta,ix+10,y+17,9,false,gris);
+      escribe(txt(r.children[1]),ix+10,y+36,14,true,i===2?(etiqueta==='Saldo a favor'?verde:rojo):oscuro,false,151);
+    });
+    y+=62;parrafo(leer('.nota-ec'));
+    var mov=raiz.querySelector('table.mov');
+    if(mov){tabla(mov,null,null,txt(mov.previousElementSibling));parrafo(leer('.descuadre'),rojo);}
+    var facturas=raiz.querySelectorAll('div.fac');
+    var tituloFacturas='Facturas ('+facturas.length+')';
+    if(!facturas.length){seccion(tituloFacturas);parrafo('Sin facturas registradas.');}
+    facturas.forEach(function(f,i){
+      tabla(f.querySelector('table.items'),Array.from(f.querySelector('.fac-head').children).map(txt),txt(f.querySelector('.fac-tot')),i===0?tituloFacturas:null);
+    });
+    var abonos=raiz.querySelector('table.abonos:not(.mov)');
+    if(abonos){tabla(abonos,null,null,txt(abonos.previousElementSibling));}
+  }
+  for(var p=1;p<=pag;p++){
+    doc.setPage(p);regla(803);escribe(leer('.pie'),x,819,8,false,gris,false,407);
+    escribe('Página '+p+' de '+pag,x+ancho,819,8.5,true,oro,true);
+  }
+  return doc;
+}
+
+function pdfNotaAccion(id){
+  return {boton:'Compartir nota en PDF',abrir:function(){generarNotaFactura(id);}};
+}
 // ===== NOTA DIGITAL EN PDF =====
 function generarNotaFactura(facturaId){
   var f = FACTURAS.find(function(x){ return x.id === facturaId; });
-  if(!f) return;
+  if(!f) return toast('No se encontró la factura. Actualiza la cuenta.','e');
   var cli = CLIENTES.find(function(c){ return c.id === f.cliente_id; });
   var items = itemsDeFactura(facturaId);
   var saldo = saldoFactura(f);
@@ -3030,7 +3366,7 @@ function generarNotaFactura(facturaId){
     '</div>' +
     '<div class="banda"><h1>NOTA DE ENTREGA</h1><div class="num">#' + f.numero + '</div></div>' +
     '<div class="cli">' +
-      '<div><b>' + (cli?prEsc(cli.nombre):'—') + '</b><span>' + ((cli&&cli.rif_cedula)||'') + ((cli&&cli.telefono)?' · '+cli.telefono:'') + '</span></div>' +
+      '<div><b>' + (cli?prEsc(cli.nombre):'—') + '</b><span>' + prEsc((cli&&cli.rif_cedula)||'') + ((cli&&cli.telefono)?' · '+prEsc(cli.telefono):'') + '</span></div>' +
       '<div style="text-align:right;"><b>Entrega: ' + fmtDate(f.fecha) + '</b>' + (f.fecha_vencimiento?'<span>Vence: ' + fmtDate(f.fecha_vencimiento) + '</span>':'') + '</div>' +
     '</div>' +
     '<table class="items"><thead><tr><th class="cant">Cant.</th><th>Producto</th><th class="num">Precio Unit.</th><th class="num">Subtotal</th></tr></thead><tbody>' + itemsHtml + '</tbody></table>' +
@@ -3041,12 +3377,9 @@ function generarNotaFactura(facturaId){
     '</div>' +
     (f.notas ? '<div class="notas"><b>Notas:</b> ' + prEsc(f.notas) + '</div>' : '') +
     '<div class="firma"><div>Firma del cliente</div><div>Firma Mercantil Yumana</div></div>' +
-    '<div class="pie">Mercantil Yumana · Ventas al Mayor · Generado el ' + new Date().toLocaleDateString('es-VE') + '</div>' +
+    '<div class="pie">Mercantil Yumana · Ventas al Mayor · Generado el ' + fmtDate(hoyLocal()) + '</div>' +
     '</body></html>';
-  var win = window.open('', '_blank');
-  if(!win) return toast('Permite ventanas emergentes para el PDF', 'e');
-  win.document.write(conBarraVolver(html)); win.document.close();
-  setTimeout(function(){ win.focus(); win.print(); }, 500);
+  pdfMostrar(html,cli,'Nota de entrega #'+f.numero,'Yumana-Nota-'+f.numero);
 }
 
 // ===== ESTADO DE CUENTA COMPLETO DEL CLIENTE (PDF) =====
@@ -3143,7 +3476,7 @@ function textoSaldoMov(cent){ return cent < -0.5 ? fmt(-cent / 100) + ' a favor'
 var EC_PAGADAS_RECIENTES = 2;
 function generarEstadoCuentaCliente(clienteId, completo){
   var c = CLIENTES.find(function(x){ return x.id === clienteId; });
-  if(!c) return;
+  if(!c) return toast('No se encontró el cliente. Actualiza la cuenta.','e');
   var m = modeloEstadoCuenta(c.id, completo === true ? Infinity : EC_PAGADAS_RECIENTES);
   var facturas = m.facturas, debe = m.debe;
   var hoy = hoyLocal();
@@ -3179,12 +3512,12 @@ function generarEstadoCuentaCliente(clienteId, completo){
   // Aclaración del resumido: qué se dejó fuera (para el cliente, sin tecnicismos)
   var notaResumen = (!m.completo && m.ocultas > 0)
     ? '<p class="nota-ec">Se muestran las facturas pendientes' + (EC_PAGADAS_RECIENTES ? ' y las ' + EC_PAGADAS_RECIENTES + ' últimas pagadas' : '') +
-      ', con los abonos que se aplicaron a ellas. Las ' + m.ocultas + ' facturas anteriores están pagadas en su totalidad.</p>'
+      ', con sus abonos. ' + (m.ocultas === 1 ? 'La factura anterior está saldada.' : 'Las ' + m.ocultas + ' facturas anteriores están saldadas.') + '</p>'
     : '';
 
   var GOLD = '#9c7330', GOLD_SOFT = '#f5ead2', DARK = '#1a1206';
   var html =
-    '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Estado de Cuenta - ' + c.nombre + '</title>' +
+    '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Estado de Cuenta - ' + prEsc(c.nombre) + '</title>' +
     '<style>@page { margin:12mm; } * { box-sizing:border-box; margin:0; padding:0; font-family:Arial,sans-serif; }' + CSS_IMPRESION +
     'body { background:#fff; color:#1a1a1a; padding:34px; font-size:13px; }' +
     '.top { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid ' + GOLD + '; padding-bottom:12px; margin-bottom:14px; }' +
@@ -3218,9 +3551,9 @@ function generarEstadoCuentaCliente(clienteId, completo){
     '@media print { body { padding:0; } }</style></head><body>' +
     '<div class="top">' +
       '<div class="emp">MERCANTIL YUMANA<small>VENTAS AL MAYOR · SOCOPÓ, BARINAS</small></div>' +
-      '<div class="doc">Estado de Cuenta' + (m.completo ? ' completo' : '') + '<b>' + new Date().toLocaleDateString('es-VE') + '</b></div>' +
+      '<div class="doc">Estado de Cuenta' + (m.completo ? ' completo' : '') + '<b>' + fmtDate(hoyLocal()) + '</b></div>' +
     '</div>' +
-    '<div class="cli"><div><b>' + prEsc(c.nombre) + '</b><br><span>' + (c.rif_cedula||'') + (c.telefono?' · '+c.telefono:'') + '</span></div></div>' +
+    '<div class="cli"><div><b>' + prEsc(c.nombre) + '</b><br><span>' + prEsc(c.rif_cedula||'') + (c.telefono?' · '+prEsc(c.telefono):'') + '</span></div></div>' +
     '<div class="resumen">' +
       '<div class="rcompra"><span>' + (m.completo ? 'Total comprado' : 'Facturas de este estado') + '</span><b>' + fmt(m.facturado) + '</b></div>' +
       '<div class="rpago"><span>' + (m.completo ? 'Total pagado' : 'Abonado a ellas') + '</span><b>' + fmt(m.abonado) + '</b></div>' +
@@ -3233,12 +3566,10 @@ function generarEstadoCuentaCliente(clienteId, completo){
     (m.completo ? '' :
       '<h2>Abonos a estas facturas (' + m.abonos.length + ')</h2>' +
       '<table class="abonos"><thead><tr><th>Fecha</th><th>Método</th><th>Notas</th><th class="num">Monto</th></tr></thead><tbody>' + htmlAbonos + '</tbody></table>') +
-    '<div class="pie">Mercantil Yumana · Documento informativo · ' + new Date().toLocaleDateString('es-VE') + '</div>' +
+    '<div class="pie">Mercantil Yumana · Documento informativo · ' + fmtDate(hoyLocal()) + '</div>' +
     '</body></html>';
-  var win = window.open('', '_blank');
-  if(!win) return toast('Permite ventanas emergentes para el PDF', 'e');
-  win.document.write(conBarraVolver(html)); win.document.close();
-  setTimeout(function(){ win.focus(); win.print(); }, 500);
+  pdfMostrar(html,c,m.completo?'Estado de cuenta completo':'Estado de cuenta',
+    'Yumana-Estado-'+(m.completo?'completo-':'')+hoy);
 }
 
 // ===== ESTADO DE CUENTA POR WHATSAPP (mensaje de texto) =====
@@ -3252,7 +3583,8 @@ function estadoCuentaWhatsApp(clienteId){
   var m = modeloEstadoCuenta(c.id, 0); // solo las pendientes, de la más vieja a la más nueva
   var pendientes = m.facturas.map(function(f){ return { numero: f.numero, fecha: f.fecha, monto_total: f.monto_total, pendiente: saldoFactura(f) }; });
   var total = abonosDeCliente(c.id).length;
-  abrirEnviar(textoEstadoCuenta(c.nombre, pendientes, ultimosAbonos(c.id, ESTADO_ULTIMOS_ABONOS), total, m.debe), c.telefono || null, c.whatsapp_grupo || null);
+  abrirEnviar(textoEstadoCuenta(c.nombre, pendientes, ultimosAbonos(c.id, ESTADO_ULTIMOS_ABONOS), total, m.debe), c.telefono || null, c.whatsapp_grupo || null,
+    {boton:'Compartir estado en PDF',abrir:function(){generarEstadoCuentaCliente(c.id);}});
 }
 // El texto en sí (lo usan el admin y la caja, que lo arma con may_caja_cuenta):
 // pendientes = [{numero, fecha, monto_total, pendiente}] de la más vieja a la más nueva; ultimos = los abonos más
@@ -3490,7 +3822,11 @@ function telefonosDe(texto){
   if(!tels.length && todo.length >= 7) tels = [{ num: todo, nombre: '' }]; // p. ej. "0414/1234567"
   return tels;
 }
-function abrirEnviar(texto, telefono, grupo){
+function abrirEnviar(texto, telefono, grupo, pdf){
+  var adj=pdfEl('envPDF');
+  adj.hidden=!esAdmin()||!pdf;adj.onclick=adj.hidden?null:pdf.abrir;
+  adj.textContent=adj.hidden?'Compartir PDF':pdf.boton;
+  pdfEl('envAviso').hidden=true;
   document.getElementById('envTexto').value = texto;
   // un botón directo por cada número del cliente (ninguno si no tiene)
   var tels = telefonosDe(telefono);
@@ -3519,12 +3855,21 @@ function envAccionDirecto(numero){
   var txt = document.getElementById('envTexto').value;
   var tel = String(numero || '').replace(/[^0-9]/g,'');
   if(tel.startsWith('0')) tel = '58' + tel.substring(1);
-  window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(txt), '_blank');
+  var ventana=window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(txt), '_blank');
+  if(!ventana){
+    pdfEl('envAviso').textContent='El navegador no abrió WhatsApp. Usa Compartir o Copiar texto.';
+    pdfEl('envAviso').hidden=false;
+  }
 }
 async function envAccionCompartir(){
   var txt = document.getElementById('envTexto').value;
+  var aviso=pdfEl('envAviso');aviso.hidden=true;
   if(navigator.share){
-    try { await navigator.share({ text: txt }); } catch(e){ /* cancelado */ }
+    try { await navigator.share({ text: txt }); }
+    catch(e){
+      aviso.textContent=e.name==='AbortError'?'Se cerró el menú. Puedes volver a intentarlo.':'No se pudo compartir el mensaje. Usa Copiar texto y pégalo en WhatsApp.';
+      aviso.hidden=false;
+    }
   } else {
     // sin API de compartir: copiar y avisar
     try { await navigator.clipboard.writeText(txt); toast('Texto copiado — pégalo en el grupo de WhatsApp', 's'); }
@@ -3562,7 +3907,7 @@ function mensajeFactura(facturaId){
 }
 function enviarFacturaWhatsApp(facturaId){
   var m = mensajeFactura(facturaId);
-  if(m) abrirEnviar(m.texto, m.telefono, m.grupo);
+  if(m) abrirEnviar(m.texto, m.telefono, m.grupo, pdfNotaAccion(facturaId));
 }
 
 // ===== EXPORTAR FACTURAS A CSV (Excel) =====
