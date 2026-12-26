@@ -449,8 +449,6 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
 .mc-edit{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:9px 0}
 .mc-edit label{flex:1 1 128px;min-width:0}
 .mc-box input:not([type=checkbox]){display:block;font:inherit;font-size:16px;color:var(--text);background:var(--bg);padding:10px;border:1px solid var(--border);border-radius:9px;width:100%;min-width:0;min-height:43px;margin-top:5px}
-.mc-check{display:flex;align-items:center;gap:8px;margin:12px 0 7px;color:var(--text);font-weight:600;cursor:pointer}
-.mc-check input{width:18px;height:18px;flex-shrink:0;accent-color:var(--gold)}
 .mc-action{font-weight:600;color:var(--text)}
 #mcVenta .mc-box{background:var(--bg);padding:13px}
 @media(max-width:540px){.mc-nums{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-nums>div{padding:9px}.mc-box{padding:12px}.mc-edit .btn{flex:1 1 100%}.cli-card .info{overflow-wrap:anywhere}.mc-small{font-size:12px}}
@@ -472,6 +470,10 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
 #pdfAviso,#envAviso{color:var(--text-2);font-size:14px;line-height:1.45;overflow-wrap:anywhere;margin:14px 0}
 #pdfAviso.fallo,#envAviso{color:var(--red-soft)}
 .pdf-fila,#modalPDF #pdfDescargar{margin-top:9px}
+#pdfGrupo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:0 2px}
+#pdfGrupo small{display:block;color:var(--text-2);font-size:13px}
+#pdfNombreGrupo{display:block;overflow-wrap:anywhere;font-size:15px;user-select:all;-webkit-user-select:all}
+#pdfCopiarGrupo{flex:none;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--gold-bright);background:none;border:0;padding:4px;cursor:pointer}
 .pdf-fila .btn{flex:1;min-width:0;padding:10px 8px}
 @media(max-width:370px){#modalPDF .modal{padding:16px}.pdf-cab{font-size:12px}}
 </style>
@@ -848,7 +850,7 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
   <div class="modal" style="max-width:560px;">
     <h2>Anotar <em>pedido</em></h2>
     <div class="info-box" id="cpeInfo"></div>
-    <div class="aviso-suave">Este pedido solo suma a la deuda cuando se factura. Espera la autorización de administración antes de entregar.</div>
+    <div class="aviso-suave">Este pedido solo suma a la deuda cuando se factura.</div>
     <label style="font-size:12px; color:var(--text-2); font-weight:500; display:block; margin-bottom:8px;">Productos *</label>
     <div id="cpeItems"></div>
     <button type="button" class="btn btn-ghost btn-block" id="cpeAgregar" style="border-style:dashed;">+ Agregar producto</button>
@@ -920,6 +922,10 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
         <path d="M5 1h14l8 8v27H5z M19 1v9h8 M10 17h12 M10 23h12 M10 29h7"/>
       </svg>
       <div><strong id="pdfCliente"></strong><div id="pdfInfo"></div></div>
+    </div>
+    <div id="pdfGrupo" hidden>
+      <div><small>Grupo de WhatsApp</small><strong id="pdfNombreGrupo"></strong></div>
+      <button type="button" id="pdfCopiarGrupo">Copiar nombre</button>
     </div>
     <div id="pdfAviso" role="status" aria-live="polite"></div>
     <button type="button" id="pdfCompartir" class="btn btn-primary btn-block">Compartir PDF</button>
@@ -1079,8 +1085,8 @@ function mcDetalle(id){
     '<p>Compra media del último año · '+mcDin(x.promedio)+'. Deuda del cliente · '+parte+' % del total por cobrar al mayor.</p>'+
     '<p>Se toman hasta 6 facturas financiadas y cerradas en 12 meses. Con al menos 3 puntuales, se multiplica la mediana de lo financiado y pagado a tiempo ('+mcDin(x.habitual)+') por la proporción de pagos puntuales. Referencia inicial · '+mcDin(x.base)+'.</p>'+
     '<p>Se excluyen saldos importados, pagos al contado y facturas con ajustes. Los abonos se aplican primero a lo más antiguo. Un tope fijo puede reducir el cupo. Un vencido, una promesa vencida, diferencias en los datos o un bloqueo lo dejan en cero.</p>'+
-    '<p>Si en 7 días las compras a crédito superan el doble de la mediana, hace falta autorización. Comprueba los abonos pendientes de cargar antes de decidir.</p></details>'+
-    '<details><summary>Fijar un tope de crédito</summary><p>El tope impide superar ese saldo, incluso con motivo. Cero cierra el crédito. Eliminarlo vuelve a usar la sugerencia.</p>'+
+    '<p>Si en 7 días las compras a crédito superan el doble de la mediana, aparece un aviso. Comprueba los abonos pendientes de cargar antes de decidir.</p></details>'+
+    '<details><summary>Fijar un tope de crédito</summary><p>El tope impide superar ese saldo. Cero cierra el crédito. Eliminarlo vuelve a usar la sugerencia.</p>'+
     '<div class="mc-edit"><label>Tope en dólares<input id="mcTope" inputmode="decimal" placeholder="Sin tope fijo" value="'+(x.tope==null?'':(x.tope/100).toFixed(2))+'"></label>'+
     '<button class="btn btn-ghost" id="mcFijar">Guardar tope</button>'+(x.tope!=null?'<button id="mcQuitar" class="mc-link">Quitar tope</button>':'')+'</div></details>'+
     '<details'+(x.incumplido?' open':'')+'><summary>Promesas de pago'+(x.comprometido?' · '+mcDin(x.comprometido)+' pendientes':'')+'</summary>';
@@ -1091,7 +1097,7 @@ function mcDetalle(id){
   s+='<p>Solo cuentan abonos de dinero posteriores al acuerdo, por fecha de pago y sin repetirlos. Se cubre primero la promesa que vence antes. Una promesa no suma a caja.</p>';
   if(x.saldo>x.comprometido)s+='<div class="mc-edit"><label>Monto en dólares<input inputmode="decimal" placeholder="0.00" id="mcCuanto"></label><label>Fecha acordada<input id="mcCuando" type="date" min="'+x.hoy+'"></label><button class="btn btn-ghost" id="mcPrometer">Anotar promesa</button></div>';
   s+='</details>';
-  if(x.excepciones.length)s+='<details><summary>Últimas excepciones</summary>'+x.excepciones.map(function(e){return '<p>'+fmtDate(e.dia)+' · Factura #'+prEsc(e.numero)+' · Deuda al autorizar '+mcDin(Math.max(0,e.saldo))+'<br>'+prEsc(e.motivo)+'</p>';}).join('')+'</details>';
+  if(x.excepciones.length)s+='<details><summary>Notas de ventas anteriores</summary>'+x.excepciones.map(function(e){return '<p>'+fmtDate(e.dia)+' · Factura #'+prEsc(e.numero)+' · Deuda al facturar '+mcDin(Math.max(0,e.saldo))+'<br>'+prEsc(e.motivo)+'</p>';}).join('')+'</details>';
   el.innerHTML=s+'<div id="mcMensaje" role="status" class="mc-warn"></div></section>';iniciar();
   function guardar(b,accion,entrada,ref){
     conCandado(b,'Guardando…',async function(){
@@ -1123,7 +1129,7 @@ function mcDetalle(id){
   el.querySelectorAll('[data-retirar]').forEach(function(b){b.onclick=function(){guardar(b,'retirar',null,Number(b.dataset.retirar));};});
 }
 
-// El borrador es efímero. Una autorización corresponde solo al cliente, cuenta y pedido revisados.
+// La sugerencia es informativa. Se mantienen los bloqueos manuales del cliente.
 function mcInicio(){
   ++mcTurno;mcBorrador={cliente:null,ficha:null,envio:null,ocupado:false};
   mcEl('mcVenta').innerHTML='';mcEl('nfGuardar').disabled=false;
@@ -1170,9 +1176,8 @@ function mcImporte(items){
   },0);
 }
 function mcListo(){
-  var d=mcBorrador, a=mcEl('mcAutorizo'), m=mcEl('mcMotivo');
-  return !!(d&&d.ficha&&!d.leyendo&&d.cliente===mcEl('nfCliente').value&&d.decision&&!d.decision.freno&&
-    (!d.decision.avisos.length||(a&&a.checked&&m&&m.value.trim().replace(/\s+/g,' ').length>=8)));
+  var d=mcBorrador;
+  return !!(d&&d.ficha&&!d.leyendo&&d.cliente===mcEl('nfCliente').value&&d.decision&&!d.decision.freno);
 }
 function mcBoton(){mcEl('nfGuardar').disabled=!!(mcBorrador&&mcBorrador.ocupado)||!mcListo();}
 function mcPrevia(){
@@ -1184,17 +1189,14 @@ function mcPrevia(){
     if(mcEl('mcReintentar'))mcEl('mcReintentar').onclick=mcReleer;
     mcBoton();return;
   }
-  var z=d.decision=mcEvaluar(x,mcImporte(NF_ITEMS)), parar=z.freno||z.avisos.length;
-  var t='<div class="mc-box'+(parar?' mc-alert':'')+'"><div class="mc-line"><span class="mc-title">'+(z.freno?'Venta bloqueada':parar?'Venta detenida':'Crédito del cliente')+'</span><button type="button" class="mc-link" id="mcRecargar">Actualizar</button></div>'+
+  var z=d.decision=mcEvaluar(x,mcImporte(NF_ITEMS)), alerta=z.freno||z.avisos.length;
+  var t='<div class="mc-box'+(alerta?' mc-alert':'')+'"><div class="mc-line"><span class="mc-title">'+(z.freno?'Venta bloqueada':alerta?'Aviso de crédito':'Crédito del cliente')+'</span><button type="button" class="mc-link" id="mcRecargar">Actualizar</button></div>'+
     '<div class="mc-nums">'+mcNum('Deuda al facturar',z.final,true)+mcCupo(x,false)+'</div>'+
     '<p>'+(x.saldo<0?'Saldo a favor '+mcDin(-x.saldo):'Deuda actual '+mcDin(z.actual))+' · '+(z.aumento?'Crédito nuevo '+mcDin(z.aumento):'Sin aumento de deuda')+'</p>';
   if(z.freno)t+='<p class="mc-warn">'+z.freno+'</p>';
-  else if(parar)t+='<p class="mc-warn">'+z.avisos.join('. ')+'.</p>'+
-    '<label class="mc-check"><input type="checkbox" id="mcAutorizo">Autorizar esta excepción como administración</label>'+
-    '<label for="mcMotivo">Motivo privado · mínimo 8 caracteres</label><input id="mcMotivo" autocomplete="off" maxlength="300" placeholder="Explica por qué autorizas la venta">';
+  else if(alerta)t+='<p class="mc-warn">'+z.avisos.join('. ')+'.</p>';
   else if(z.final>0 && z.final*5>=4*x.sugerido)t+='<p>Quedarían '+mcDin(Math.max(0,x.sugerido-z.final))+' de cupo. Revisa el próximo cobro.</p>';
   el.innerHTML=t+'</div>';mcEl('mcRecargar').onclick=mcReleer;
-  if(mcEl('mcAutorizo')){mcEl('mcAutorizo').onchange=mcBoton;mcEl('mcMotivo').oninput=mcBoton;}
   mcBoton();
 }
 async function mcEmitir(factura,items,pedido){
@@ -1202,14 +1204,12 @@ async function mcEmitir(factura,items,pedido){
   if(!esAdmin()||!mcListo()||d.ocupado)throw Error('Revisa el control de crédito.');
   var z=mcEvaluar(d.ficha,mcImporte(NF_ITEMS));
   if(JSON.stringify(z)!==JSON.stringify(d.decision)){mcPrevia();throw Error('Revisa los importes actualizados.');}
-  var motivo=z.avisos.length?mcEl('mcMotivo').value.trim():null;
-  if(motivo && !confirm('¿Autorizar por excepción una deuda final de '+mcDin(z.final)+'? El motivo quedará guardado con tu usuario.'))return null;
   var clave=JSON.stringify([factura,items,pedido]);
   if(!d.envio||d.envio.clave!==clave)d.envio={clave:clave,id:crypto.randomUUID()};
   d.ocupado=true;var modal=mcEl('modalFactura');modal.inert=true;
   try{
     var r=await sb.rpc('may_credito_emitir',{p_factura:factura,p_items:items,p_pedido:pedido,
-      p_huella:d.ficha.huella,p_intento:d.envio.id,p_motivo:motivo});
+      p_huella:d.ficha.huella,p_intento:d.envio.id});
     if(d!==mcBorrador||!esAdmin())return null;
     if(r.error&&r.error.code==='40001')await mcReleer();
     if(r.error)throw r.error;
@@ -1224,7 +1224,7 @@ async function mcCaja(k,local){
   var riesgo=local||!r.ok||r.data!==false;
   el.classList.toggle('mc-alert',riesgo);
   el.textContent=(local||(!r.ok?'Crédito sin verificar. ':riesgo?'Crédito por revisar. ':''))+
-    (riesgo?'Consulta a administración antes de entregar. ':'')+'Anotar un pedido sin precio no autoriza la entrega.';
+    'El pedido sin precio suma a la deuda al facturarlo.';
 }
 mcEl('mcFiltro').onclick=function(){mcSolo=!mcSolo;renderClientes();};
 mcEl('mcRefrescar').onclick=function(){conCandado(this,'Actualizando…',cargarDatos);};
@@ -1932,7 +1932,7 @@ async function guardarFactura(){
   }
   var items = NF_ITEMS.filter(function(it){ return it.descripcion && it.precio > 0; });
   if(items.length === 0){ msg.className='modal-msg error'; msg.textContent='Agrega al menos un producto con precio.'; return; }
-  // La autorización, los renglones y la factura se guardan juntos.
+  // Los renglones y la factura se guardan juntos.
   var factura = {
     id: editingFacturaId || null,
     cliente_id: cliId,
@@ -3062,7 +3062,8 @@ function pdfCerrar(devolver){
   ['pdfVer','pdfDescargar'].forEach(function(id){
     var a=pdfEl(id);a.hidden=true;a.removeAttribute('href');a.removeAttribute('download');
   });
-  ['pdfCliente','pdfTitulo','pdfAviso','pdfInfo'].forEach(function(id){pdfEl(id).textContent='';});
+  pdfEl('pdfGrupo').hidden=true;
+  ['pdfNombreGrupo','pdfCliente','pdfTitulo','pdfAviso','pdfInfo'].forEach(function(id){pdfEl(id).textContent='';});
   if(d&&d.url) URL.revokeObjectURL(d.url);
   if(devolver&&d&&d.origen&&d.origen.isConnected)d.origen.focus({preventScroll:true});
 }
@@ -3074,9 +3075,11 @@ var PDF_ALTERNATIVA='Abre el PDF y toca Compartir, o descárgalo y adjúntalo en
 function pdfMostrar(html,cliente,titulo,nombre){
   if(!esAdmin()||!cliente){toast('Revisa el cliente y vuelve a intentarlo.','e');return;}
   pdfCerrar(false);
-  var d=pdfActivo={html:html,titulo:titulo,nombre:nombre+'.pdf',grupo:cliente.whatsapp_grupo,origen:document.activeElement};
+  var d=pdfActivo={html:html,titulo:titulo,nombre:nombre+'.pdf',grupo:(cliente.whatsapp_grupo||'').trim(),origen:document.activeElement};
   pdfEl('pdfTitulo').textContent=titulo;
   pdfEl('pdfCliente').textContent=cliente.nombre;
+  pdfEl('pdfNombreGrupo').textContent=d.grupo;
+  pdfEl('pdfGrupo').hidden=!d.grupo;
   pdfEl('modalPDF').classList.add('active');
   pdfEl('modalPDF').querySelector('.modal').scrollTop=0;
   pdfEl('pdfCerrar').focus({preventScroll:true});
@@ -3085,6 +3088,7 @@ function pdfMostrar(html,cliente,titulo,nombre){
 async function pdfPreparar(d){
   var b=pdfEl('pdfCompartir');
   b.hidden=false;b.disabled=true;b.textContent='Preparando PDF…';
+  pdfEl('pdfCopiarGrupo').disabled=true;
   pdfEl('pdfInfo').textContent='Documento PDF';
   pdfAvisar('El documento se prepara en este dispositivo.');
   try{
@@ -3101,14 +3105,36 @@ async function pdfPreparar(d){
     try{d.archivo=new File([blob],d.nombre,{type:'application/pdf'});}catch(e){d.archivo=null;}
     b.hidden=!pdfPuedeCompartir(d.archivo);
     b.textContent='Compartir PDF';b.disabled=false;
+    pdfEl('pdfCopiarGrupo').disabled=false;
     pdfAvisar(b.hidden?'Este navegador no admite compartir archivos. '+PDF_ALTERNATIVA:
-      'Toca Compartir PDF, elige WhatsApp y '+(d.grupo?'busca el grupo «'+d.grupo+'».':'selecciona el chat o grupo del cliente.'));
+      'Toca Compartir PDF, elige WhatsApp y '+(d.grupo?'busca el grupo indicado.':'selecciona el chat o grupo del cliente.'));
   }catch(e){
     if(pdfActivo!==d)return;
     b.disabled=false;b.textContent='Reintentar';
+    pdfEl('pdfCopiarGrupo').disabled=false;
     pdfAvisar('No se pudo preparar el archivo. Comprueba la conexión o usa Imprimir para guardar una copia en PDF.',true);
   }
 }
+// Copiar es opcional y tiene su propio toque. El botón de compartir conserva el gesto de Safari.
+pdfEl('pdfCopiarGrupo').onclick=async function(){
+  var d=pdfActivo;
+  if(!esAdmin()||!d||!d.grupo)return;
+  var nombre=pdfEl('pdfNombreGrupo');
+  try{
+    await navigator.clipboard.writeText(d.grupo);
+    if(d!==pdfActivo)return;
+    pdfAvisar(d.archivo&&pdfPuedeCompartir(d.archivo)?
+      'Nombre copiado. Toca Compartir PDF, elige WhatsApp y pega el nombre en el buscador.':
+      'Nombre copiado. Pégalo en el buscador de WhatsApp para localizar el grupo y adjuntar el PDF.');
+  }catch(e){
+    if(d!==pdfActivo)return;
+    try{
+      var r=document.createRange(),sel=window.getSelection();
+      r.selectNodeContents(nombre);sel.removeAllRanges();sel.addRange(r);
+    }catch(ignorar){}
+    pdfAvisar('Mantén pulsado el nombre del grupo para copiarlo y pégalo en el buscador de WhatsApp.');
+  }
+};
 function pdfCompartir(){
   var d=pdfActivo,b=pdfEl('pdfCompartir');
   if(!d||!esAdmin()||b.disabled)return;
@@ -3844,7 +3870,7 @@ function abrirEnviar(texto, telefono, grupo, pdf){
   if(grupo){
     info.style.display = '';
     info.innerHTML = 'Grupo de este cliente: <b style="color:var(--gold);">' + prEsc(grupo) + '</b><br><span style="color:var(--muted); font-size:13px;">Toca el botón, elige WhatsApp y busca ese grupo. El mensaje ya va escrito.</span>';
-    btnC.textContent = 'Enviar al grupo ' + grupo;
+    btnC.textContent = 'Compartir texto por WhatsApp';
   } else {
     info.style.display = 'none';
     btnC.textContent = 'Compartir (elegir chat o grupo)';
@@ -4498,7 +4524,7 @@ function cajaRenderFicha(){
       }).join('') + '</div>';
   }
   var alertaLocal=(k.facturas||[]).some(function(f){return f.vence&&f.vence<hoy&&Number(f.pendiente)>0;})?'Hay deuda vencida. ':peds.length?'Hay pedidos por facturar. ':'';
-  if(!nv) html += '<div class="mc-caja mc-alert" role="status" id="mcCajaAviso">'+alertaLocal+'Consulta a administración antes de entregar.</div>';
+  if(!nv) html += '<div class="mc-caja mc-alert" role="status" id="mcCajaAviso">'+alertaLocal+'Consultando la cuenta…</div>';
   html += '<div class="caja-acciones">' +
       '<button type="button" class="btn btn-primary" id="cajaBtnPago">Registrar pago</button>' +
       '<button type="button" class="btn btn-ghost" id="cajaBtnPedido" style="border-color:var(--gold); color:var(--gold);"' + (nv ? ' disabled aria-disabled="true"' : '') + '>Anotar pedido</button>' +
@@ -4798,13 +4824,13 @@ async function cajaGuardarPedido(){
     return aviso('Revisa las cantidades: tienen que ser mayores que 0 y hasta ' + CAJA_LIMITES.CANTIDAD_MAX.toLocaleString('es-VE') + '.', true);
   var notas = document.getElementById('cpeNotas').value.trim();
   var resumen = renglones.map(function(it){ return '• ' + fmtCant(it.cantidad) + ' × ' + it.descripcion; }).join('\n');
-  if(!confirm('¿Anotar este pedido para ' + c.nombre + '?\n\n' + resumen + '\n\nEl pedido va sin precios. Espera la autorización de administración antes de entregar.')) return;
+  if(!confirm('¿Anotar este pedido para ' + c.nombre + '?\n\n' + resumen + '\n\nEl pedido va sin precios y queda pendiente de facturar.')) return;
   aviso('');
   var items = renglones.map(function(it){ return { producto_id: it.producto_id, descripcion: String(it.descripcion).trim(), cantidad: Number(it.cantidad) }; });
   var r = await llamarBase('may_caja_anotar_pedido', { p_cliente_id: c.id, p_items: items, p_notas: notas || null });
   if(r.ok){
     document.getElementById('modalCajaPedido').classList.remove('active');
-    cajaPedidoListo('Pedido anotado. Espera la autorización de administración antes de entregar.');
+    cajaPedidoListo('Pedido anotado. Queda pendiente de facturar.');
     return;
   }
   if(!r.red) return aviso('No se anotó el pedido: ' + r.mensaje, true);
@@ -4812,7 +4838,7 @@ async function cajaGuardarPedido(){
   aviso('Se cortó la conexión. Revisando si el pedido llegó...');
   var hallado = await cajaBuscarPedidoRecien(c.id, items);
   document.getElementById('modalCajaPedido').classList.remove('active');
-  if(hallado) cajaPedidoListo('El pedido quedó anotado. Espera la autorización de administración antes de entregar.');
+  if(hallado) cajaPedidoListo('El pedido quedó anotado. Está pendiente de facturar.');
   else cajaMostrarIncierto('pedido');
 }
 // Después de una falla de red: busca en "Lo que registré" un pedido de ese cliente con los mismos renglones (10 minutos)
