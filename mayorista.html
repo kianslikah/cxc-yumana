@@ -476,6 +476,47 @@ input[type="date"]::-webkit-date-and-time-value{ text-align:left; margin:0; }
 #pdfCopiarGrupo{flex:none;min-height:44px;font:inherit;font-size:14px;font-weight:600;color:var(--gold-bright);background:none;border:0;padding:4px;cursor:pointer}
 .pdf-fila .btn{flex:1;min-width:0;padding:10px 8px}
 @media(max-width:370px){#modalPDF .modal{padding:16px}.pdf-cab{font-size:12px}}
+/* Panel de cobranza */
+#cobranza{scroll-margin-top:74px;margin:21px 0 18px;padding:18px;border-radius:19px;background:var(--surface);border:1px solid var(--border);color:var(--text-2);font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
+#cobranza button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:40px;font-weight:600}
+#cobranza button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#cobranza h2{font:inherit;font-size:21px;font-weight:750;letter-spacing:-.45px;color:var(--text)}
+#cobranza p{margin:4px 0 10px}
+#cobranza .cb-head,#cobranza .cb-acciones{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#cobranza .cb-link{color:var(--gold-bright)}
+#cobranza .cb-modos{display:flex;gap:3px;padding:3px;background:var(--bg);border-radius:13px;margin:14px 0}
+#cobranza .cb-modos button{border-radius:10px;flex:1;padding:3px 2px;line-height:1.15}
+#cobranza .cb-modos [aria-pressed=true]{background:var(--surface-3);color:var(--text);box-shadow:var(--shadow-sm)}
+#cobranza .cb-suma{color:var(--text);font-size:14px;font-weight:600}
+#cobranza .cb-fila{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:22px;padding:13px 0;border-top:1px solid var(--border)}
+#cobranza .cb-nombre{font-size:15px;font-weight:700;color:var(--text);text-align:left;line-height:1.24;overflow-wrap:anywhere;min-height:32px}
+#cobranza .cb-nombre:hover,#cobranza .cb-link:hover{text-decoration:underline}
+#cobranza .cb-importes{display:flex;gap:18px;text-align:right}
+#cobranza .cb-importes div{min-width:105px}
+#cobranza .cb-importes b{color:var(--text);display:block;font-size:16px}
+#cobranza .cb-importes .cb-vencido,#cobranza .cb-urgente{color:var(--red-soft);font-weight:600}
+#cobranza .cb-prom{margin-top:4px}
+#cobranza .cb-abono{color:var(--text);background:var(--gold-tint);border-radius:10px;padding:0 14px}
+#cobranza .cb-mas{width:100%;border-top:1px solid var(--border)}
+#cobranza .cb-info{border-top:1px solid var(--border);padding-top:10px}
+#cobranza summary{cursor:pointer;padding:5px 0}
+[data-theme="light"] #cobranza .cb-link{color:#795410}
+[data-theme="light"] #cobranza .cb-importes .cb-vencido,[data-theme="light"] #cobranza .cb-urgente{color:#a13329}
+@media(max-width:1100px){
+ #cobranza .cb-fila{grid-template-columns:1fr auto;gap:8px 16px}
+ #cobranza .cb-acciones{grid-column:1/-1;justify-content:flex-end;gap:20px}
+}
+@media(max-width:720px){
+ #cobranza{padding:12px 14px;font-size:13px}
+ #cobranza h2{font-size:18px}
+ #cobranza .cb-fila{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+ #cobranza .cb-importes,#cobranza .cb-acciones{justify-content:space-between;gap:6px}
+ #cobranza .cb-importes div{min-width:0;overflow-wrap:anywhere}
+ #cobranza .cb-importes div:first-child{text-align:left}
+ #cobranza .cb-nombre{min-height:36px}
+ #cobranza .cb-abono{min-height:42px;min-width:96px}
+ #cobranza .cb-modos button{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1089,7 +1130,7 @@ function mcDetalle(id){
     '<details><summary>Fijar un tope de crédito</summary><p>El tope impide superar ese saldo. Cero cierra el crédito. Eliminarlo vuelve a usar la sugerencia.</p>'+
     '<div class="mc-edit"><label>Tope en dólares<input id="mcTope" inputmode="decimal" placeholder="Sin tope fijo" value="'+(x.tope==null?'':(x.tope/100).toFixed(2))+'"></label>'+
     '<button class="btn btn-ghost" id="mcFijar">Guardar tope</button>'+(x.tope!=null?'<button id="mcQuitar" class="mc-link">Quitar tope</button>':'')+'</div></details>'+
-    '<details'+(x.incumplido?' open':'')+'><summary>Promesas de pago'+(x.comprometido?' · '+mcDin(x.comprometido)+' pendientes':'')+'</summary>';
+    '<details id="mcPromesas"'+(x.incumplido?' open':'')+'><summary>Promesas de pago'+(x.comprometido?' · '+mcDin(x.comprometido)+' pendientes':'')+'</summary>';
   x.promesas.forEach(function(p){
     var estado=p.falta?(p.vence<x.hoy?'Vencida':'Pendiente')+' · faltan '+mcDin(p.falta):'Cumplida '+(p.pago>p.vence?'tarde':'a tiempo')+' el '+fmtDate(p.pago);
     s+='<div class="mc-line"><span>'+fmtDate(p.vence)+' · '+mcDin(p.monto)+'<br>'+estado+'</span>'+(p.falta===p.monto?'<button class="mc-link" data-retirar="'+p.id+'">Retirar</button>':'')+'</div>';
@@ -1366,13 +1407,19 @@ function entrarApp(){
   // Papelera, editar, anular y eliminar: solo admin
   document.getElementById('navPapelera').style.display = esAdmin() ? '' : 'none';
   switchView('panel');
-  cargarDatos();
+  cargarDatos().then(function(ok){
+    if(ok && esAdmin() && vistaActual==='panel' && location.hash==='#cobranza'){
+      var panel=mcEl('cobranza');
+      if(panel)panel.scrollIntoView({block:'start'});
+    }
+  });
 }
 
 // Respaldo de location.reload() al salir: vacía memoria y pantalla por si la recarga tarda o no ocurre.
 function limpiarSesion(){
   pdfCerrar(false);pdfEl('envPDF').onclick=null;pdfEl('envPDF').hidden=true;
   mcLimpiar();
+  cbModo='vencido';cbTodos=false;cbFallo=false;cbLectura='';
   CLIENTES = []; FACTURAS = []; ABONOS = []; ITEMS = []; PRECIOS_CLI = []; USUARIOS = []; PEDIDOS_CAJA = [];
   PAPELERA = { cli: [], fac: [], abo: [] };
   DATOS_CARGADOS = false; currentDetalleId = null; PEDIDO_CAJA_ID = null;
@@ -1449,6 +1496,8 @@ function soloBorrados(filas){
 }
 // Trae todo y SOLO cuando todo llegó reemplaza los datos en memoria (antes, una falla a mitad mezclaba clientes nuevos con facturas viejas).
 async function cargarDatos(){
+  if(!esAdmin())return false;
+  var cbSesion=mcSesion;
   mostrarCargando();
   try {
     var cliT = await traerTodo('may_clientes', 'nombre', true);
@@ -1460,11 +1509,15 @@ async function cargarDatos(){
     // Quién es quién (para la etiqueta "Caja: nombre" en los abonos). Si falla, solo se pierde la etiqueta.
     var usu = USUARIOS;
     try { var ru = await sb.from('usuarios_app').select('id, nombre, rol'); if(ru.error) throw ru.error; usu = ru.data || []; } catch(e){ console.warn('usuarios', e); }
+    if(cbSesion!==mcSesion||!esAdmin())return false;
     CLIENTES = cliT.filter(esVivo); FACTURAS = facT.filter(esVivo); ABONOS = aboT.filter(esVivo);
     ITEMS = its; PRECIOS_CLI = pre; USUARIOS = usu;
     PAPELERA = { cli: soloBorrados(cliT), fac: soloBorrados(facT), abo: soloBorrados(aboT) };
     DATOS_CARGADOS = true;
     await Promise.all([cargarCatalogo(),mcCargar()]);
+    if(cbSesion!==mcSesion||!esAdmin())return false;
+    cbFallo=false;
+    cbLectura=fmtDate(hoyLocal())+' · '+new Date().toLocaleTimeString('es-VE',{timeZone:ZONA_VZLA,hour:'2-digit',minute:'2-digit'});
     renderClientes();
     renderPanel();
     renderFacturas();
@@ -1473,6 +1526,10 @@ async function cargarDatos(){
     await cargarPedidosCaja(); // pedidos de la caja: contador y vista (si falla, lo demás sigue)
     return true;
   } catch(e){
+    if(cbSesion!==mcSesion||!esAdmin())return false;
+    cbFallo=true;
+    var aviso=mcEl('cb-fecha');
+    if(aviso)aviso.textContent='No se pudo actualizar. Última lectura '+cbLectura+'. Verifica los abonos antes de cobrar.';
     mostrarErrorCarga(e);
     return false;
   }
@@ -2802,7 +2859,7 @@ function abrirAbono(clienteId){
   abonoClienteId = clienteId;
   var c = CLIENTES.find(function(x){ return x.id === clienteId; });
   var debe = facturasDeCliente(clienteId).reduce(function(s,f){ return s + saldoFactura(f); }, 0);
-  document.getElementById('abInfo').innerHTML = '<b>' + c.nombre + '</b><br>Debe actualmente: <b style="color:var(--gold);">' + fmt(debe) + '</b>';
+  document.getElementById('abInfo').innerHTML = '<b>' + prEsc(c.nombre) + '</b><br>Debe actualmente: <b style="color:var(--gold);">' + fmt(debe) + '</b>';
   document.getElementById('abMonto').value = '';
   document.getElementById('abFecha').value = hoyLocal();
   document.getElementById('abNotas').value = '';
@@ -3657,6 +3714,115 @@ function recordatorioWhatsApp(clienteId){
 }
 
 // ===== PANEL DE CONTROL =====
+// Cobranza del panel. Los únicos saldos son los de las cuentas vigentes.
+// Los compromisos son seguimiento. Nunca se suman al saldo ni a la caja.
+var cbModo='vencido',cbTodos=false,cbLectura='',cbFallo=false;
+function cbEsCobro(a,hoy){
+  return !!a.fecha && a.fecha<=hoy && Number(a.monto)>0 &&
+    !['carga_inicial','migracion_cxc'].includes(a.origen) &&
+    ['Efectivo USD','Efectivo','Zelle','USDT','Bolívares','Pago Móvil','Transferencia'].includes(a.metodo);
+}
+function cbResumen(hoy){
+  var recuperado=0, dudosos=0, sinDatos=0, filas=[];
+  var mes=hoy.slice(0,7);
+  CLIENTES.forEach(function(c){
+    var cuenta=repartoAbonos(c.id), total=0, vencido=0, desde='', ultimo='';
+    cuenta.facturas.forEach(function(f){
+      var valor=Math.round(saldoFactura(f)*100);
+      if(valor<=1)return;
+      total+=valor;
+      if(f.fecha_vencimiento && f.fecha_vencimiento<hoy){
+        vencido+=valor;
+        if(!desde || desde>f.fecha_vencimiento)desde=f.fecha_vencimiento;
+      }
+    });
+    var x=mcDatos.get(c.id), neto=Math.max(0,Math.round(saldoCliente(c.id)*100));
+    var revisar=total!==neto || !!(x && (x.revisar || x.vencido!==vencido || Math.max(0,x.saldo)!==neto));
+    var fiable=x && x.hoy===hoy && !revisar && Array.isArray(x.promesas);
+    // Incluir también lo recuperado en cuentas que ya quedaron a cero.
+    if(!revisar)cuenta.aplic.forEach(function(a){
+      var f=a.factura, b=a.abono;
+      if(cbEsCobro(b,hoy) && b.fecha.slice(0,7)===mes && f.fecha_vencimiento && f.fecha_vencimiento<b.fecha)recuperado+=a.cent;
+    });
+    if(revisar)dudosos++;
+    if(!total && !neto && !(x && x.comprometido))return;
+    if(!fiable)sinDatos++;
+    abonosDeCliente(c.id).forEach(function(a){if(cbEsCobro(a,hoy)&&a.fecha>ultimo)ultimo=a.fecha;});
+    var promesas=fiable?x.promesas.filter(function(p){return p.falta>0;}).sort(function(a,b){return a.vence.localeCompare(b.vence)||a.id-b.id;}):[];
+    var falta=promesas.reduce(function(s,p){return s+p.falta;},0);
+    filas.push({id:c.id,nombre:c.nombre,total:total,vencido:vencido,desde:desde,ultimo:ultimo,
+      promesas:promesas,fiable:!!fiable,revisar:revisar,exceso:falta>neto});
+  });
+  var desempate=function(a,b){return b.vencido-a.vencido || a.desde.localeCompare(b.desde) || b.total-a.total ||
+    a.nombre.localeCompare(b.nombre,'es') || String(a.id).localeCompare(String(b.id));};
+  var prom=filas.filter(function(r){return r.promesas.length;}).sort(function(a,b){
+    return a.promesas[0].vence.localeCompare(b.promesas[0].vence)||desempate(a,b);
+  });
+  return {vencido:filas.filter(function(r){return r.vencido;}).sort(desempate),
+    total:filas.filter(function(r){return r.total;}).sort(function(a,b){return b.total-a.total||desempate(a,b);}),
+    promesa:prom,urgentes:prom.filter(function(r){return r.promesas[0].vence<=hoy;}).length,
+    recuperado:recuperado,dudosos:dudosos,sinDatos:sinDatos};
+}
+function cbMontar(){
+  var el=mcEl('cobranza');
+  if(!el||!esAdmin()||!DATOS_CARGADOS)return;
+  var hoy=hoyLocal(), datos=cbResumen(hoy);
+  el.innerHTML='<div class="cb-head"><h2>Cobranza prioritaria</h2><button type="button" class="cb-link" id="cb-refrescar">Actualizar</button></div>'+
+    '<p id="cb-fecha"></p><div class="cb-modos" role="group" aria-label="Orden de cobranza"></div>'+
+    '<div id="cb-lista" aria-live="polite"></div>'+
+    '<details class="cb-info"><summary>Recuperado de vencidos este mes · '+mcDin(datos.recuperado)+'</summary>'+
+    '<p>Estimación por fecha del pago. De cada abono cuenta solo la parte aplicada a facturas que ya estaban vencidas ese día, empezando por las más antiguas. Incluye cuentas saldadas. Excluye ajustes, importaciones y cuentas con diferencias. Ya forma parte de lo cobrado.</p></details>';
+  mcEl('cb-fecha').textContent=(cbFallo?'Falló la actualización. Última lectura ':'Lectura ')+cbLectura+' · Verifica los abonos por cargar antes de cobrar.';
+  mcEl('cb-refrescar').onclick=function(){conCandado(this,'Actualizando…',cargarDatos);};
+  var opciones=[['vencido','Más vencido'],['total','Mayor saldo'],['promesa','Promesas'+(datos.urgentes?' ('+datos.urgentes+')':'')]];
+  var lista=mcEl('cb-lista'), modos=el.querySelector('.cb-modos');
+  opciones.forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.dataset.modo=o[0];b.textContent=o[1];
+    b.onclick=function(){cbModo=o[0];cbTodos=false;pintar();};modos.appendChild(b);
+  });
+  function fila(r,i){
+    var dias=r.desde?Math.round((Date.parse(hoy)-Date.parse(r.desde))/86400000):0;
+    var compromiso=r.promesas.map(function(p){
+      return '<div class="cb-prom'+(p.vence<=hoy?' cb-urgente':'')+'">'+
+        (p.vence<hoy?'Verificar promesa del ':p.vence===hoy?'Promesa de hoy · ':'Promesa del ')+prEsc(fmtDate(p.vence))+
+        ' · '+mcDin(p.monto)+(p.falta<p.monto?' · faltan '+mcDin(p.falta):'')+'</div>';
+    }).join('');
+    if(r.exceso)compromiso='<div class="cb-urgente">Las promesas superan el saldo. Revisa la cuenta.</div>';
+    if(!r.fiable)compromiso='<div class="cb-urgente">'+(r.revisar?'Revisa los movimientos antes de cobrar.':'Promesas sin verificar. Actualiza los datos.')+'</div>';
+    return '<article class="cb-fila" data-pos="'+i+'"><div class="cb-persona"><button class="cb-nombre" type="button" data-cb="cuenta">'+prEsc(r.nombre)+'</button>'+
+      '<div>'+(dias?'Desde el '+fmtDate(r.desde)+' · '+dias+(dias===1?' día':' días'):'Al día')+
+      (r.ultimo?' · Último pago '+fmtDate(r.ultimo):' · Sin pagos registrados')+'</div>'+compromiso+'</div>'+
+      '<div class="cb-importes"><div>Vencido<b class="cb-vencido">'+mcDin(r.vencido)+'</b></div><div>Saldo total<b>'+mcDin(r.total)+'</b></div></div>'+
+      '<div class="cb-acciones">'+(r.fiable?'<button type="button" class="cb-link" data-cb="promesa">'+(r.promesas.length?'Ver promesas':'Anotar promesa')+'</button>':'<button type="button" class="cb-link" data-cb="cuenta">Ver cuenta</button>')+
+      '<button type="button" class="cb-abono" data-cb="abono">Abonar</button></div></article>';
+  }
+  function pintar(){
+    Array.from(modos.children).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.modo===cbModo));});
+    var grupo=datos[cbModo], visibles=cbTodos?grupo:grupo.slice(0,3);
+    var aviso=datos.sinDatos||datos.dudosos?'<p class="cb-urgente">Hay datos sin verificar. Revisa las cuentas señaladas.</p>':'';
+    var suma=function(k){return mcDin(visibles.reduce(function(s,r){return s+r[k];},0));};
+    var titulo=cbModo==='promesa'?'Por fecha acordada · '+datos.urgentes+' clientes para revisar hoy':
+      (visibles.length<grupo.length?'Primeros '+visibles.length:visibles.length+' clientes')+' · '+suma('vencido')+' vencidos de '+suma('total');
+    var vacio=cbModo==='promesa'?(datos.sinDatos?'Sin promesas verificadas pendientes.':'Sin promesas pendientes.'):(cbModo==='total'?'Sin saldos pendientes.':'Sin facturas vencidas.');
+    lista.innerHTML=aviso+(visibles.length?'<p class="cb-suma">'+titulo+'</p>'+visibles.map(fila).join(''):'<p>'+vacio+'</p>')+
+      (grupo.length>3?'<button class="cb-link cb-mas" type="button" data-cb="mas" aria-expanded="'+cbTodos+'">'+(cbTodos?'Ver solo tres':'Ver los '+grupo.length+' clientes')+'</button>':'');
+  }
+  lista.onclick=function(e){
+    var b=e.target.closest('button[data-cb]');if(!b||!esAdmin()||!DATOS_CARGADOS)return;
+    var accion=b.dataset.cb;
+    if(accion==='mas'){cbTodos=!cbTodos;pintar();if(!cbTodos)el.scrollIntoView({block:'start'});return;}
+    var cliente=datos[cbModo][Number(b.closest('[data-pos]').dataset.pos)];
+    if(!cliente)return;
+    if(accion==='abono'){abrirAbono(cliente.id);return;}
+    abrirDetalleCliente(cliente.id);
+    if(accion==='promesa'){
+      var detalle=mcEl('mcPromesas');
+      if(detalle){detalle.open=true;detalle.scrollIntoView({block:'center'});}
+    }
+  };
+  pintar();
+}
+
 function renderPanel(){
   var hoy = hoyLocal();
   var mesActual = hoy.substring(0,7); // YYYY-MM
@@ -3679,8 +3845,8 @@ function renderPanel(){
   // Ventas del mes (facturas creadas este mes)
   var ventasMes = FACTURAS.filter(function(f){ return (f.fecha||'').substring(0,7) === mesActual; })
     .reduce(function(s,f){ return s + parseFloat(f.monto_total||0); }, 0);
-  // Cobrado este mes (abonos de este mes)
-  var cobradoMes = ABONOS.filter(function(a){ return (a.fecha||'').substring(0,7) === mesActual; })
+  // Solo cobros de dinero por fecha de pago, sin ajustes ni cargas iniciales.
+  var cobradoMes = ABONOS.filter(function(a){ return cbEsCobro(a,hoy) && a.fecha.substring(0,7) === mesActual; })
     .reduce(function(s,a){ return s + parseFloat(a.monto||0); }, 0);
 
   // Top 5 clientes que más deben
@@ -3696,7 +3862,7 @@ function renderPanel(){
 
   function filaVenc(item, vencida){
     return '<div class="card" style="padding:12px 14px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" data-cli="' + item.f.cliente_id + '">' +
-      '<div><div style="font-weight:600;">' + nombreCli(item.f.cliente_id) + ' · #' + item.f.numero + '</div>' +
+      '<div><div style="font-weight:600;">' + prEsc(nombreCli(item.f.cliente_id)) + ' · #' + prEsc(item.f.numero) + '</div>' +
       '<div style="font-size:12px; color:' + (vencida?'var(--red-soft)':'var(--orange)') + ';">' + (vencida?('Vencida hace ' + Math.abs(item.dias) + ' días'):('Vence en ' + item.dias + ' días')) + ' · ' + fmtDate(item.f.fecha_vencimiento) + '</div></div>' +
       '<div style="font-size:16px; font-weight:800; color:var(--gold);">' + fmt(item.saldo) + '</div>' +
     '</div>';
@@ -3713,6 +3879,7 @@ function renderPanel(){
       '<div class="kpi gold"><div class="l">Vendido este mes</div><div class="v">' + fmt(ventasMes) + '</div></div>' +
       '<div class="kpi green"><div class="l">Cobrado este mes</div><div class="v">' + fmt(cobradoMes) + '</div></div>' +
     '</div>' +
+    (esAdmin()&&DATOS_CARGADOS?'<section id="cobranza" aria-label="Cobranza prioritaria"></section>':'') +
     // Facturas vencidas
     '<h3 style="font-size:16px; margin:22px 0 10px; color:var(--red-soft); display:flex; align-items:center; gap:8px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Facturas vencidas (' + facturasVencidas.length + ')</h3>' +
     (facturasVencidas.length ? facturasVencidas.map(function(x){ return filaVenc(x, true); }).join('') : '<div style="color:var(--muted); font-size:13px; padding:10px;">No hay facturas vencidas. Bien ahí.</div>') +
@@ -3723,12 +3890,13 @@ function renderPanel(){
     '<h3 style="font-size:16px; margin:22px 0 10px; color:var(--gold);">Clientes que más deben</h3>' +
     (deudaPorCliente.length ? deudaPorCliente.map(function(x){
       return '<div class="card" style="padding:12px 14px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" data-cli="' + x.cliente.id + '">' +
-        '<div style="display:flex; align-items:center; gap:12px;"><div class="av" style="width:38px; height:38px; border-radius:10px; background:var(--surface-2); color:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:700;">' + initials(x.cliente.nombre) + '</div><div style="font-weight:600;">' + x.cliente.nombre + '</div></div>' +
+        '<div style="display:flex; align-items:center; gap:12px;"><div class="av" style="width:38px; height:38px; border-radius:10px; background:var(--surface-2); color:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:700;">' + prEsc(initials(x.cliente.nombre)) + '</div><div style="font-weight:600;">' + prEsc(x.cliente.nombre) + '</div></div>' +
         '<div style="font-size:16px; font-weight:800; color:var(--gold);">' + fmt(x.debe) + '</div>' +
       '</div>';
     }).join('') : '<div style="color:var(--muted); font-size:13px; padding:10px;">Ningún cliente tiene deuda pendiente.</div>');
 
   document.getElementById('panelContent').innerHTML = html;
+  cbMontar();
   // hacer clickeables las filas para ir al detalle del cliente
   document.querySelectorAll('#panelContent [data-cli]').forEach(function(el){
     el.addEventListener('click', function(){ abrirDetalleCliente(this.dataset.cli); });

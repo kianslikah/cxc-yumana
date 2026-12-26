@@ -3884,6 +3884,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     if(enlaceMes||location.hash==='#liquidez-calendario')o.vista='calendario';
     if(location.hash==='#liquidez-prioridades')o.vista='prioridades';
     if(location.hash==='#liquidez-compras')o.vista='compras';
+    if(location.hash==='#liquidez-cobros')o.vista='cobros';
   }
   const flecha=atras=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${atras?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
   function mini(n){
@@ -4196,6 +4197,36 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   }
   let periodoCompra=temporal?.periodoCompra||0;
   let ensayoCompra=temporal?.ensayoCompra||null;
+  function saldoQuincena(x){
+    // Los pagos del calendario ya descuentan los anticipos. Las transferencias en
+    // tránsito y los ajustes siguen como deuda hasta que se puedan confirmar.
+    const hoy=p.fecha,corte=hoy.slice(0,7)+'-15';
+    const fin=hoy<=corte?corte:M.iso(M.dia(corte)+31).slice(0,7)+'-15';
+    const mesSig=d=>M.iso(M.dia(d.slice(0,7)+'-15')+31).slice(0,7)+'-01';
+    const proximo=mesSig(fin),siguiente=mesSig(proximo),ultimo=mesSig(siguiente);
+    const suma=f=>M.suma(x.acuerdos,f);
+    const pagos=(desde,hasta)=>suma(f=>M.suma(f.pagos,q=>q.fecha>=desde&&q.fecha<hasta?q.monto:0));
+    const actual=suma(f=>f.saldo),hasta=M.iso(M.dia(fin)+1);
+    const antes=pagos(hoy,hasta), original=suma(f=>f.vence<=fin?f.saldo:0);
+    const transito=suma(f=>f.transito),ajustes=suma(f=>f.ajuste);
+    const mes=d=>tituloMes(d).split(' ')[0];
+    return `<details id="lc-quincena"><summary>Deuda con proveedores al ${fechaCorta(fin)} · ${dinero(actual-antes)}</summary>
+      <p>Si se cumplen los pagos del calendario ${o.calendario==='base'?'base':'con abonos'} y no entran facturas nuevas.</p>
+      ${linea('Saldo pendiente hoy',actual)}
+      ${linea('Pagos previstos hasta el '+fechaCorta(fin),antes)}
+      ${linea('Quedaría por pagar',actual-antes)}
+      <p>Por fecha original vencen ${dinero(original)} hasta ese día, incluido lo atrasado. Los acuerdos pueden adelantar o aplazar pagos.</p>
+      <h3>Después del día 15</h3>
+      ${linea('Resto de '+mes(fin),pagos(hasta,proximo))}
+      ${linea(mes(proximo),pagos(proximo,siguiente))}
+      ${linea(mes(siguiente),pagos(siguiente,ultimo))}
+      ${pagos(ultimo,'9999-12-31')?linea('Meses posteriores',pagos(ultimo,'9999-12-31')):''}
+      ${x.sinPlan?linea('Sin fecha de pago',x.sinPlan):''}
+      ${transito?linea('En tránsito por confirmar',transito):''}
+      ${ajustes?linea('Descuentos o créditos sin aplicar',ajustes):''}
+      <small>Solo facturas actuales. Se mantienen pendientes los pagos en tránsito y los descuentos sin aplicar. La deuda proyectada excluye préstamos y no mide la caja disponible. Una compra de contado también consume caja.</small>
+    </details>`;
+  }
   function comprasDelMes(x){
     let plazo=null;
     try{plazo=plazoCompraLQ(r,typeof DATA==='object'?DATA.facturasPorProv:{})}catch{}
@@ -4259,6 +4290,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           <small>Los dos meses parten de la misma caja. Cada cálculo supone que todavía no hiciste la otra compra. Evita sumar los límites.</small>
         </article>
       </div>
+      ${saldoQuincena(x)}
       <details id="lc-apertura"><summary>Caja para abrir ${mes(proximo.desde)} · ${proximo.jornadas} días de cobro</summary>
         ${linea('Pagos del mes',proximo.mensual)}
         ${prueba.media!=null?linea('Neto diario para cubrir el total del mes',prueba.media):'<p>No hay jornadas de cobro en el calendario.</p>'}
@@ -4302,11 +4334,18 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   }
 
   function resumenCobros(){
-    const {suma}=resumenCobrosLQ(r);
+    const {suma,concilia}=resumenCobrosLQ(r);
     return `<div class="lp-flex lp-sub"><h2>Cobros</h2>${navegar('compras','Ver margen de compras')}</div>
     <article class="lp-balance"><div class="lp-over">Cobros brutos registrados</div><div class="lp-mid">${dinero(suma('total'))}</div>
     ${linea('Crédito',suma('credito'))+linea('Apartados',suma('apartado'))+linea('Mayoristas · parcial',suma('mayor'))}
     <p>La caja se concilia por separado. Los abonos atrasados se cuentan en su fecha de pago.</p></article>
+    <article class="lp-balance" id="lp-cartera"><h3>Cobranza mayorista · provisional</h3>
+    ${linea('Saldo por cobrar',r.mayoristas.por_cobrar)}
+    ${!concilia?'<p class="lq-warn">Revisa los abonos y las facturas antes de usar estos saldos.</p>':
+       linea('Vencido',r.mayoristas.vencido)+linea('Vence en 7 días, incluido hoy',r.mayoristas.semana)}
+    <p>Las promesas y los saldos por cobrar quedan fuera de la caja. Después de registrar abonos en Mayoristas, usa Actualizar para leer el nuevo corte.</p>
+    ${privada?'':'<a href="mayorista.html?v=20261226cobranza#cobranza" target="_blank" rel="noopener" style="display:inline-block;padding:10px 0;font-weight:600;color:var(--acento)">Ver cobranza prioritaria en Mayoristas</a>'}
+    </article>
     <div id="lp-informes"></div>`;
   }
   function organizarCobros(){
@@ -4692,7 +4731,7 @@ async function habilitarLiquidez(){
     const r=await conTimeout(sb.rpc('prov_liquidez_acceso'),12000);
     if(!r.error&&r.data===true&&peticion===secuenciaLiquidez&&usuario===currentUserApp){
       document.querySelector('#nav [data-sec="liquidez"]').hidden=false;
-      if(['#liquidez','#liquidez-prestamos','#liquidez-calendario','#liquidez-calendario-12','#liquidez-prioridades','#liquidez-compras'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
+      if(['#liquidez','#liquidez-prestamos','#liquidez-calendario','#liquidez-calendario-12','#liquidez-prioridades','#liquidez-compras','#liquidez-cobros'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
     }
   }catch{} // Ante un fallo el acceso sigue oculto.
 }
