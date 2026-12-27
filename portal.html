@@ -316,7 +316,7 @@ async function cargarApps(rol){
       if (/(?:^|\/)Proveedores_yumana\.html(?:[?#]|$)/.test(destino)) {
         var enlaceProv = new URL(destino, location.href);
         if (enlaceProv.origin===location.origin && enlaceProv.pathname==='/Proveedores_yumana.html') {
-          enlaceProv.searchParams.set('v','20261226pedidos');
+          enlaceProv.searchParams.set('v','20261227recepcion');
           destino=enlaceProv.href;
         }
       }
@@ -325,6 +325,12 @@ async function cargarApps(rol){
         if (enlaceMayor.origin===location.origin && enlaceMayor.pathname==='/mayorista.html') {
           enlaceMayor.searchParams.set('v','20261226cobranza');
           destino=enlaceMayor.href;
+        }
+      }
+      if (/Inventario_Yumana_App\.html(?:[?#]|$)/.test(destino)) {
+        var enlaceInv=new URL(destino,location.href);
+        if(enlaceInv.origin===location.origin && enlaceInv.pathname==='/Inventario_Yumana_App.html'){
+          enlaceInv.searchParams.set('v','20261227recepcion');destino=enlaceInv.href;
         }
       }
       var clickable = destino!=='#';

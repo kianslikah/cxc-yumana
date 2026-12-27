@@ -1,0 +1,3 @@
+Tesseract.js 6.0.1 / core 6.0.0 / @tesseract.js-data/spa 1.0.0 (Apache 2.0, github.com/naptha/tesseract.js, github.com/tesseract-ocr/tessdata_fast)
+ExcelJS 4.4.0 (MIT)
+Mozilla PDF.js 5.4.624 (Apache 2.0)

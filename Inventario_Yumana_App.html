@@ -280,6 +280,16 @@ select:focus{border-color:var(--gold);box-shadow:var(--glow);}
 .add-user-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--green),#1f9d5e);border:none;border-radius:13px;color:#fff;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;margin-top:4px;}
 .section-title{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin:8px 0 14px;color:var(--gold-bright);}
 .hidden{display:none !important;}
+
+#rx-pedidos{padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:16px;margin:0 0 22px;overflow-wrap:anywhere;font-size:15px}
+#rx-pedidos *{box-sizing:border-box;max-width:100%}
+#rx-pedidos .rx-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;flex-wrap:wrap}
+#rx-pedidos :is(select,input,button){display:block;margin:8px 0;padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);font:inherit;font-size:16px;width:100%;text-align:left}
+#rx-pedidos button{cursor:pointer}
+#rx-pedidos .rx-cab button{width:auto}
+#rx-pedidos .rx-linea{border-top:1px solid var(--border);padding:14px 0 8px;margin-top:12px}
+#rx-pedidos .rx-elegida,#rx-pedidos p{color:var(--text2);line-height:1.4;margin:7px 0}
+#rx-pedidos .rx-confirmar{background:var(--gold-bright);color:#1a1206;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -432,6 +442,7 @@ select:focus{border-color:var(--gold);box-shadow:var(--glow);}
   </div>
 
   <div class="subview active" id="sveNueva">
+    <section id="rx-pedidos" hidden></section>
     <label class="field-label">Proveedor</label>
     <div class="form-row"><input type="text" id="entProveedor" placeholder="Nombre del proveedor"></div>
     <label class="field-label">N° de factura</label>
@@ -643,8 +654,7 @@ function mostrarApp(){
   document.getElementById('tabPanel').classList.toggle('hidden',!perm.tabs.includes('panel'));
   document.getElementById('tabCatalogo').classList.toggle('hidden',!perm.tabs.includes('catalogo'));
   document.getElementById('tabUsuarios').classList.toggle('hidden',!perm.tabs.includes('usuarios'));
-  // Arrancar en consultar siempre
-  showView('consultar');
+  showView(location.hash==='#recepciones'&&sesion.rol==='admin'?'entradas':'consultar');
 }
 async function cerrarSesion(){
   if(!confirm('¿Cerrar sesión?'))return;
@@ -1057,6 +1067,111 @@ async function actualizarBadgePendientes(){
 }
 
 /* ===== ENTRADAS ===== */
+// Entradas de Proveedores. La factura no crea stock sin verificación física y de la ficha.
+let altaRecepcion=null,turnoRecepcion=0,confirmandoRecepcion=false;
+async function cargarRecepciones(){
+ const zona=document.getElementById('rx-pedidos'),usuario=sesion;
+ if(confirmandoRecepcion)return;
+ const turno=++turnoRecepcion,actual=()=>sesion===usuario&&turno===turnoRecepcion;
+ zona.replaceChildren();zona.hidden=true;
+ if(!usuario||usuario.rol!=='admin')return;
+ const nodo=(nombre,txt,padre,clase)=>{
+   const e=document.createElement(nombre);if(txt!=null)e.textContent=txt;if(clase)e.className=clase;padre.appendChild(e);return e;
+ };
+ const boton=(etiqueta,padre,fn)=>{let b=nodo('button',etiqueta,padre);b.type='button';b.onclick=fn;return b};
+ try{
+   const resp=await sb.rpc('prov_entradas_listas');if(!actual()||resp.error?.code==='42501')return;
+   if(resp.error||!resp.data)throw Error('No se pudo leer Proveedores.');
+   const {pendientes,memoria}=resp.data;
+   zona.hidden=false;
+   const cab=nodo('div',null,zona,'rx-cab');nodo('strong','Desde Proveedores',cab);
+   boton('Actualizar',cab,cargarRecepciones);
+   if(!pendientes.length){nodo('p','Sin recepciones pendientes.',zona);return}
+   const grupos=new Map();
+   pendientes.forEach(a=>{if(!grupos.has(a.factura))grupos.set(a.factura,[]);grupos.get(a.factura).push(a)});
+   const selector=nodo('select',null,zona);
+   selector.setAttribute('aria-label','Factura pendiente');
+   for(const [id,ds] of grupos){
+    const a=ds[0];nodo('option',a.nombre+' · '+(a.numero||'S/N')+' · '+a.dia+' · '+id.slice(-6),selector).value=id;
+   }
+   const detalle=nodo('div',null,zona);
+   const inventario=[];
+   for(let i=0;;i+=800){
+    const res=await sb.from('inv_productos').select('id,modelo,codigo_valery,descripcion').eq('activo',true).order('id').range(i,i+799);
+    if(!actual())return;if(res.error)throw Error('No se pudo consultar el catálogo.');
+    inventario.push(...res.data);if(res.data.length<800)break
+   }
+   if(!actual())return;
+   const norm=s=>String(s||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim(),short=s=>norm(s).replace(/[^A-Z0-9]/g,'');
+   function pintarEntrada(){
+    detalle.replaceChildren();const factura=selector.value,grupo=grupos.get(factura);
+    const todo=grupo.flatMap(a=>a.items);
+    const total=todo.reduce((s,l)=>s+l.uds,0);
+    nodo('p',total+' unidades · '+grupo.length+' entregas. Confirma cada ficha y el destino. Si ya ingresaste esta factura a mano, revisa el historial antes de continuar.',detalle);
+    const destino=nodo('select',null,detalle);destino.setAttribute('aria-label','Destino de la recepción');
+    nodo('option','Seleccionar ubicación',destino).value='';
+    for(const u of ubicacionesData)nodo('option',u.nombre,destino).value=String(u.id);
+    const elecciones=new Map(),cantidades=new Map();
+    for(const x of todo)cantidades.set(x.modelo,(cantidades.get(x.modelo)||0)+x.uds);
+    for(const [modelo,uds] of cantidades){
+      const fila=nodo('div',null,detalle,'rx-linea'),k=short(modelo);
+      nodo('b',modelo+' × '+uds,fila);
+      const label=nodo('div',null,fila,'rx-elegida');
+      const buscar=nodo('input',null,fila);buscar.placeholder='Buscar ficha por código o descripción';buscar.type='search';buscar.autocomplete='off';
+      const lista=nodo('div',null,fila);
+      const leyenda=q=>(q.codigo_valery||'Sin código')+' · '+q.descripcion;
+      function elegir(q,tipo){
+        elecciones.set(modelo,q.id);label.textContent=tipo+' · '+leyenda(q);buscar.value='';buscar.placeholder='Cambiar ficha';lista.replaceChildren();
+      }
+      const previa=memoria.find(m=>m[0]===grupo[0].prov&&m[1]===modelo);
+      const recordada=previa&&inventario.find(p=>p.id===previa[2]);
+      const iguales=k?inventario.filter(p=>short(p.modelo)===k||short(p.codigo_valery)===k):[];
+      const otras=k.length>=4?inventario.filter(p=>short(p.descripcion).includes(k)):[];
+      function sugerencias(arr){
+        lista.replaceChildren();
+        for(const q of arr.slice(0,8))boton(leyenda(q),lista,()=>elegir(q,'Elegida'));
+        if(!arr.length)nodo('small','Sin coincidencia. Prueba con otra parte del nombre.',lista);
+        boton('Crear ficha',lista,()=>abrirCrearProducto(modelo,q=>{inventario.push(q);elegir(q,'Creada')}));
+      }
+      if(recordada)elegir(recordada,'Usada anteriormente');
+      else if(iguales.length===1)elegir(iguales[0],'Coincide el código');
+      else{label.textContent='Elige la ficha correcta';sugerencias(iguales.length?iguales:otras)}
+      let reloj;buscar.oninput=()=>{
+        clearTimeout(reloj);elecciones.delete(modelo);label.textContent='Elige la ficha correcta';
+        reloj=setTimeout(()=>{const term=short(buscar.value);sugerencias(term?inventario.filter(q=>short(leyenda(q)).includes(term)||short(q.modelo).includes(term)):otras)},240)
+      };
+    }
+    const aviso=nodo('p','',detalle);aviso.setAttribute('role','status');
+    const guardar=boton('Confirmar entrada de '+total+' unidades',detalle,async()=>{
+      if(confirmandoRecepcion||!actual()||!guardar.isConnected)return;
+      if(!destino.value||elecciones.size!==cantidades.size){aviso.textContent='Falta la ubicación o alguna ficha del catálogo.';return}
+      const partes=grupo.map(a=>({pedido:a.pedido,pos:a.pos,version:a.version,productos:a.items.map(l=>elecciones.get(l.modelo))}));
+      const mensaje='¿Sumar '+total+' unidades a '+destino.selectedOptions[0].text+'? Confirma que verificaste productos y cantidades.';
+      if(!confirm(mensaje))return;
+      confirmandoRecepcion=true;zona.inert=true;guardar.disabled=true;aviso.textContent='Confirmando…';
+      try{
+        const r=await sb.rpc('prov_confirmar_entrada',{p_factura:factura,p_destino:Number(destino.value),p_partes:partes});
+        if(!actual())return;
+        if(r.error)throw Error(r.error.message);
+        if(!Number.isInteger(r.data))throw Error('Sin confirmación. Actualiza antes de continuar.');
+        showToast(r.data?r.data+' unidades ingresadas':'La entrada ya estaba registrada.');
+        confirmandoRecepcion=false;await cargarRecepciones()
+      }catch(e){aviso.textContent=e.message||'Verifica las entradas antes de reintentar.'}
+      finally{confirmandoRecepcion=false;zona.inert=false;guardar.disabled=false}
+    });guardar.className='rx-confirmar';
+   }
+   selector.onchange=pintarEntrada;pintarEntrada()
+ }catch(e){
+   if(actual()){zona.hidden=false;zona.replaceChildren();nodo('p','No se pudieron cargar las entregas. No dupliques entradas manualmente.',zona);boton('Reintentar',zona,cargarRecepciones)}
+ }
+}
+if(sb.auth.onAuthStateChange)sb.auth.onAuthStateChange((evento,s)=>{
+ if(evento==='SIGNED_OUT'||(sesion&&s?.user?.id!==sesion.id)){
+   turnoRecepcion++;document.getElementById('rx-pedidos').replaceChildren();altaRecepcion=null
+ }
+});
+
+
 let entradasInit=false,currentSubE='nueva',entradaItems=[];
 async function initEntradas(){
   if(!entradasInit){
@@ -1069,6 +1184,7 @@ async function initEntradas(){
     entradasInit=true;
     actualizarBadgeTransito();
   }
+  cargarRecepciones();
 }
 function showSubE(s){
   currentSubE=s;
@@ -1202,7 +1318,8 @@ async function actualizarBadgeTransito(){
 
 /* ===== CREAR PRODUCTO NUEVO ===== */
 let cpCategoriasCargadas=false;
-async function abrirCrearProducto(desc){
+async function abrirCrearProducto(desc,alCrear=null){
+  altaRecepcion=alCrear;
   entDropdown.style.display='none';
   document.getElementById('cpDesc').value=desc||'';
   document.getElementById('cpCodigo').value='';
@@ -1220,7 +1337,7 @@ async function abrirCrearProducto(desc){
   }
   document.getElementById('crearProdModal').style.display='flex';
 }
-function cerrarCrearProducto(){document.getElementById('crearProdModal').style.display='none';}
+function cerrarCrearProducto(){altaRecepcion=null;document.getElementById('crearProdModal').style.display='none';}
 async function guardarProductoNuevo(){
   const desc=document.getElementById('cpDesc').value.trim();
   const codigo=document.getElementById('cpCodigo').value.trim().toUpperCase();
@@ -1238,8 +1355,8 @@ async function guardarProductoNuevo(){
     const{data:nuevo,error}=await sb.from('inv_productos').insert([{codigo_valery:codigo,descripcion:desc,categoria:cat||null,precio_usd:isNaN(precio)?null:precio,costo_usd:isNaN(costo)?null:costo,activo:true}]).select('id, codigo_valery, descripcion').single();
     if(error)throw error;
     showToast('Producto creado: '+desc);
-    cerrarCrearProducto();
-    agregarEntradaLinea({id:nuevo.id,codigo_valery:nuevo.codigo_valery,descripcion:nuevo.descripcion});
+    const asignar=altaRecepcion;cerrarCrearProducto();
+    if(asignar)asignar(nuevo);else agregarEntradaLinea({id:nuevo.id,codigo_valery:nuevo.codigo_valery,descripcion:nuevo.descripcion});
     btn.disabled=false;btn.textContent='Crear y agregar';
   }catch(e){err.textContent='Error: '+e.message;err.classList.add('show');btn.disabled=false;btn.textContent='Crear y agregar';}
 }
