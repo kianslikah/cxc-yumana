@@ -1267,7 +1267,7 @@
           <div class="fg"><label for="fLlegada">Llegada</label><input type="date" id="fLlegada"></div>
           <div class="fg"><label for="fVence">Vencimiento</label><input type="date" id="fVence"></div>
         </div>
-        <div class="fg"><label for="fDesc">Descripción (opcional)</label><input type="text" id="fDesc" placeholder="Detalle de la factura"></div>
+        <div class="fg"><label for="fDesc">Descripción (opcional)</label><input type="text" id="fDesc" autocomplete="off"></div>
         <details id="fAnticipos">
           <summary><span>Abonos previos</span><span id="fAntCuenta">Opcional</span></summary>
           <div id="fAntLista"></div>
@@ -1388,7 +1388,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261227-anticipos';
+const APP_VERSION='v20261227-notas';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -2926,6 +2926,7 @@ function abrirFactura(facId, modoGlobal){
   document.getElementById('fMonto').value=f?(f.monto||''):'';
   document.getElementById('fLlegada').value=f?(f.llegada||''):hoyLocal();
   document.getElementById('fVence').value=f?(f.vence||''):'';
+  // Descripción es una nota manual. Los productos se conservan en la lectura para la recepción.
   document.getElementById('fDesc').value=f?(f.desc_factura||''):'';
   document.getElementById('fDisputada').checked=f?!!f.disputada:false;
   document.getElementById('fEsperandoDoc').checked=f?!!f.esperando_doc:false;
@@ -3531,7 +3532,7 @@ function tituloEnFoto(texto){
  return m?'Colchón Bamboo '+m[1]:texto;
 }
 function preciosEnDivisas(lectura,d,zona){
- const monto=document.getElementById('fMonto'),desc=document.getElementById('fDesc');
+ const monto=document.getElementById('fMonto');
  const ref=lectura.referencia;
  const usd=c=>'$'+(c/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
  zona.innerHTML='<div class="ym-bs">'+
@@ -3769,12 +3770,9 @@ function preciosEnDivisas(lectura,d,zona){
  });
  q('.ym-mas').onclick=()=>{if(filas().length<250){agregar({modelo:''});estadoExcel();cambiar()}};
  usar.onclick=()=>{
-   const {completo,coincide,neto,lineas}=calcular();
+   const {completo,coincide,neto}=calcular();
    if(usar.disabled||!completo||!coincide&&(monto.value||FAC_EDIT))return;
    if(!monto.value){monto.value=(neto/100).toFixed(2);d.puestos.fMonto=monto.value}
-   if(!FAC_EDIT&&!desc.value){
-     desc.value=lineas.map(l=>l.uds+' × '+l.modelo).join(' · ').slice(0,300);d.puestos.fDesc=desc.value;
-   }
    aplicado=true;revisada.checked=false;calcular();
  };
  d.verificar=()=>{
@@ -3854,7 +3852,7 @@ async function leerFacturaYM(archivo){
     aviso('');return;
   }
   const poner=(id,v)=>{let a=document.getElementById(id);if(!FAC_EDIT&&!a.value&&v){a.value=v;d.puestos[id]=a.value}};
-  if(!alerta){poner('fNum',num);poner('fVence',vence);poner('fMonto',total?(total/100).toFixed(2):'');poner('fDesc',lineas.map(x=>x.modelo).join(' · ').slice(0,300))}
+  if(!alerta){poner('fNum',num);poner('fVence',vence);poner('fMonto',total?(total/100).toFixed(2):'')}
   d.leyendo=false;d.lineas=alerta?[]:lectura.ambiguas?lineas.map(l=>({...l,precio:0})):lineas;
   const usd=c=>'$'+(c/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
   const resumen=lineas.slice(0,80).map(x=>'<div class="ym-renglon"><b>'+esc(x.modelo)+'</b><span>'+(x.uds||'¿cantidad?')+' × '+(x.precio?usd(x.precio):'¿precio?')+'</span></div>').join('');
