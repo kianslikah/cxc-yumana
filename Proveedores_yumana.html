@@ -1015,6 +1015,91 @@
  .lp .hm-cuentas{font-size:14px;gap:4px 10px}
 }
 
+/* Factura: las acciones permanecen a mano mientras se revisa cada paso. */
+#modalFactura [hidden]{display:none!important}
+#modalFactura{padding:12px;overscroll-behavior:contain}
+#modalFactura .modal{padding:0;max-width:510px;display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);min-width:0;--margen:22px}
+#modalFactura .modal-head{margin:0;padding:17px var(--margen) 0}
+#modalFactura .fac-cab{display:flex;align-items:center;gap:10px}
+#modalFactura .fac-cab>div{min-width:0;flex:1;overflow-wrap:anywhere}
+#modalFactura .fac-cab button{font:inherit;font-size:14px;color:var(--gold-soft);background:none;border:0;cursor:pointer;min-height:46px}
+#modalFactura #fCerrar{width:46px;font-size:26px;margin-right:-10px;color:var(--text-2)}
+#modalFactura #facSub{font-size:13px;line-height:1.35}
+#fPasos{display:flex;gap:6px;list-style:none;margin-top:14px}
+#fPasos li{display:flex;align-items:center;justify-content:center;flex:1;gap:5px;font-size:13px;font-weight:500;color:var(--text-2);padding:0 2px 10px;border-bottom:2px solid var(--border)}
+#fPasos span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-2);font-size:12px;font-weight:600}
+#fPasos li[aria-current]{color:var(--gold-soft);border-color:var(--gold)}
+#fPasos li[aria-current] span{background:var(--gold-soft);color:#1a1206}
+#fCuerpo{overflow-y:auto;overscroll-behavior:contain;padding:16px var(--margen) 12px;scroll-padding:12px;min-height:0}
+#fCuerpo section{margin:0}
+#fCuerpo section:not([hidden]){animation:pasoFac .22s ease-out}
+@keyframes pasoFac{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#fFotoUp{width:100%;padding:28px 12px;margin:0;background:var(--bg-2);border-color:var(--gold-deep);color:var(--text);font:inherit;cursor:pointer}
+#fFotoUp span{display:block;font-weight:600;font-size:16px}
+#fFotoUp svg{color:var(--gold-soft);width:32px;height:32px}
+#fFotoPrev{margin:0}
+#fFotoPrev .quitar{width:46px;height:46px;font-size:24px}
+#fLecturaEstado:not(:empty){margin-top:10px;color:var(--text-2);font-size:14px;line-height:1.45}
+#fProvLista .prov-opt{min-height:46px}
+#modalFactura .fac-pie{padding:12px var(--margen) max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--border-soft)}
+#modalFactura .modal-actions{margin:0}
+#modalFactura .modal-actions button{min-height:50px;padding:10px 8px;font-size:15px;touch-action:manipulation}
+#modalFactura #fSiguiente.manual{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+#fMsg:empty,#fPendiente:empty,.fac-pie:has(#fMsg:not(:empty)) #fPendiente{display:none}
+#modalFactura #fMsg,#fPendiente{font-size:14px;line-height:1.35;text-align:left;margin:0 0 10px}
+#fPendiente{color:var(--gold-soft)}
+#fDatos .fg-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fDatos .fg{min-width:0;margin:0 0 13px}
+#fDatos .fg input{min-width:0;max-width:100%;padding:11px 10px;height:48px;min-height:48px}
+#fDatos input[type=date]{color-scheme:dark}
+#fDatos .fg label{letter-spacing:.5px}
+#fOpciones summary{cursor:pointer;font-size:14px;line-height:1.4;color:var(--text-2);padding:12px 0;min-height:46px}
+#fOpciones .flags-grid{margin:5px 0}
+#modalFactura .flag-toggle{min-height:50px;font-size:14px;touch-action:manipulation}
+#modalFactura .fac-check,#modalFactura .ym-revisar{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500;line-height:1.35;min-height:56px;width:100%;padding:11px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);color:var(--text);margin:8px 0 2px;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+#modalFactura input[type=checkbox]{flex:0 0 26px;width:26px;height:26px;min-width:26px;min-height:26px;accent-color:var(--gold-soft);padding:0;margin:0;cursor:pointer}
+#modalFactura .fac-check:has(:checked),#modalFactura .ym-revisar:has(:checked){border-color:var(--gold);color:var(--gold-soft);background:rgba(212,162,78,.09)}
+#modalFactura label:has(input[type=checkbox]:focus-visible){outline:2px solid var(--gold-soft);outline-offset:2px}
+#fLector .ym-producto{padding:6px 0}
+#fLector .ym-nombre{align-items:center}
+#fLector .ym-nombre button{font-size:15px;min-height:42px}
+#fLector .ym-nombre button:last-child{font-size:13px;min-width:49px;text-align:right;color:var(--gold-soft);min-height:44px}
+#fLector .ym-corto,#fLector .ym-renglon{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+#fLector .ym-renglon{border-bottom:1px solid var(--border-soft);padding:12px 0;flex-wrap:wrap}
+#fLector .ym-renglon span{color:var(--text-2)}
+#fLector .ym-corto{margin:-3px 0 4px}
+#fLector .ym-corto strong{font-size:15px}
+#fLector .ym-plegada :is(.ym-valores,.ym-catalogo,.ym-origen),#fLector .ym-producto:not(.ym-plegada) .ym-corto{display:none}
+#fLector .ym-bs input:not([type=checkbox]),#fLector .ym-bs textarea{font-size:16px;min-height:45px}
+#fLector .ym-bs button{min-height:44px}
+#fLector .ym-bs .ym-estado{padding:12px 0;font-size:13px}
+#fLector .ym-bs .ym-estado:empty{display:none}
+#fLector .ym-bs.ym-con-excel .ym-excel{margin:0;border:0;padding:0 0 0 6px}
+#fLector .ym-cab{font-size:14px}
+#fLector .ym-valores label{margin-top:3px}
+#fLector .ym-mas{margin-top:5px}
+#fLector .ym-resumen:has(.ym-suma:empty):has(.ym-aviso:empty){display:none}
+#fLector .ym-suma{font-size:16px}
+#fLector .ym-total{margin-top:12px;font-size:16px;display:flex;justify-content:space-between;gap:10px;color:var(--text)}
+#fLector .ym-aviso{font-size:13px}
+#modalFactura[data-paso="2"] .ym-usar{display:none}
+#modalFactura[data-paso="2"] .ym-resumen .ym-aviso{display:none}
+#modalFactura[data-paso="2"] .ym-resumen:has(.ym-suma:empty){display:none}
+@media(max-width:540px){
+ #modalFactura{padding:8px}
+ #modalFactura .modal{--margen:16px;max-height:calc(100dvh - 16px)}
+ #modalFactura .modal-head{padding-top:13px}
+ #fDatos input[type=date]{font-size:16px}
+}
+@media(max-width:369px){
+ #fDatos .fg-row{grid-template-columns:1fr;gap:0}
+ #fPasos li{font-size:12px;gap:4px}
+ #modalFactura .modal{--margen:12px}
+}
+@media(max-height:510px){
+ #modalFactura .modal{max-height:none}
+ #fCuerpo{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -1121,41 +1206,73 @@
 </div>
 
 <div class="modal-scrim" id="modalFactura">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="facTitle" aria-describedby="facSub">
     <div class="modal-head">
-      <div class="modal-title" id="facTitle">Nueva factura</div>
-      <div class="modal-sub" id="facSub">—</div>
+      <div class="fac-cab">
+        <div>
+          <div class="modal-title" id="facTitle">Nueva factura</div>
+          <div class="modal-sub" id="facSub">—</div>
+        </div>
+        <button type="button" id="fVerFoto" hidden>Ver foto</button>
+        <button type="button" id="fCerrar" aria-label="Cerrar factura">×</button>
+      </div>
+      <ol id="fPasos" aria-label="Pasos de la factura">
+        <li><span>1</span> Foto</li><li><span>2</span> Productos</li><li><span>3</span> Datos</li>
+      </ol>
     </div>
-    <div class="fg" id="fProvWrap" style="display:none;"><label>Proveedor</label>
-      <input type="text" id="fProvBuscar" placeholder="Escribe para buscar proveedor..." autocomplete="off">
-      <div id="fProvLista" style="margin-top:6px;max-height:160px;overflow-y:auto;"></div>
-      <input type="hidden" id="fProvId">
+    <div id="fCuerpo">
+      <section id="fImagen">
+        <div class="fg" id="fProvWrap" style="display:none;"><label for="fProvBuscar">Proveedor</label>
+          <input type="text" id="fProvBuscar" placeholder="Buscar proveedor" autocomplete="off">
+          <div id="fProvLista" style="margin-top:6px;max-height:160px;overflow-y:auto;"></div>
+          <input type="hidden" id="fProvId">
+        </div>
+        <button type="button" class="foto-up" id="fFotoUp">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5H7L9 3.8h6l2 2.7h3.5a1.8 1.8 0 0 1 1.8 1.8v10a1.8 1.8 0 0 1-1.8 1.8h-17a1.8 1.8 0 0 1-1.8-1.8v-10a1.8 1.8 0 0 1 1.8-1.8Z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Tomar o elegir foto</span>
+        </button>
+        <div class="foto-preview" id="fFotoPrev" style="display:none;"></div>
+        <input type="file" id="fFotoInput" accept="image/*" hidden>
+        <div id="fLecturaEstado" role="status"></div>
+      </section>
+      <section id="fLector" class="ym-doc" hidden></section>
+      <section id="fDatos" hidden>
+        <div class="fg-row">
+          <div class="fg"><label for="fNum">N.º de factura</label><input type="text" id="fNum" placeholder="Ej. 12345"></div>
+          <div class="fg"><label for="fMonto">Monto (USD)</label><input type="number" id="fMonto" placeholder="0.00" step="0.01" inputmode="decimal"></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label for="fLlegada">Llegada</label><input type="date" id="fLlegada"></div>
+          <div class="fg"><label for="fVence">Vencimiento</label><input type="date" id="fVence"></div>
+        </div>
+        <div class="fg"><label for="fDesc">Descripción (opcional)</label><input type="text" id="fDesc" placeholder="Detalle de la factura"></div>
+        <details id="fOpciones">
+          <summary>Condiciones de la factura</summary>
+          <div class="flags-grid">
+            <label class="flag-toggle"><input type="checkbox" id="fDisputada" autocomplete="off"><span>Disputada (hay un problema con esta factura)</span></label>
+            <label class="flag-toggle"><input type="checkbox" id="fEsperandoDoc" autocomplete="off"><span>Esperando documento</span></label>
+            <label class="flag-toggle"><input type="checkbox" id="fProntoPago" autocomplete="off"><span>Pronto pago (con descuento)</span></label>
+          </div>
+        </details>
+        <label class="fac-check" id="fRevision" hidden>
+          <input type="checkbox" id="fRevisada" autocomplete="off">
+          <span>Revisé el proveedor, el número, el monto y las fechas</span>
+        </label>
+      </section>
     </div>
-    <div class="foto-up" id="fFotoUp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><div class="txt">Fotografiar o subir factura · Lectura automática</div></div>
-    <div class="foto-preview" id="fFotoPrev" style="display:none;"></div>
-    <input type="file" id="fFotoInput" accept="image/*" style="display:none;">
-    <div class="ym-doc" id="fLector" role="status"></div>
-    <div class="fg-row">
-      <div class="fg"><label>Número de factura</label><input type="text" id="fNum" placeholder="Ej. 12345"></div>
-      <div class="fg"><label>Monto (USD)</label><input type="number" id="fMonto" placeholder="0.00" step="0.01" inputmode="decimal"></div>
+    <div class="fac-pie">
+      <div id="fPendiente" role="status"></div>
+      <div class="modal-msg" id="fMsg" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="fCancel">Cancelar</button>
+        <button type="button" class="btn-cancel" id="fAtras" hidden>Atrás</button>
+        <button type="button" class="btn-confirm" id="fSiguiente">Ingresar a mano</button>
+        <button type="button" class="btn-confirm" id="fConfirm" hidden>Guardar factura</button>
+      </div>
     </div>
-    <div class="fg-row">
-      <div class="fg"><label>Fecha de llegada</label><input type="date" id="fLlegada"></div>
-      <div class="fg"><label>Fecha de vencimiento</label><input type="date" id="fVence"></div>
-    </div>
-    <div class="fg"><label>Descripción (opcional)</label><input type="text" id="fDesc" placeholder="Detalle de la factura"></div>
-    <div class="flags-grid">
-      <label class="flag-toggle"><input type="checkbox" id="fDisputada" autocomplete="off"><span>Disputada (hay un problema con esta factura)</span></label>
-      <label class="flag-toggle"><input type="checkbox" id="fEsperandoDoc" autocomplete="off"><span>Esperando documento</span></label>
-      <label class="flag-toggle"><input type="checkbox" id="fProntoPago" autocomplete="off"><span>Pronto pago (con descuento)</span></label>
-    </div>
-    <div class="modal-actions">
-      <button class="btn-cancel" id="fCancel">Cancelar</button>
-      <button class="btn-confirm" id="fConfirm">Guardar factura</button>
-    </div>
-    <div class="modal-msg" id="fMsg"></div>
   </div>
 </div>
+
 
 <div class="modal-scrim" id="modalDevol">
   <div class="modal">
@@ -1243,7 +1360,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261227-listaprivada';
+const APP_VERSION='v20261227-pasos';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -2507,6 +2624,104 @@ let FAC_FOTO_NUEVA=null; // archivo de foto seleccionado
 let FAC_FOTO_URL=null;   // url actual (al editar) o null
 let FAC_PROV_SEL=null;   // proveedor destino al crear
 
+// Solo las facturas nuevas pasan por el asistente. Navegar nunca guarda el documento.
+const pasosFactura=(()=>{
+ const el=id=>document.getElementById(id),modal=el('modalFactura'),final=el('fRevisada');
+ const siguiente=el('fSiguiente'),pendiente=el('fPendiente'),mensaje=el('fMsg');
+ let paso=1;
+ const revisar=()=>!!borradorFoto&&!borradorFoto.leyendo;
+ const destino=()=>FAC_EDIT?.proveedor_id||FAC_PROV_SEL;
+ function actualizar(){
+   if(guardandoFac)return;
+   const d=borradorFoto,leyendo=!!d?.leyendo;
+   if(paso<2){
+     const nombre=DATA.proveedores.find(p=>p.id===destino())?.proveedor;
+     el('facSub').textContent=nombre||'Elige el proveedor';
+   }
+   el('fRevision').hidden=!revisar();
+   el('fVerFoto').hidden=!FAC_FOTO_NUEVA||paso<2;
+   siguiente.disabled=false;
+   siguiente.classList.toggle('manual',paso===1&&!revisar());
+   let falta='';
+   if(paso===1){
+     siguiente.textContent=leyendo?'Seguir a mano':revisar()?'Revisar productos':FAC_FOTO_NUEVA?'Ingresar los datos':'Ingresar a mano';
+     if(!destino())falta='Elige un proveedor para continuar.';
+   }else if(paso===2){
+     falta=d?.falta||'';
+     siguiente.disabled=leyendo;
+     siguiente.textContent=leyendo?'Leyendo…':d?.accion||'Continuar';
+   }else if(paso===3){
+     if(!(Number(el('fMonto').value)>0))falta='Ingresa el monto en dólares.';
+     else if(d?.necesitaRevision)falta='El monto cambió. Vuelve a Productos para revisarlo.';
+     else if(revisar()&&!final.checked){
+       const numero=!el('fNum').value.trim(),vence=!el('fVence').value;
+       falta=numero&&vence?'Revisa el número y el vencimiento antes de confirmar.':
+         numero?'Revisa el número de factura antes de confirmar.':
+         vence?'Revisa el vencimiento antes de confirmar.':'Falta confirmar los datos.';
+     }
+   }
+   if(pendiente.textContent!==falta)pendiente.textContent=falta;
+ }
+ function ir(n){
+   if(guardandoFac)return;
+   paso=FAC_EDIT?0:n;
+   modal.dataset.paso=String(paso);
+   el('fPasos').hidden=!paso;
+   el('fPasos').querySelectorAll('li').forEach((item,i)=>{
+     if(i+1===paso)item.setAttribute('aria-current','step');
+     else item.removeAttribute('aria-current');
+   });
+   el('fImagen').hidden=paso>1;
+   el('fLector').hidden=!!paso&&paso!==2;
+   el('fDatos').hidden=!!paso&&paso!==3;
+   el('fCancel').hidden=paso>1;
+   el('fAtras').hidden=paso<=1;
+   siguiente.hidden=!paso||paso===3;
+   el('fConfirm').hidden=!!paso&&paso!==3;
+   mensaje.textContent='';
+   final.checked=false;
+   actualizar();
+   modal.scrollTop=0;
+   el('fCuerpo').scrollTop=0;
+   if(modal.contains(document.activeElement))document.activeElement.blur();
+ }
+ function iniciar(){
+   el('fOpciones').open=!!FAC_EDIT;
+   el('fLecturaEstado').textContent='';
+   ir(1);
+ }
+ function leida(){
+   actualizar();
+   if(!FAC_EDIT&&paso===1&&destino()&&revisar())ir(2);
+ }
+ function avisar(texto,campo){
+   mensaje.className='modal-msg error';mensaje.textContent=texto;
+   if(campo){campo.scrollIntoView({block:'center'});campo.focus({preventScroll:true})}
+ }
+ siguiente.onclick=()=>{
+   if(guardandoFac)return;
+   mensaje.textContent='';
+   if(!destino()){avisar('Elige el proveedor de esta factura.',el('fProvBuscar'));return}
+   if(paso===1){
+     if(borradorFoto?.leyendo)borrarLectura();
+     ir(revisar()?2:3);
+   }else if(paso===2&&!borradorFoto?.leyendo){
+     if(borradorFoto?.continuar&&!borradorFoto.continuar())return;
+     ir(3);
+   }
+ };
+ el('fAtras').onclick=()=>ir(paso===3&&borradorFoto?2:1);
+ el('fVerFoto').onclick=()=>el('fFotoPrev').querySelector('img')?.click();
+ el('fCerrar').onclick=()=>cerrarFactura();
+ el('fDatos').addEventListener('input',e=>{
+   if(e.target!==final)final.checked=false;
+   mensaje.textContent='';actualizar();
+ });
+ el('fLector').addEventListener('input',()=>{mensaje.textContent='';actualizar()});
+ el('fImagen').addEventListener('input',()=>{mensaje.textContent=''});
+ return {iniciar,actualizar,leida,avisar,puedeGuardar:()=>modal.classList.contains('show')&&(paso===0||paso===3)};
+})();
+
 function abrirFactura(facId, modoGlobal){
   if(guardandoFac)return; borrarLectura();
   var provId=modoGlobal?null:PROV_ACTUAL;
@@ -2543,6 +2758,7 @@ function abrirFactura(facId, modoGlobal){
   pintarFotoPreview();
   document.getElementById('fMsg').textContent='';
   document.getElementById('modalFactura').classList.add('show');
+  pasosFactura.iniciar();
 }
 function renderProvOpts(filtro){
   var cont=document.getElementById('fProvLista');
@@ -2567,6 +2783,7 @@ function renderProvOpts(filtro){
       FAC_PROV_SEL=this.dataset.id;
       borradorFoto?.cargarCostos?.();
       document.getElementById('fProvId').value=this.dataset.id;
+      pasosFactura.actualizar();
       var p=DATA.proveedores.find(function(x){ return x.id===FAC_PROV_SEL; });
       document.getElementById('fProvBuscar').value=p?p.proveedor:'';
       cont.querySelectorAll('.prov-opt').forEach(function(e){ e.classList.toggle('sel', e.dataset.id===FAC_PROV_SEL); });
@@ -2587,6 +2804,7 @@ async function crearProveedorRapido(nombre){
     FAC_PROV_SEL=existe.id;
     borradorFoto?.cargarCostos?.();
     document.getElementById('fProvId').value=existe.id;
+    pasosFactura.actualizar();
     document.getElementById('fProvBuscar').value=existe.proveedor;
     renderProvOpts(existe.proveedor);
     return;
@@ -2606,6 +2824,7 @@ async function crearProveedorRapido(nombre){
     FAC_PROV_SEL=nuevoId;
     borradorFoto?.cargarCostos?.();
     document.getElementById('fProvId').value=nuevoId;
+    pasosFactura.actualizar();
     document.getElementById('fProvBuscar').value=nombre;
     renderProvOpts(nombre);
     toast('Proveedor "'+nombre+'" creado.');
@@ -3067,6 +3286,8 @@ function borrarLectura(){
  }
  borradorFoto=null;
  document.getElementById('fLector').replaceChildren();
+ document.getElementById('fLecturaEstado').textContent='';
+ document.getElementById('fRevisada').checked=false;
  document.getElementById('fFotoInput').value='';
 }
 function pintarFotoPreview(){
@@ -3078,7 +3299,7 @@ function pintarFotoPreview(){
  else{img.dataset.foto=FAC_FOTO_URL;fotosYM.cargar(img)}
  img.onclick=()=>{if(img.src)abrirFoto(img.src,'Factura')};
  const btn=document.createElement('button');btn.className='quitar';btn.id='fQuitarFoto';btn.textContent='×';btn.setAttribute('aria-label','Quitar foto');
- btn.onclick=()=>{if(guardandoFac)return;FAC_FOTO_NUEVA=null;FAC_FOTO_URL=null;borrarLectura();pintarFotoPreview()};prev.appendChild(btn);
+ btn.onclick=()=>{if(guardandoFac)return;FAC_FOTO_NUEVA=null;FAC_FOTO_URL=null;borrarLectura();pintarFotoPreview();pasosFactura.actualizar()};prev.appendChild(btn);
 }
 // Identifica posibles fichas por descripción. La entrada de inventario siempre se confirma aparte.
 function fichaDescanso(texto){
@@ -3144,11 +3365,9 @@ function preciosEnDivisas(lectura,d,zona){
   '<div class="ym-modos"><button type="button" aria-pressed="true">Precio final</button><button type="button" aria-pressed="false">10 % + 10 %</button></div>'+
   '<div class="ym-lista"></div><button type="button" class="ym-mas">Añadir producto</button>'+
   '<div class="ym-resumen"><div class="ym-suma"></div><small class="ym-aviso"></small>'+
-  '<button type="button" class="ym-usar" hidden></button></div></div>'+
-  '<details><summary>Texto de la foto</summary><pre>'+esc(lectura.texto.slice(0,14000))+'</pre></details>'+
-  '<label><input type="checkbox" id="fRevisada"> Revisé proveedor, número, monto y fechas</label>';
+  '<button type="button" class="ym-usar" hidden></button></div></div>';
  const panel=zona.querySelector('.ym-bs'),q=s=>panel.querySelector(s),lista=q('.ym-lista'),usar=q('.ym-usar');
- const revisada=zona.querySelector('#fRevisada'),modos=panel.querySelectorAll('.ym-modos button');
+ const revisada=document.getElementById('fRevisada'),modos=panel.querySelectorAll('.ym-modos button');
  const filas=()=>Array.from(lista.children),usuario=currentUserApp;
  let descuento=false,catalogo=null,aplicado=false;
  function referencias(fila){
@@ -3169,6 +3388,7 @@ function preciosEnDivisas(lectura,d,zona){
    fila.innerHTML='<div class="ym-nombre"><button type="button"></button><button type="button">Editar</button></div>'+
      '<div class="ym-edicion" hidden><textarea rows="2" aria-label="Descripción del producto" maxlength="180"></textarea>'+
      '<button type="button">Listo</button><button type="button">Quitar línea</button></div>'+
+     '<div class="ym-corto"><span></span><strong></strong></div>'+
      '<small class="ym-aviso" hidden>Medida incompleta · verifica el tamaño</small><div class="ym-catalogo"></div>'+
      '<small class="ym-origen"></small><div class="ym-valores"><label>Unidades<input inputmode="numeric" maxlength="6" placeholder="Cant."></label>'+
      '<label><span></span><input inputmode="decimal" maxlength="12" placeholder="0,00"></label>'+
@@ -3178,13 +3398,15 @@ function preciosEnDivisas(lectura,d,zona){
    const campo=fila.querySelector('textarea');
    campo.value=nombre;titulo.textContent=tituloEnFoto(nombre)||'Descripción';fila.querySelector('input').value=l.uds||'';
    fila.querySelector('.ym-aviso').hidden=!l.incompleta;
-   titulo.onclick=editar.onclick=()=>{editor.hidden=false;campo.focus()};
+   titulo.onclick=editar.onclick=()=>{
+     editor.hidden=false;fila.classList.remove('ym-plegada');campo.focus();
+   };
    campo.oninput=()=>{
      titulo.textContent=tituloEnFoto(campo.value.trim())||'Descripción';
      fila.querySelector('.ym-aviso').hidden=!campo.value.includes('…');referencias(fila);
    };
    listo.onclick=()=>{
-     editor.hidden=true;
+     editor.hidden=true;calcular();
      if(!fichaDescanso(campo.value)||precioDe(fila).value||descuento||FAC_EDIT)return;
      const primera=botonExcel.hidden;
      botonExcel.hidden=false;
@@ -3208,6 +3430,12 @@ function preciosEnDivisas(lectura,d,zona){
      if(p.value.trim())hayPrecio=true;
      const valida=uds&&modelo&&precio&&precio*uds<=99999999999;
      if(!valida)completo=false;
+     const plegar=!!(fila.dataset.excel&&valida&&fila.querySelector('.ym-edicion').hidden);
+     fila.classList.toggle('ym-plegada',plegar);
+     if(plegar){
+       fila.querySelector('.ym-corto span').textContent=uds+' × '+usd(precio);
+       fila.querySelector('.ym-corto strong').textContent=usd(uds*precio);
+     }
      fila.querySelector('label span').textContent=descuento?'USD lista':'USD final';
      fila.querySelector('.ym-valores small').textContent=descuento&&precio?usd(precio)+' c/u':'Subtotal';
      fila.querySelector('output').textContent=valida?usd(uds*precio):'—';
@@ -3230,6 +3458,20 @@ function preciosEnDivisas(lectura,d,zona){
    usar.textContent=aplicado&&coincide?'Monto aplicado ✓':'Usar '+usd(neto);
    usar.disabled=dudas||aplicado&&coincide;
    d.lineas=lineas.filter(l=>l.modelo).map(l=>({...l,precio:aplicado&&coincide&&completo?l.precio:0}));
+   d.necesitaRevision=hayPrecio&&(!aplicado||!coincide||!completo);
+   if(!FAC_EDIT){
+     const pendientes=filas().filter(f=>!f.querySelector('.ym-revisar').hidden&&!f.querySelector('.ym-revisar input').checked);
+     const n=pendientes.length;
+     d.falta=n?(n===1?'Falta confirmar una medida.':'Faltan '+n+' medidas por confirmar.'):
+       !hayPrecio?'Puedes ingresar el monto total en el siguiente paso.':
+       !completo?'Faltan datos de los productos.':
+       distinto?'El monto ingresado es distinto del total calculado.':
+       descuento?'Dos descuentos sucesivos · 19 % en total':'';
+     d.accion=n?'Revisar medidas':!hayPrecio?'Ingresar monto':!completo?'Completar datos':
+       aplicado&&coincide?'Continuar':'Usar '+usd(neto);
+     q('.ym-resumen').hidden=completo&&!descuento&&!n&&!aplicado;
+     pasosFactura.actualizar();
+   }
    return {lineas,neto,completo,coincide,hayPrecio};
  }
  function cambiar(){
@@ -3309,7 +3551,7 @@ function preciosEnDivisas(lectura,d,zona){
    }
    if(privada&&(!proveedor||FAC_EDIT||usuario!==currentUserApp||usuario?.rol!=='admin'||botonExcel.hidden))return;
    if(descuento&&filas().some(f=>precioDe(f).value)){estado.textContent='Ya hay precios de lista. Revísalos antes de cargar costos finales.';return}
-   d.leyendo=true;panel.inert=true;
+   d.leyendo=true;panel.inert=true;pasosFactura.actualizar();
    estado.textContent=privada?'Buscando costos guardados…':'Buscando costos por medida…';
    try{
      let opciones;
@@ -3324,7 +3566,7 @@ function preciosEnDivisas(lectura,d,zona){
    }catch{
      if(vigente())estado.textContent=privada?'Sin acceso a la lista. Revisa tus costos o usa el Excel.':'No pude leer esta lista. Puedes escribir tus precios.';
    }finally{
-     if(paso===intento){d.leyendo=false;panel.inert=false}
+     if(paso===intento){d.leyendo=false;panel.inert=false;if(vigente())pasosFactura.actualizar()}
    }
  }
  archivo.onchange=()=>{
@@ -3370,6 +3612,37 @@ function preciosEnDivisas(lectura,d,zona){
    if(!aplicado||!r.coincide)return 'Pulsa Usar '+usd(r.neto)+' para confirmar los precios en dólares.';
    return '';
  };
+ d.continuar=()=>{
+   const r=calcular();
+   const falta=filas().find(f=>!f.querySelector('.ym-revisar').hidden&&!f.querySelector('.ym-revisar input').checked);
+   if(falta){
+     falta.querySelector('.ym-revisar').scrollIntoView({block:'center'});
+     falta.querySelector('.ym-revisar input').focus({preventScroll:true});
+     return false;
+   }
+   if(!r.hayPrecio)return true;
+   if(!r.completo){
+     const i=r.lineas.findIndex(l=>!l.modelo||!l.uds||!l.precio||l.precio*l.uds>99999999999);
+     const fila=filas()[i],l=r.lineas[i];
+     if(!fila){pasosFactura.avisar('Revisa el total de la factura.');return false}
+     fila.classList.remove('ym-plegada');
+     if(!l.modelo)fila.querySelector('.ym-edicion').hidden=false;
+     const campo=!l.modelo?fila.querySelector('textarea'):!l.uds?fila.querySelector('.ym-valores input'):precioDe(fila);
+     pasosFactura.avisar(!l.modelo?'Escribe el producto.':!l.uds?'Revisa las unidades.':'Revisa el costo en dólares.',campo);
+     return false;
+   }
+   if(new Set(r.lineas.map(l=>l.modelo.toUpperCase())).size<r.lineas.length){
+     pasosFactura.avisar('Hay productos repetidos. Revisa las descripciones.');return false;
+   }
+   if(!r.coincide&&monto.value){
+     if(!confirm('Ingresaste '+usd(Math.round(Number(monto.value)*100))+'. ¿Usar el total de los productos de '+usd(r.neto)+'?'))return false;
+     monto.value='';calcular();
+   }
+   if(!aplicado||!r.coincide)usar.click();
+   const aviso=d.verificar();
+   if(aviso)pasosFactura.avisar(aviso);
+   return !aviso;
+ };
  lectura.lineas.forEach(agregar);estadoExcel();calcular();
  if(usuario?.rol==='admin'&&lectura.lineas.some(l=>fichaDescanso(l.modelo))){
    // Solo consulta descripciones. No se envían la foto, los precios ni el texto extraído.
@@ -3390,40 +3663,56 @@ function preciosEnDivisas(lectura,d,zona){
 async function leerFacturaYM(archivo){
  const k=++revisionFoto,zone=document.getElementById('fLector'),user=currentUserApp;
  const vigente=()=>k===revisionFoto&&user===currentUserApp&&FAC_FOTO_NUEVA===archivo;
- const aviso=s=>{if(vigente())zone.textContent=s};
- const manual=()=>{revisionFoto++;borradorFoto=null;zone.textContent='Carga manual. Revisa los datos de la factura.'};
+ const estado=document.getElementById('fLecturaEstado');
+ const aviso=s=>{if(vigente())estado.textContent=s};
  let d=borradorFoto={leyendo:true,puestos:{}};
- zone.innerHTML='<span role="status"></span> <button type="button">Seguir a mano</button>';
- zone.querySelector('button').onclick=manual;
+ aviso('Leyendo la foto…');pasosFactura.actualizar();
  try{
-  const lectura=await lectorYM.leer(archivo,s=>{if(vigente())zone.querySelector('span').textContent=s});
+  const lectura=await lectorYM.leer(archivo,aviso);
   if(!vigente())return;
-  const {lineas,total,num,vence,alerta,texto}=lectura;
-  if(lectura.bolivares&&!lectura.reversa){preciosEnDivisas(lectura,d,zone);d.leyendo=false;await d.cargarCostos();return}
+  estado.textContent='';
+  const {lineas,total,num,vence,alerta}=lectura;
+  if(lectura.bolivares&&!lectura.reversa){
+    aviso('Revisando los costos…');
+    preciosEnDivisas(lectura,d,zone);d.leyendo=false;await d.cargarCostos();
+    aviso('');return;
+  }
   const poner=(id,v)=>{let a=document.getElementById(id);if(!FAC_EDIT&&!a.value&&v){a.value=v;d.puestos[id]=a.value}};
   if(!alerta){poner('fNum',num);poner('fVence',vence);poner('fMonto',total?(total/100).toFixed(2):'');poner('fDesc',lineas.map(x=>x.modelo).join(' · ').slice(0,300))}
   d.leyendo=false;d.lineas=alerta?[]:lectura.ambiguas?lineas.map(l=>({...l,precio:0})):lineas;
-  const resumen=lineas.slice(0,80).map(x=>'<div>'+esc(x.modelo)+' · '+(x.uds||'¿cantidad?')+' × '+(x.precio?'$'+(x.precio/100).toFixed(2):'¿precio?')+'</div>').join('');
+  const usd=c=>'$'+(c/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const resumen=lineas.slice(0,80).map(x=>'<div class="ym-renglon"><b>'+esc(x.modelo)+'</b><span>'+(x.uds||'¿cantidad?')+' × '+(x.precio?usd(x.precio):'¿precio?')+'</span></div>').join('');
   const suma=lineas.reduce((s,l)=>s+l.uds*l.precio,0);
-  zone.innerHTML='<b>'+(alerta?'Revisa moneda o tipo de documento. Sin rellenar.':FAC_EDIT?'Foto leída. Se mantienen los datos guardados.':'Borrador · '+lineas.length+(lineas.length===1?' línea detectada':' líneas detectadas'))+'</b>'+
+  zone.innerHTML='<b>'+(alerta?'Revisa moneda o tipo de documento. Sin rellenar.':FAC_EDIT?'Foto leída. Se mantienen los datos guardados.':!lineas.length?'No se identificaron productos.':lineas.length+(lineas.length===1?' producto detectado':' productos detectados'))+'</b>'+
     (suma&&total&&suma!==total?'<p>Las líneas no cuadran con el total. Comprueba descuentos y cantidades.</p>':'')+
     (!total?'<p>Verifica el total en dólares.</p>':'')+
     (lineas.some(l=>!l.uds)?'<p>Hay cantidades sin confirmar. Revisa las líneas antes de recibir.</p>':'')+
-    '<details><summary>Revisar lectura</summary>'+resumen+'<pre>'+esc(texto.slice(0,14000))+'</pre></details>'+
-    '<label><input type="checkbox" id="fRevisada"> Revisé proveedor, número, monto y fechas</label>';
- }catch(e){if(!vigente())return;d.limpiar?.();borradorFoto=null;aviso('No se completó la lectura. Puedes introducir los datos o probar otra foto.')}
+    resumen+(lineas.length>80?'<p>Se muestran los primeros 80 productos.</p>':'')+
+    (!alerta&&total?'<div class="ym-total">Total leído <b>'+usd(total)+'</b></div>':'');
+ }catch(e){
+   if(!vigente())return;
+   d.limpiar?.();borradorFoto=null;zone.replaceChildren();
+   aviso('No pude leer la foto. Puedes cambiarla o ingresar los datos a mano.');
+ }finally{
+   if(vigente()){
+     if(borradorFoto===d)pasosFactura.leida();
+     else pasosFactura.actualizar();
+   }
+ }
 }
 
-
 async function guardarFactura(){
-  if(guardandoFac)return;
+  if(guardandoFac||!pasosFactura.puedeGuardar())return;
   var msg=document.getElementById('fMsg'); msg.className='modal-msg'; msg.textContent='';
   if(borradorFoto?.leyendo){msg.textContent='Espera a que termine la lectura.';return}
   if(borradorFoto?.verificar){
     const aviso=borradorFoto.verificar();
-    if(aviso){msg.className='modal-msg error';msg.textContent=aviso;return}
+    if(aviso){
+      if(!FAC_EDIT){pasosFactura.avisar('Vuelve a Productos para revisar el total.');return}
+      msg.className='modal-msg error';msg.textContent=aviso;return;
+    }
   }
-  if(borradorFoto&&!document.getElementById('fRevisada')?.checked){msg.textContent='Revisa el borrador y marca la casilla de verificación.';return}
+  if(borradorFoto&&!document.getElementById('fRevisada')?.checked){pasosFactura.avisar('Confirma los datos de la factura.',document.getElementById('fRevisada'));return}
   msg.textContent='';
   var num=document.getElementById('fNum').value.trim();
   var monto=parseFloat(document.getElementById('fMonto').value);
@@ -3433,7 +3722,7 @@ async function guardarFactura(){
   // Al abrir el formulario se asigna el proveedor actual o se espera una selección explícita.
   var provDestino=FAC_EDIT?FAC_EDIT.proveedor_id:FAC_PROV_SEL;
   if(!FAC_EDIT && !provDestino){ msg.className='modal-msg error'; msg.textContent='Elige un proveedor.'; return; }
-  if(!monto||monto<=0){ msg.className='modal-msg error'; msg.textContent='Escribe un monto válido.'; return; }
+  if(!monto||monto<=0){ pasosFactura.avisar('Escribe un monto válido.',document.getElementById('fMonto')); return; }
   if(!FAC_EDIT&&num&&(DATA.facturasPorProv?.[provDestino]||[]).some(f=>f.num===num&&+f.monto===monto)&&!confirm('Ya existe una factura con el mismo número y monto. ¿Es otra entrega distinta?'))return;
   guardandoFac=true;document.querySelector('#modalFactura .modal').inert=true;
   var btn=document.getElementById('fConfirm'); btn.disabled=true; btn.innerHTML='<span class="loader"></span>';
@@ -4185,6 +4474,7 @@ document.getElementById('fProvBuscar').addEventListener('input',function(){
     FAC_PROV_SEL=null;
     document.getElementById('fProvId').value='';
     borradorFoto?.cargarCostos?.();
+    pasosFactura.actualizar();
   }
   renderProvOpts(this.value);
 });

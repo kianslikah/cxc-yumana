@@ -2,6 +2,7 @@
 
 Detalle de lo que ya está hecho. El CLAUDE.md solo guarda las reglas; consultar este archivo cuando una tarea toque una de estas partes.
 
+- **Proveedores (27 de diciembre de 2026).** Nueva factura separa la foto, los productos y los datos finales. Las confirmaciones ocupan toda la fila y se indican las revisiones pendientes. Se conserva el ingreso manual.
 - **Proveedores (27 de diciembre de 2026).** Nueva factura propone costos finales de la lista privada del proveedor cuando la descripción y la medida coinciden. Al cambiar de proveedor, retira las sugerencias anteriores. El usuario revisa el borrador antes de aplicar el total.
 - **Proveedores (27 de diciembre de 2026).** Al leer una orden en bolívares, Nueva factura separa las cantidades de los costos en dólares. Permite revisar las medidas y consultar la columna de costo de una lista de colchones en Excel antes de confirmar el monto. La recepción y la entrada a Inventario conservan sus confirmaciones.
 - **Calendario y prioridades de Liquidez (22 de diciembre de 2026).** Vista mensual de metas, pagos y caja por día. El simulador permite consultar el efecto de una cuota sin aplicarla. Prioridades organiza las gestiones por fecha, condiciones y tránsito, con avisos por registro y saldos sin programar visibles.
