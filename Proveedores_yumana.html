@@ -713,14 +713,14 @@
  .lp .lp-nav button:not([aria-pressed=true]){border-color:var(--lq-line)}
 }
 
-.lp .lc-sync{border:1px solid var(--lq-line);background:var(--lp-panel);padding:12px 16px;border-radius:13px;margin:0 0 16px;font-size:14px}
-.lp .lc-sync details,.lp .lc-entradas{margin:9px 0 0;padding:8px 0 0;border:0;border-top:1px solid var(--lq-line);background:transparent}
-.lp .lc-sync summary,.lp .lc-entradas summary{cursor:pointer;color:var(--acento);font-weight:600}
-.lp .lq-row span small,.lp .lc-sync small{display:block;line-height:1.45;color:var(--lp-mute)}
+
+.lp #lc-cambios,.lp .lc-entradas{margin:9px 0 0;padding:8px 0 0;border:0;border-top:1px solid var(--lq-line);background:transparent}
+.lp #lc-cambios summary,.lp .lc-entradas summary{cursor:pointer;color:var(--acento);font-weight:600}
+.lp .lq-row span small,.lp #lc-cambios small{display:block;line-height:1.45;color:var(--lp-mute)}
 .lp .lc-lista details summary{display:flex;justify-content:space-between;gap:10px}
 .lp .lc-cifras{grid-template-columns:repeat(3,minmax(0,1fr))}
 .lp #lc-conexion:not(:empty){color:var(--acento);margin-top:8px}
-@media(max-width:650px){.lp .lc-cifras{grid-template-columns:1fr 1fr}.lp .lc-cifras>div:last-child{grid-column:1/-1}.lp .lc-sync{font-size:13px;padding:10px 12px}}
+@media(max-width:650px){.lp .lc-cifras{grid-template-columns:1fr 1fr}.lp .lc-cifras>div:last-child{grid-column:1/-1}}
 .lp .lc-plan{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
 .lp .lc-plan .lp-link{font-size:14px;margin:0}
 .lp .lp-cuadricula .lc-prev{color:var(--lq-mute);background:var(--bg);border:0;border-radius:0;text-align:left;font-size:14px}
@@ -774,6 +774,36 @@
 .lp .pc-wrap label{font-size:13px;line-height:1.4;display:grid;gap:4px;min-width:0}
 .lp .pc-wrap input:not([type=checkbox]),.lp .pc-wrap select,.lp #pc-dialogo textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;font-size:16px}
 .lp #pc-dialogo{margin:auto;color:var(--text);background:var(--lp-panel);border:1px solid var(--lq-line);border-radius:20px;padding:20px;width:min(625px,96vw);max-width:96vw;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.lp #pc-form,.lp #pc-lote{grid-template-columns:minmax(0,1fr)}
+.lp #pc-form [data-etapa],.lp #pc-cruce{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+.lp #pc-indicador span{font-size:13px;color:var(--lp-active)}
+.lp #pc-indicador h3{font-size:20px;margin:4px 0}
+.lp .pc-barras{display:flex;gap:6px;margin:6px 0 14px}
+.lp .pc-barras i{height:4px;flex:1;border-radius:5px;background:var(--lq-line)}
+.lp .pc-barras i.hecho{background:var(--lp-active)}
+.lp .pc-plazos button[aria-pressed=true]{background:var(--lp-active);color:#201906}
+.lp #pc-form :is(#pc-resultado,#pc-error):empty{display:none}
+.lp #pc-form #pc-resultado{font-size:14px;overflow-wrap:anywhere}
+.lp #pc-form:has([data-etapa]) .pc-opciones{position:sticky;bottom:-14px;background:var(--lp-panel);border-top:1px solid var(--lq-line);padding:12px 0;justify-content:space-between;z-index:2}
+.lp #pc-siguiente,.lp #pc-guardar,.lp #pc-cruzar{margin-left:auto}
+.lp .pc-wrap label.pc-archivo{padding:16px;border-radius:14px;border:1px dashed var(--lp-active);background:var(--bg);font-size:16px;gap:8px}
+.lp #pc-form .pc-archivo{position:relative;cursor:pointer}
+.lp #pc-form .pc-archivo input[type=file]{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.lp #pc-form .pc-archivo:focus-within{outline:2px solid var(--lp-active);outline-offset:3px}
+.lp .pc-elegir{justify-self:start;padding:10px 15px;background:var(--lp-active);color:#201906;border-radius:9px;font-weight:600}
+.lp #pc-dialogo :is(#pc-form,#pc-lote) select{min-height:44px;padding:8px 9px;font:inherit;font-size:16px}
+.lp #pc-form [data-etapa="1"] .pc-grid label:first-child{grid-column:1/-1}
+.lp #pc-form [data-etapa] input{scroll-margin-block:15px 95px}
+.lp #pc-form .pc-plazos small{width:100%}
+.lp .pc-o{display:flex;align-items:center;gap:10px;font-size:14px;justify-content:center}
+.lp .pc-o::before,.lp .pc-o::after{content:'';background:var(--lq-line);height:1px;flex:1}
+.lp #pc-form textarea{margin:0}
+.lp .pc-precio-real{display:grid;gap:5px;border-bottom:1px solid var(--lq-line);padding:4px 0 12px;margin-bottom:4px}
+.lp .pc-precio-real label{grid-template-columns:minmax(0,1fr) 112px;align-items:center}
+.lp .pc-precio-real output{color:var(--lp-active);font-size:14px}
+.lp .pc-precio-real output:empty{display:none}
+@media(max-width:620px){.lp #pc-form .pc-plazos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.lp #pc-form .pc-plazos small{grid-column:1/-1}.lp #pc-form .pc-plazos button{padding:4px}.lp #pc-form .pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lp #pc-form .pc-grid label:first-child{grid-column:1/-1}.lp #pc-form input[type=date]{padding:6px 3px;font-size:15px}}
+
 .lp #pc-dialogo::backdrop{background:#04080ecc}
 .lp #pc-dialogo form{display:grid;gap:13px;margin-top:10px}
 .lp .pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -781,6 +811,8 @@
 .lp .pc-linea{display:grid;grid-template-columns:minmax(0,2fr) minmax(75px,.8fr) minmax(110px,1fr) auto;align-items:end;gap:7px;padding:10px 0;border-top:1px solid var(--lq-line)}
 .lp .pc-wrap .pc-check{display:flex;align-items:center;gap:10px;min-height:42px;font-size:14px}
 .lp .pc-wrap [hidden]{display:none!important}
+.lp .pc-wrap .pc-check[hidden]{display:none}
+.lp .pc-wrap [id^="pc-fin-fila"],.lp .pc-wrap .pc-check:has(#pc-final){color:var(--acento)}
 .lp .pc-wrap .pc-check input{width:20px;height:20px;flex-shrink:0}
 .lp .pc-wrap .pc-rec{grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:12px;font-size:16px}
 .lp .pc-plazos,.lp .pc-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -2748,7 +2780,7 @@ async function leerFacturaYM(archivo){
   const {lineas,total,num,vence,alerta,texto}=lectura;
   const poner=(id,v)=>{let a=document.getElementById(id);if(!FAC_EDIT&&!a.value&&v){a.value=v;d.puestos[id]=a.value}};
   if(!alerta){poner('fNum',num);poner('fVence',vence);poner('fMonto',total?(total/100).toFixed(2):'');poner('fDesc',lineas.map(x=>x.modelo).join(' · ').slice(0,300))}
-  d.leyendo=false;d.lineas=alerta?[]:lineas;
+  d.leyendo=false;d.lineas=alerta?[]:lectura.ambiguas?lineas.map(l=>({...l,precio:0})):lineas;
   const resumen=lineas.slice(0,80).map(x=>'<div>'+esc(x.modelo)+' · '+(x.uds||'¿cantidad?')+' × '+(x.precio?'$'+(x.precio/100).toFixed(2):'¿precio?')+'</div>').join('');
   const suma=lineas.reduce((s,l)=>s+l.uds*l.precio,0);
   zone.innerHTML='<b>'+(alerta?'Revisa moneda o tipo de documento. Sin rellenar.':FAC_EDIT?'Foto leída. Se mantienen los datos guardados.':'Borrador · '+lineas.length+(lineas.length===1?' línea detectada':' líneas detectadas'))+'</b>'+
@@ -3842,6 +3874,9 @@ function financiarLQ(p,monto,tasa,plazo){
 }
 // Pedidos e importes en centavos. Una entrega vinculada queda cubierta por
 // la factura real. Las cantidades físicas no cambian los saldos contables.
+function ordenarEntregasLQ(a,b){
+  return (a.datos.llegada||'9999').localeCompare(b.datos.llegada||'9999')||a.datos.fecha.localeCompare(b.datos.fecha);
+}
 function libroPedidosLQ(r,x,lista=r.pedidos?.lista){
   const b=r.pedidos;
   if(!b||!Array.isArray(lista)||!Number.isSafeInteger(b.tope)||b.tope<=0)return null;
@@ -3943,7 +3978,7 @@ function resumenDeHoyLQ(r,o,x){
   const cuotas=x.prestamos.filter(t=>t.fecha>=hoy&&t.fecha<=M.iso(h.d+7)&&(t.interes||t.capital)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   let libro=null;
   try{if(!r.errorPedidos)libro=libroPedidosLQ(r,x)}catch{/* Seguir mostrando las facturas y los préstamos. */}
-  const envios=libro?libro.items.filter(t=>t.activo&&!t.cerrado&&t.faltan).sort((a,b)=>a.datos.llegada.localeCompare(b.datos.llegada)):[];
+  const envios=libro?libro.items.filter(t=>t.activo&&!t.cerrado&&t.faltan).sort(ordenarEntregasLQ):[];
   const porDia=new Map();
   for(const t of libro?.items||[])if(t.estimado)porDia.set(t.pago,(porDia.get(t.pago)||0)+t.estimado);
   // Las entregas ya facturadas se incluyen mediante el calendario, una sola vez.
@@ -4266,15 +4301,10 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     const intereses=p.prestamos.filter(t=>t.interesPorRevisar).map(t=>'<p>Confirma el interés del '+fecha(t.interesPorRevisar)+'. No se ha marcado pagado ni se incluye de nuevo.</p>');
     const cantidad=cambios.length+cierres.length;
     const revisar=avisos.length+intereses.length;
-    const portada=o.vista==='metas';
-    if(portada&&!cantidad&&!revisar)return '';
-    return `<div class="lc-sync">${portada?'':`
-      <div class="lp-flex"><span><strong>${p.facturas.length} facturas abiertas</strong> · ${sinCaja?'Caja por confirmar · Último saldo del':'Caja confirmada el'} ${fechaCorta(p.fechaCaja)}</span>${panel&&o.vista!=='caja'?navegar('caja','Actualizar caja'):''}</div>
-      ${sinCaja?'<small>Los abonos actualizan los pagos. Confirma el saldo cuando lo sepas para calcular metas y caja proyectada.</small>':''}`}
-      ${cantidad||revisar?`<details id="lc-cambios"><summary>${cantidad?'Ver '+cantidad+(cantidad===1?' cambio':' cambios')+' desde el plan guardado':'Revisar el plan'}${revisar?' · '+revisar+' por revisar':''}</summary>
-      ${entradas.join('')+salidas.join('')+avisos.join('')+intereses.join('')}
-      <small>El calendario descuenta los envíos en tránsito una vez. Los saldos de esta lista son los de cada factura.</small></details>`:''}
-      ${portada?'':'<div id="lc-conexion" role="status"></div>'}</div>`;
+    if(!cantidad&&!revisar)return '';
+    return `<details id="lc-cambios"><summary>Historial de cambios${revisar?' · '+revisar+' por revisar':''}</summary>
+      ${avisos.join('')+intereses.join('')+entradas.join('')+salidas.join('')}
+      <small>El calendario descuenta los envíos en tránsito una vez.</small></details>`;
   }
   function recibidos(d){
     const f=r.dias.find(t=>t.fecha===d);
@@ -4419,10 +4449,10 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(!base.incierto&&tramo)financiable=Math.max(0,Math.min(a.margen,tramo.caja.margen));
         }catch{/* La agenda sigue disponible si faltan datos para el presupuesto. */}
       }
-      const porRecibir=envios.filter(t=>t.datos.llegada<=h.fecha).sort((a,b)=>b.datos.llegada.localeCompare(a.datos.llegada));
+      const porRecibir=envios.filter(t=>!t.datos.llegada||t.datos.llegada<=h.fecha);
       const orden=t=>`<div class="hm-envio"><span>${esc(t.datos.marca)} · ${t.faltan} por recibir
-       <small>${esc(t.proveedor)} · Pedido del ${fechaCorta(t.datos.fecha)}</small></span>
-       <b>${t.datos.llegada<h.fecha?'Revisar ':t.datos.llegada===h.fecha?'Hoy (est.)':fechaCorta(t.datos.llegada)}${t.datos.llegada<h.fecha?fechaCorta(t.datos.llegada):''}</b></div>`;
+       <small>${t.datos.marca!==t.proveedor?esc(t.proveedor)+' · ':''}Pedido del ${fechaCorta(t.datos.fecha)}</small></span>
+       <b>${!t.datos.llegada?'Sin fecha':t.datos.llegada<h.fecha?'Revisar ':t.datos.llegada===h.fecha?'Hoy (est.)':fechaCorta(t.datos.llegada)}${t.datos.llegada&&t.datos.llegada<h.fecha?fechaCorta(t.datos.llegada):''}</b></div>`;
       return `${porRecibir.slice(0,2).map(orden).join('')}
         ${envios.length>2||envios.length>porRecibir.length?`<details class="hm-fila"><summary>${envios.length} pedidos por recibir</summary>${envios.map(orden).join('')}</details>`:!envios.length?'<small>Sin despachos pendientes registrados.</small>':''}
         ${linea('Total pedido en '+tituloMes(mes+'-01').split(' ')[0],M.suma(esteMes,t=>t.pedido))}
@@ -4843,7 +4873,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       ${a.aplicado?linea('Pagos ya registrados y en tránsito',a.aplicado):''}
       ${linea('Facturas aún por pagar',a.facturas)}${linea('Pedidos sin facturar',a.pedidos)}
       ${a.revisar?alerta('Puede haber facturas correspondientes a pedidos abiertos. Importe provisional. Vincula las entregas o marca las facturas independientes en Editar.'):''}
-      <small>Por fecha prevista de pago. El margen mide el tope mensual, no la caja libre. Excluye préstamos y gastos.${libro.libre?' Quedan '+dinero(libro.libre)+' de facturas sin fecha de pago.':''}</small>
+      <small>Este tope agrupa pagos por mes, aunque hayas pedido antes. Para saber cuánto puedes comprar, revisa también caja, préstamos y gastos.${libro.libre?' Quedan '+dinero(libro.libre)+' de facturas sin fecha de pago.':''}</small>
       ${compacto?'':`<details><summary>Qué se paga en ${titulo(mes)}</summary>
        ${[...a.desglose].map(([nombre,n])=>linea(esc(nombre),n)).join('')}
        ${pendientes.filter(t=>enMes(t)&&t.estimado).map(t=>linea(esc(t.datos.marca)+' · pedido',t.estimado)).join('')}
@@ -4853,19 +4883,20 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     const fila=t=>{
       const d=t.datos,idx=libro.items.indexOf(t);
       const accion=(a,txt,i=-1)=>`<button type="button" data-pc="${a}" data-idx="${idx}" data-n="${i}">${txt}</button>`;
-      const notas=t.cotiza?'Cotización · fuera del tope':t.cerrado?'Cerrado · sin más despachos':
+      const notas=t.cotiza?'Cotización · fuera del tope':t.cerrado?'Cerrado · '+(t.faltan?t.faltan+' sin despachar · ':'')+'0 por recibir':
         t.faltan?'Faltan '+t.faltan+' uds.':'Entrega completa';
-      return `<article class="pc-ficha" data-ficha="${idx}"><div class="pc-fila"><div><h3>${esc(d.marca)}</h3><small>${esc(t.proveedor)} · pedido del ${fechaCorta(d.fecha)}</small></div>
+      return `<article class="pc-ficha" data-ficha="${idx}"><div class="pc-fila"><div><h3>${esc(d.marca)}</h3><small>${d.marca!==t.proveedor?esc(t.proveedor)+' · ':''}Pedido del ${fechaCorta(d.fecha)}</small></div>
        <div><b>${dinero(t.pedido)}</b><small>${t.unidades} uds. pedidas</small></div></div>
        ${d.negociando?'<small>Precio por negociar · se estima con la lista</small>':''}
        <p>${t.recibidas} recibidas · ${notas}${t.sobran?' · '+t.sobran+' adicionales':''}</p>
-       ${t.activo?`<p>Entrega ${fechaCorta(d.llegada)} · pago ${fechaCorta(d.pago)} · <b>${dinero(t.estimado)}</b> por facturar</p>`:''}
+       ${t.activo?`<p>${!t.cerrado&&t.faltan&&d.llegada?'Entrega estimada '+fechaCorta(d.llegada)+' · ':''}Pago previsto ${fechaCorta(d.pago)} · <b>${dinero(t.estimado)}</b> por facturar</p>`:''}
        ${t.pendienteDoc?'<p class="lq-warn">Mercancía recibida sin factura vinculada.</p>':''}
-       ${t.cubierto?'<small>Factura por el pedido completo. Se controla la entrega de las unidades restantes.</small>':''}
+       ${t.cerrado&&t.faltan?'<small>Se cerró el faltante. Si te facturaron esas unidades, revisa el reclamo o la nota de crédito.</small>':t.cubierto&&t.faltan?'<small>Factura por el pedido completo. Se controla la entrega de las unidades restantes.</small>':''}
        ${t.posibles.length?'<small class="lq-warn">Revisa facturas en Recibir o Editar.</small>':''}
        <div class="lp-flex pc-tools">
         ${!t.cotiza&&!t.cerrado?accion('recibir',t.faltan?'Recibir':'Otra entrega'):''}
         ${t.pendienteDoc?accion('recibir','Vincular factura',d.entregas.findIndex(e=>!libro.docs.has(e.factura))):''}
+        ${!t.cerrado&&t.recibidas&&t.faltan?accion('finalizar','No llegará más'):''}
         ${accion('editar',t.cotiza?'Confirmar o editar':'Editar')}
        </div>
        <details><summary>Ver productos y entregas</summary>
@@ -4874,7 +4905,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
        ${d.entregas.map((e,j)=>{
          const f=libro.docs.get(e.factura);
          return `<div class="pc-producto"><b>${fechaCorta(e.dia)} · ${f?'Factura '+esc(f[2]||'sin número')+(e.compartida?' · compartida':' · '+dinero(f[5]))+' · '+esc(f[0].slice(-6)):'Sin vincular'}</b>
-           ${e.cant.map((u,i)=>u?`<span>${u} × ${esc(t.lineas[i].modelo)}</span>`:'').join('')}
+           ${e.cant.map((u,i)=>u?`<span>${u} × ${esc(t.lineas[i].modelo)}</span>${e.precios?.[i]?`<small>Factura ${dinero(e.precios[i])} c/u · ${diferenciaPedido(t.lineas[i],e.precios[i],u)}</small>`:''}`:'').join('')}
            ${e.extras.map(l=>`<span>${l.uds} × ${esc(l.modelo)} · adicional</span>`).join('')}
            ${t.ingresos?.includes(j)?'<small>Entrada ya registrada en Inventario</small>':accion('recibir','Revisar entrega',j)}</div>`
        }).join('')}
@@ -4883,9 +4914,9 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
        <small>Registro ${esc(t.id.slice(-6))} · versión ${t.version}</small>
        </details></article>`;
     };
-    const orden=pendientes.slice().sort((a,b)=>a.datos.llegada.localeCompare(b.datos.llegada));
+    const orden=pendientes.slice().sort(ordenarEntregasLQ);
     return `<div class="pc-wrap">
-      <div class="lp-flex lp-sub"><h2>Pedidos</h2><button type="button" id="pc-repartir">Recibir factura</button><button type="button" class="pc-principal" data-pc="nuevo">Nuevo pedido</button></div>
+      <div class="lp-flex lp-sub"><h2>Pedidos</h2><button type="button" id="pc-repartir">Vincular factura existente</button><button type="button" class="pc-principal" data-pc="nuevo">Nuevo pedido</button></div>
       ${libro.items.some(t=>t.datos.entregas.some((e,i)=>e.factura&&!t.ingresos?.includes(i)))?'<a class="ym-ir" href="/Inventario_Yumana_App.html?v=20261227recepcion#recepciones">Revisar entradas en Inventario →</a>':''}
       ${portada}
       ${libro.alertas.map(t=>alerta(esc(t))).join('')}
@@ -4894,6 +4925,11 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       ${otros.length?`<details><summary>Cotizaciones, completos y cerrados · ${otros.length}</summary><div class="pc-lista">${otros.map(fila).join('')}</div></details>`:''}
       <dialog id="pc-dialogo"></dialog>
     </div>`;
+  }
+  function diferenciaPedido(l,precio,q){
+    const lista=l.precioLista||l.precio,dif=precio-lista;
+    if(!dif)return 'Coincide con '+(l.precioLista?'la lista':'el pedido');
+    return (dif<0?'Bajó ':'Subió ')+dinero(Math.abs(dif))+' c/u · '+dinero(Math.abs(dif)*q)+(dif<0?' menos':' más')+' por '+q+' uds.';
   }
   function iniciarPedidos(x){
     const dialog=c.querySelector('#pc-dialogo');
@@ -4925,62 +4961,146 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         <button type="button" class="pc-quitar" aria-label="Quitar producto">Quitar</button></div>`;
     }
     const copiar=v=>JSON.parse(JSON.stringify(v));
+    function precioLeido(l,fuente){
+      const cod=normal(l.modelo);
+      if(cod.length<3)return null;
+      const opciones=fuente.filter(v=>normal(v.modelo)===cod);
+      if(!opciones.length||opciones.some(v=>!v.uds||!Number.isSafeInteger(v.precio)||v.precio<=0||v.precio>999999999||v.precio!==opciones[0].precio))return null;
+      return opciones[0].precio;
+    }
+    function campoPrecio(l,k){
+      return `<div class="pc-precio-real" id="pc-costo-${k}" hidden>
+        <label><span>Factura USD c/u<small>${l.precioLista?'Lista':'Pedido'} ${dinero(l.precioLista||l.precio)} c/u</small></span>
+        <input id="pc-unit-${k}" aria-label="Precio facturado de ${esc(l.modelo)}" inputmode="decimal" maxlength="12" placeholder="Sin leer"></label>
+        <output></output></div>`;
+    }
+    function ponerPrecio(k,precio){
+      el('unit-'+k).value=precio?(precio/100).toFixed(2).replace('.',','):'';
+    }
+    function compararPrecio(l,k,q,factura){
+      const box=el('costo-'+k),out=box.querySelector('output');
+      box.hidden=!factura||!(q>0);out.textContent='';
+      if(box.hidden)return;
+      const v=el('unit-'+k).value.trim();
+      if(!v){out.textContent='Puedes completar el precio si aparece en la factura.';return}
+      try{
+        const precio=importe(v);
+        if(precio<1||precio>999999999||precio*q>99999999999)throw Error();
+        out.textContent=diferenciaPedido(l,precio,q);
+      }catch{out.textContent='Revisa el precio unitario.'}
+    }
+    function importesFactura(cant,prefijo){
+      const precios=cant.map((q,j)=>{
+        const v=el('unit-'+prefijo+j).value.trim();
+        if(!v||!q)return null;
+        const precio=importe(v);
+        if(precio<1||precio>999999999||precio*q>99999999999)throw Error('Revisa el precio por unidad de la factura.');
+        return precio;
+      });
+      return precios.some(Boolean)?{precios}:{};
+    }
     function abrir(t,recibir=false,pos=-1,documento=''){
       const nuevo=!t, id=t?.id||uuid(),version=t?.version||0;
-      const d=t?copiar(t.datos):{fecha:p.fecha,llegada:'',pago:'',marca:'',proveedor:'',estado:'pedido',lineas:[],entregas:[],nota:''};
+      const d=t?copiar(t.datos):{fecha:p.fecha,llegada:null,pago:'',marca:'',proveedor:'',estado:'pedido',lineas:[],entregas:[],nota:''};
       const entrega=d.entregas[pos], corregir=!!entrega, lock=d.entregas.length>0;
       const fac=libro.docs.get(documento||entrega?.factura),lineas=recibir?entrega?.extras||[]:d.lineas;
       const faltas=d.lineas.map((l,i)=>Math.max(0,l.uds-M.suma(d.entregas.filter((_,j)=>j!==pos),e=>e.cant[i])));
       const campoDia=(k,txt,s,min='2000-01-01',max='2100-12-31')=>`<label>${txt}<input type="date" required id="pc-${k}" value="${esc(s)}" min="${min}" max="${max}"></label>`;
       const camposLineas=`<div id="pc-lineas">${lineas.map(productos).join('')||(!recibir?productos({}):'')}</div>
         <div class="lp-flex"><button type="button" id="pc-agregar">${recibir?'Añadir otro modelo recibido':'Añadir producto'}</button></div>`;
-      const pegado=`<details class="ym-import"><summary>Leer foto, PDF o Excel</summary>
-  <label>Una o varias listas de precios, o pedido con cantidades<input type="file" multiple id="pc-archivo" accept="image/*,.xlsx,.csv,.tsv,.txt,.pdf"></label>
-  <small>Se lee aquí mismo. En Excel se toma la primera hoja visible.</small>
-  <div id="pc-resultado" role="status"></div>
-  <div hidden id="pc-cruce">
-    <label>Si el pedido va aparte, escribe las cantidades o adjunta la captura
-    <textarea id="pc-seleccion" rows="3" placeholder="60 TVX100&#10;40 TVX200"></textarea></label>
-    <input type="file" id="pc-foto-cant" accept="image/*,.xlsx,.pdf,.txt">
-    <button type="button" id="pc-cruzar">Cruzar con la lista</button>
-  </div>
-  <details><summary>Texto detectado</summary><pre id="pc-extraido"></pre></details>
-</details>
-<details><summary>Pegar lista de productos</summary><small>Una fila por producto. También puedes pegar tres columnas de Excel.</small>
-        <textarea id="pc-pegar" rows="3" placeholder="Modelo A; 100; 25,50&#10;Modelo B; 30; 12"></textarea>
-        <button id="pc-importar" type="button">Añadir filas</button></details>`;
+      const guiado=!recibir&&!lock;
+      const campoEstado=`<label>Estado<select id="pc-estado">${opciones([['pedido','Pedido confirmado'],...(!lock?[['cotizacion','Solo cotización']]:[]),...(!nuevo?[['cerrado','Cerrar sin más despachos']]:[])],d.estado)}</select></label>`;
+      const pegado=`
+        <section data-etapa="2" hidden>
+          <label class="pc-archivo">Lista de precios o pedido con precios
+            <span class="pc-elegir">Elegir archivos</span><input type="file" multiple id="pc-archivo" accept="image/*,.xlsx,.csv,.tsv,.txt,.pdf">
+            <small>Una o varias fotos, PDF o archivos de Excel. En Excel se lee la primera hoja visible.</small>
+          </label>
+          <div class="pc-o">o pega los productos con precio</div>
+          <textarea id="pc-pegar" rows="3" aria-label="Productos con precio" placeholder="Modelo A; 100; 25,50&#10;Modelo B; 30; 12"></textarea>
+          <div class="lp-flex"><button type="button" id="pc-importar">Usar lista pegada</button><button type="button" id="pc-manual">Escribir a mano</button></div>
+          <pre hidden id="pc-extraido"></pre>
+        </section>
+        <section data-etapa="3" hidden><div id="pc-cruce">
+          <label class="pc-archivo">Captura o archivo del pedido
+           <span class="pc-elegir">Elegir captura o archivo</span><input type="file" id="pc-foto-cant" accept="image/*,.xlsx,.pdf,.txt">
+           <small>Usa solo la parte del mensaje con los productos y las cantidades.</small>
+          </label>
+          <div class="pc-o">o pega el pedido de WhatsApp</div>
+          <textarea id="pc-seleccion" rows="4" aria-label="Cantidades y modelos" placeholder="60 TVX100&#10;40 TVX200"></textarea>
+        </div></section>
+        `;
       const facturas=b.facturas.filter(f=>f[1]===d.proveedor&&(entrega?.factura===f[0]||!libro.asignadas.has(f[0])||libro.asignadas.get(f[0])===id));
       const independientes=t?facturas.filter(f=>f[3]>=d.fecha&&!libro.asignadas.has(f[0])):[];
-      const campos=recibir?`<p>${esc(t.proveedor)} · ${esc(d.marca)} · pedido del ${fechaCorta(d.fecha)}</p>
+      const campos=recibir?`<p>${esc(t.proveedor)}${d.marca!==t.proveedor?' · '+esc(d.marca):''} · pedido del ${fechaCorta(d.fecha)}</p>
         <label>Factura del mismo proveedor<select id="pc-factura"><option value="">Aún sin factura</option>
         ${facturas.map(f=>`<option value="${esc(f[0])}" ${fac===f?'selected':''}>${ficha(f)}</option>`).join('')}</select></label>
         <div id="pc-documento"></div>
         ${campoDia('dia','Recibido el',entrega?.dia||((fac?.[3]&&fac[3]>=d.fecha&&fac[3]<=p.fecha)?fac[3]:p.fecha),d.fecha,p.fecha)}
         <div class="lp-flex"><h3>¿Cuánto llegó?</h3><button type="button" id="pc-todo">Llegó lo pendiente</button></div>
         ${d.lineas.map((l,i)=>`<label class="pc-rec"><span>${esc(l.modelo)}<small>Pedido ${l.uds} · faltaban ${faltas[i]}</small></span>
-            <input inputmode="numeric" class="pc-cant" placeholder="0" value="${entrega?entrega.cant[i]:''}" aria-label="Recibido de ${esc(l.modelo)}"></label>`).join('')}
+            <input inputmode="numeric" class="pc-cant" placeholder="0" value="${entrega?entrega.cant[i]:''}" aria-label="Recibido de ${esc(l.modelo)}"></label>${campoPrecio(l,i)}`).join('')}
         ${camposLineas}
         <label class="pc-check" id="pc-cobertura"><input type="checkbox" id="pc-cubre" ${entrega?.cubre?'checked':''}>La factura cubre todo el pedido, incluso lo que falta por llegar</label>
-        <label class="pc-check"><input type="checkbox" id="pc-final" ${d.estado==='cerrado'?'checked':''}>Ya no enviarán lo que falta</label>`:
-       `<div class="pc-grid">${lock?`<div><b>${esc(t.proveedor)}</b> · ${esc(d.marca)}<small>Pedido del ${fechaCorta(d.fecha)}</small></div>`:
+        <label class="pc-check"><input type="checkbox" id="pc-final" ${d.estado==='cerrado'?'checked':''}>No llegará más · cerrar el resto de este pedido</label>`:
+       `<div class="pc-grid">${lock?`<div><b>${esc(t.proveedor)}</b><small>Pedido del ${fechaCorta(d.fecha)}</small></div>`:
        `<label>Proveedor<select id="pc-prov" required><option value="">Elegir proveedor</option>${opciones(b.proveedores,d.proveedor)}</select></label>
-        <label>Marca<input id="pc-marca" maxlength="100" required value="${esc(d.marca)}"></label>
         ${campoDia('fecha','Pedido el',d.fecha,'2000-01-01',p.fecha)}`}
-        ${campoDia('llegada','Entrega estimada',d.llegada)}
-        ${campoDia('pago','Pago previsto',d.pago)}
-        <label>Estado<select id="pc-estado">${opciones([['pedido','Pedido confirmado'],...(!lock?[['cotizacion','Solo cotización']]:[]),...(!nuevo?[['cerrado','Cerrar sin más despachos']]:[])],d.estado)}</select></label></div>
-        <label class="pc-check"><input type="checkbox" id="pc-negociar" ${d.negociando?'checked':''}>Precio por negociar · calcular con la lista mientras tanto</label>
-        <div class="pc-plazos"><small>Pago desde la entrega</small>${[0,15,20,30,45,60].map(n=>`<button type="button" data-plazo="${n}">${n?n+' días':'Contado'}</button>`).join('')}</div>
-        ${lock?'<small>Se mantienen los productos originales. Para cambiar lo recibido usa Revisar entrega.</small>':pegado+camposLineas}
+        ${campoDia('pago','Pago estimado',d.pago)}
+        ${lock?campoEstado:''}</div>
+        <div class="pc-plazos"><small>Plazo de pago</small>${[0,15,20,30,45,60].map(n=>`<button type="button" data-plazo="${n}">${n?n+' días':'Contado'}</button>`).join('')}</div>
+        <small>El plazo se estima desde el pedido. Al vincular la factura se usa su fecha de pago.</small>
+        ${lock?'<small>Se mantienen los productos originales. Para cambiar lo recibido usa Revisar entrega.</small>':`</section>${pegado}<section data-etapa="4" hidden>
+        <small>Confirma cantidades y precios. Al recibir podrás comparar los precios de la factura.</small>${camposLineas}`}
         ${independientes.length?`<details><summary>Facturas de otras compras</summary><p>Marca solo las que no corresponden a este pedido. Sus saldos se mantienen en el calendario.</p>
           ${independientes.map((f,i)=>`<label class="pc-check"><input type="checkbox" data-indep="${i}" ${d.omitir?.includes(f[0])?'checked':''}>${ficha(f)}</label>`).join('')}</details>`:''}
+        ${guiado?campoEstado:''}
         <label>Nota o referencia<input id="pc-nota" maxlength="800" value="${esc(d.nota)}" placeholder="Opcional"></label>`;
       mostrar(recibir?(corregir?'Revisar entrega':'Recibir pedido'):nuevo?'Nuevo pedido':'Editar pedido',
-        `<form id="pc-form">${campos}<div id="pc-previa" role="status"></div><div id="pc-error" class="lq-warn" role="alert"></div>
-          <div class="lp-flex">${corregir?'<button type="button" id="pc-revertir">Quitar esta entrega</button>':''}
+        `<form id="pc-form">${guiado?' <div id="pc-indicador" role="status"></div><div id="pc-resultado" role="status"></div><section data-etapa="1">':''}${campos}<div id="pc-previa" role="status"></div>${guiado?'</section>':''}<div id="pc-error" class="lq-warn" role="alert"></div>
+          <div class="lp-flex pc-opciones">
+          ${guiado?'<button type="button" id="pc-volver">Volver</button><button class="pc-principal" type="button" id="pc-siguiente">Siguiente</button><button class="pc-principal" type="button" id="pc-cruzar" hidden>Cruzar con la lista</button>':''}
+          ${corregir?'<button type="button" id="pc-revertir">Quitar esta entrega</button>':''}
           <button class="pc-principal" type="submit" id="pc-guardar">${recibir?'Guardar entrega':'Guardar pedido'}</button></div>
-          <small>Solo cambia Pedidos. Las facturas, pagos y existencias se registran por separado.</small></form>`);
-      let plazo=null,solicitud,ultimoEnvio;
+          ${guiado?'':'<small>La recepción no cambia la deuda. Confirma las existencias en Inventario.</small>'}</form>`);
+      let plazo=null,solicitud,ultimoEnvio,etapa=0,irPaso;
+      if(guiado){
+        const pasos=['Datos del pedido','Lista de precios','Tu pedido','Revisar y guardar'];
+        const anteriores=[];
+        irPaso=(n,volver=false)=>{
+          if(!volver&&etapa&&etapa!==n)anteriores.push(etapa);
+          etapa=n;
+          lista('[data-etapa]').forEach(panel=>panel.hidden=+panel.dataset.etapa!==n);
+          el('indicador').innerHTML=`<div class="pc-barras" aria-hidden="true">${pasos.map((_,i)=>'<i class="'+(i<n?'hecho':'')+'"></i>').join('')}</div><span>Paso ${n} de 4</span><h3>${pasos[n-1]}</h3>`;
+          el('volver').hidden=!anteriores.length;
+          el('siguiente').hidden=n>=3||n===2&&el('cruce').hidden;
+          el('siguiente').textContent=n===1?'Siguiente':'Continuar con la lista';
+          el('guardar').hidden=n!==4;
+          el('cruzar').hidden=n!==3;
+          el('resultado').hidden=n===1;
+          el('error').textContent='';
+          if(dialog.contains(document.activeElement))document.activeElement.blur();
+          dialog.scrollTop=0;
+        };
+        el('cruce').hidden=true;
+        el('siguiente').onclick=()=>{
+          if(etapa===1){
+            for(const inp of lista('[data-etapa="1"] input, [data-etapa="1"] select'))if(!inp.reportValidity())return;
+            if(el('pago').value<el('fecha').value&&(nuevo||el('pago').value!==d.pago||el('fecha').value!==d.fecha)){el('error').textContent='El pago estimado debe ser igual o posterior al pedido.';return}
+            irPaso(nuevo||el('prov').value!==d.proveedor?2:4);
+          }else if(etapa===2&&!el('cruce').hidden)irPaso(3);
+        };
+        el('volver').onclick=()=>{if(anteriores.length)irPaso(anteriores.pop(),true)};
+        el('manual').onclick=()=>{
+          if(el('pegar').value.trim()&&!confirm('¿Descartar el texto pegado y escribir a mano?'))return;
+          el('pegar').value='';el('resultado').textContent='';irPaso(4)
+        };
+        if(!nuevo){
+          const cambiar=document.createElement('button');cambiar.type='button';cambiar.textContent='Usar otra lista';cambiar.onclick=()=>irPaso(2);
+          el('agregar').after(cambiar);
+        }
+        irPaso(1);
+      }
       const numero=(s,permitirCero=false)=>{
         if(permitirCero&&s.trim()==='')return 0;
         if(!/^\d{1,6}$/.test(s.trim())||(!permitirCero&&!Number(s)))throw Error('Usa cantidades enteras. Deja en blanco lo que no llegó.');
@@ -4995,7 +5115,6 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           const precio=importe(v),uds=numero(q);
           if(precio<1||precio>999999999||precio*uds>99999999999)throw Error('Revisa el precio por unidad.');
           const datos=div.dataset;
-          if(!recibir&&el('negociar').checked&&datos.codigo===modelo&&+datos.tarifa>0&&precio!==+datos.tarifa)throw Error('Desmarca Precio por negociar para usar el precio acordado.');
           const origen=datos.codigo===modelo&&+datos.tarifa>0?{precioLista:+datos.tarifa,alias:datos.alias||'',fuente:datos.fuente||''}:{};
           return {modelo,uds,precio,...origen};
         });
@@ -5004,7 +5123,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           else{
             const cant=lista('.pc-cant').map(e=>numero(e.value,true));
             if(!cant.some(Boolean)&&!filas.length)throw Error('Indica qué llegó o toca Llegó lo pendiente.');
-            const e={dia:val('dia'),factura:val('factura'),compartida:!!entrega?.compartida&&entrega.factura===val('factura'),cant,extras:filas,cubre:!!val('factura')&&el('cubre').checked};
+            const e={dia:val('dia'),factura:val('factura'),...(val('factura')?importesFactura(cant,''):{}),compartida:!!entrega?.compartida&&entrega.factura===val('factura'),cant,extras:filas,cubre:!!val('factura')&&el('cubre').checked};
             if(corregir)y.entregas[pos]=e;else y.entregas.push(e);
           }
           y.estado=!revertir&&el('final').checked?'cerrado':'pedido';
@@ -5012,19 +5131,19 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(!lock){
             if(!filas.length)throw Error('Agrega al menos un producto.');
             if(new Set(filas.map(l=>l.modelo.toLowerCase())).size!==filas.length)throw Error('Hay un modelo repetido. Agrupa las unidades.');
-            Object.assign(y,{proveedor:val('prov'),marca:val('marca'),fecha:val('fecha'),lineas:filas});
+            Object.assign(y,{proveedor:val('prov'),marca:!nuevo&&val('prov')===d.proveedor?d.marca:String(new Map(b.proveedores).get(val('prov'))||'').trim().slice(0,100),fecha:val('fecha'),lineas:filas});
           }
-          if(independientes.length)y.omitir=lista('[data-indep]:checked').map(a=>independientes[Number(a.dataset.indep)][0]);
-          Object.assign(y,{negociando:el('negociar').checked,llegada:val('llegada'),pago:val('pago'),estado:val('estado'),nota:val('nota')});
-          if(!y.proveedor||!y.marca||!y.fecha||!y.llegada||!y.pago)throw Error('Elige proveedor, marca y fechas para calcular el compromiso.');
-          if(y.llegada<y.fecha)throw Error('La entrega no puede ser anterior al pedido.');
+          if(y.proveedor!==d.proveedor)y.omitir=[];else if(independientes.length)y.omitir=lista('[data-indep]:checked').map(a=>independientes[Number(a.dataset.indep)][0]);
+          Object.assign(y,{negociando:!!d.negociando,llegada:d.llegada||null,pago:val('pago'),estado:val('estado'),nota:val('nota')});
+          if(!y.proveedor||!y.marca||!y.fecha||!y.pago)throw Error('Elige proveedor, fecha de pedido y pago previsto.');
+          if(y.llegada&&(y.llegada<y.fecha||y.proveedor!==d.proveedor))y.llegada=null;
         }
         return y;
       }
       function calcular(y){
         const libroNuevo=libroPedidosLQ(r,x,[{id,datos:y},...b.lista.filter(t=>t.id!==id)]);
         const u=libroNuevo.items[0],m=libroNuevo.meses.get(u.pago.slice(0,7));
-        const duplicados=libro.items.filter(a=>a.id!==id&&a.activo&&a.datos.proveedor===y.proveedor&&
+        const duplicados=libro.items.filter(a=>a.id!==id&&a.activo&&!a.cerrado&&a.datos.proveedor===y.proveedor&&
           a.lineas.some(l=>l.falta&&y.lineas.some(q=>normal(l.modelo)===normal(q.modelo))));
         return {u,m,duplicados};
       }
@@ -5032,6 +5151,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         let aviso='';
         if(recibir){
           const f=libro.docs.get(el('factura').value);
+          lista('.pc-cant').forEach((a,i)=>compararPrecio(d.lineas[i],i,+a.value,f));
           el('cobertura').hidden=!f;
           el('documento').innerHTML=f?`<small>${ficha(f)}</small>`:'';
         }
@@ -5042,8 +5162,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(referencia!==u.pedido)aviso+=linea('A precio de lista',referencia)+linea(referencia>u.pedido?'Ahorro negociado':'Sobreprecio',Math.abs(referencia-u.pedido));
           if(recibir){
             const entrega=y.entregas[corregir?pos:y.entregas.length-1],f=libro.docs.get(entrega.factura);
-            const valor=entrega.cant.reduce((s,n,i)=>s+n*y.lineas[i].precio,0)+M.suma(entrega.extras,l=>l.uds*l.precio);
-            aviso+=linea('Esta entrega a precio estimado',valor)+`<p>${u.recibidas} de ${u.unidades} recibidas · ${u.faltan} ${u.cerrado?'sin despachar':'pendientes'} · ${u.sobran} adicionales</p>`;
+            const valor=entrega.cant.reduce((s,n,i)=>s+n*(entrega.precios?.[i]||y.lineas[i].precio),0)+M.suma(entrega.extras,l=>l.uds*l.precio);
+            aviso+=linea(entrega.cant.some((u,j)=>u&&!entrega.precios?.[j])?'Esta entrega · incluye estimados':'Valor de la entrega',valor)+`<p>${u.recibidas} de ${u.unidades} recibidas · ${u.faltan} ${u.cerrado?'sin despachar':'pendientes'} · ${u.sobran} adicionales</p>`;
             if(f&&valor!==f[5])aviso+=alerta('La factura difiere de esta entrega en '+dinero(Math.abs(valor-f[5]))+'. Revisa cantidades, precio y cobertura.');
           }
           if(u.cotiza)aviso+='<p>Cotización sin compromiso.</p>';
@@ -5064,7 +5184,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           const enlace=el('archivo'),info=el('resultado'),txt=el('seleccion');
           let tarifas=[],paso=0,ocupadoArchivo=false;
           const filasDetectadas=filas=>{
-            if(!filas.length){info.textContent='Sin productos claros. Revisa el texto o pega tres columnas.';return}
+            if(!filas.length){info.textContent='Revisa el texto del pedido o vuelve para ingresar los productos a mano.';return}
             const box=el('lineas');
             const ocupadas=lista('.pc-linea').some(l=>[...l.querySelectorAll('input')].some(i=>i.value.trim()));
             if(ocupadas&&!confirm('¿Sustituir las filas de este borrador por las seleccionadas?'))return;
@@ -5095,7 +5215,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
                 const ok=document.createElement('input');ok.type='checkbox';ok.required=true;lab.append(ok,document.createTextNode('Confirmo el modelo y la cantidad de esta coincidencia aproximada'));opciones.appendChild(lab);
               }
             });
-            cambio()
+            cambio();irPaso(4)
           };
           function cruzar(tx,alterno){
             const filas=lectorYM.pedido(tx,tarifas);
@@ -5118,9 +5238,14 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
             filasDetectadas(filas)
           }
           async function cargar(files,soloCant){
-            if(!files.length||ocupadoArchivo)return;ocupadoArchivo=true;
+            if(!files.length||ocupadoArchivo)return;
+            if(!soloCant&&el('pegar').value.trim()){
+              if(!confirm('¿Descartar el texto pegado y usar los archivos?')){enlace.value='';return}
+              el('pegar').value='';
+            }
+            ocupadoArchivo=true;
             const actual=++paso,mostrar=s=>{if(actual===paso&&info.isConnected)info.textContent=s};
-            el('foto-cant').disabled=enlace.disabled=el('guardar').disabled=true;
+            for(const k of ['foto-cant','archivo','guardar','cruzar','volver','siguiente','importar','manual'])el(k).disabled=true;
             try{
               if(soloCant){
                 const v=await lectorYM.leer(files[0],mostrar,true);
@@ -5138,49 +5263,66 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
                 if(v.ambiguas||v.alerta)notas.push('Hay varias tarifas o una moneda dudosa. Confirma el precio en dólares.');
                 if(v.nota)notas.push(v.nota);
               }
-              el('cruce').hidden=false;
+              el('cruce').hidden=!tarifas.length;
               const conCantidad=tarifas.filter(x=>x.uds);
               if(conCantidad.length&&files.length===1)filasDetectadas(conCantidad);
-              else mostrar(tarifas.length+' referencias en '+files.length+' archivo(s). Adjunta la captura o pega tu pedido.');
+              else if(tarifas.length){mostrar(tarifas.length+' referencias en la lista.');irPaso(3)}
+              else mostrar('No encontré precios. Prueba otro archivo o escribe los productos a mano.');
               info.textContent+=' '+notas.join(' ');
             }catch{mostrar('No pude interpretar el archivo. Prueba una foto clara o pega tres columnas.')}
-            finally{ocupadoArchivo=false;if(info.isConnected)el('foto-cant').disabled=enlace.disabled=el('guardar').disabled=false}
+            finally{ocupadoArchivo=false;if(info.isConnected){for(const k of ['foto-cant','archivo','guardar','cruzar','volver','siguiente','importar','manual'])el(k).disabled=false;
+              enlace.value=el('foto-cant').value='';el('siguiente').hidden=etapa>=3||etapa===2&&el('cruce').hidden}}
           }
           enlace.onchange=()=>cargar(Array.from(enlace.files),false);
           el('foto-cant').onchange=()=>cargar(Array.from(el('foto-cant').files),true);
           el('cruzar').onclick=()=>cruzar(txt.value);
         }
 
-        function ajustar(){if(plazo!==null&&el('llegada').value)el('pago').value=M.iso(M.dia(el('llegada').value)+plazo)}
+        function ajustar(){
+          const fechaPedido=lock?d.fecha:el('fecha').value;
+          lista('[data-plazo]').forEach(bt=>bt.setAttribute('aria-pressed',String(+bt.dataset.plazo===plazo)));
+          if(plazo!==null&&fechaPedido)el('pago').value=M.iso(M.dia(fechaPedido)+plazo);
+        }
         lista('[data-plazo]').forEach(bt=>bt.onclick=()=>{plazo=Number(bt.dataset.plazo);ajustar();cambio()});
-        el('pago').oninput=()=>{plazo=null};
-        el('llegada').oninput=ajustar;
+        el('pago').oninput=()=>{plazo=null;ajustar()};
+        if(!lock)el('fecha').oninput=ajustar;
         if(!lock){
-          let sugerida='';
-          el('prov').onchange=()=>{
-            const previa=el('marca').value.trim();
-            sugerida=new Map(b.proveedores).get(el('prov').value)||'';
-            if(!previa||previa===el('marca').dataset.auto)el('marca').value=sugerida;
-            el('marca').dataset.auto=sugerida;cambio();
-          };
           el('importar').onclick=()=>{
             try{
               const filas=leerLineasPedidoLQ(el('pegar').value);
               if(!filas.length)throw Error('Pega la lista primero.');
               lista('.pc-linea').filter(l=>[...l.querySelectorAll('input')].every(i=>!i.value.trim())).forEach(l=>l.remove());
               el('lineas').insertAdjacentHTML('beforeend',filas.map(productos).join(''));
-              el('pegar').value='';el('pegar').closest('details').open=false;cambio();
+              el('pegar').value='';el('resultado').textContent='';cambio();irPaso(4);
             }catch(e){error(e.message);el('error').scrollIntoView({block:'nearest'})}
           };
         }
       }else{
         el('todo').onclick=()=>{lista('.pc-cant').forEach((inp,i)=>inp.value=faltas[i]);cambio()};
-        el('factura').onchange=()=>{el('cubre').checked=false;cambio()};
+        function preciosDeFactura(){
+          const k=el('factura').value;
+          d.lineas.forEach((l,i)=>ponerPrecio(i,(entrega?.factura===k&&entrega?.precios?.[i])||precioLeido(l,lecturasRecientes.get(k)||[])));
+        }
+        preciosDeFactura();
+        el('factura').onchange=()=>{el('cubre').checked=false;preciosDeFactura();cambio()};
       }
       if(el('agregar'))el('agregar').onclick=()=>{
         el('lineas').insertAdjacentHTML('beforeend',productos({}));lista('.pc-modelo').at(-1).focus();cambio();
       };
       form.onclick=e=>{if(e.target.matches('.pc-quitar')){e.target.closest('.pc-linea').remove();cambio()}};
+      if(guiado){
+        let previo=el('prov').value;
+        el('prov').onchange=()=>{
+          if(previo&&previo!==el('prov').value){
+            if((!el('cruce').hidden||lista('.pc-linea input').some(n=>n.value)||el('pegar').value||el('seleccion').value)&&!confirm('¿Cambiar de proveedor y quitar los productos y archivos de este borrador?')){
+              el('prov').value=previo;return;
+            }
+            el('lineas').innerHTML=productos({});el('pegar').value=el('seleccion').value='';
+            el('resultado').textContent='';el('cruce').hidden=true;el('extraido').textContent='';
+          }
+          previo=el('prov').value;
+        };
+      }
       form.oninput=cambio;
       form.onchange=cambio;
       previa();
@@ -5189,7 +5331,10 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         if(!recibir&&!lock&&el('lineas').querySelectorAll('.pc-linea').length===0){error('Añade los productos primero.');return}
         let y;
         try{
-          if(!recibir&&el('pegar')?.value.trim())throw Error('Pulsa Añadir filas para incluir la lista pegada.');
+          if(guiado&&el('pegar').value.trim()){
+            irPaso(2);
+            throw Error('Usa la lista pegada o borra el texto para continuar.');
+          }
           y=leer(revertir);
           const {u,m,duplicados}=calcular(y);
           const alertas=[];
@@ -5197,9 +5342,9 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(y.estado==='pedido'&&!recibir&&duplicados.length)alertas.push('Tienes unidades pendientes de este modelo en otro pedido.');
           if(m?.margen<0&&u.estimado&&!recibir)alertas.push('Superas el tope de '+tituloMes(m.mes+'-01')+' en '+dinero(-m.margen)+'.');
           if(recibir&&!revertir&&u.sobran)alertas.push('Hay '+u.sobran+' unidades adicionales.');
-          if(!revertir&&u.cerrado&&u.faltan)alertas.push('Se cerrarán '+u.faltan+' unidades sin despachar.');
+          if(!revertir&&u.cerrado&&u.faltan)alertas.push(avisoCierre(u));
 
-          if(recibir&&!revertir&&el('cubre').checked&&el('factura').value)alertas.push('La factura ya incluye las unidades pendientes.');
+          if(recibir&&!revertir&&!u.cerrado&&el('cubre').checked&&el('factura').value)alertas.push('La factura ya incluye las unidades pendientes.');
           if(alertas.length&&!confirm(alertas.join(' ')+' ¿Continuar?'))return;
           const payload=JSON.stringify(y);
           if(payload!==ultimoEnvio){solicitud=uuid();ultimoEnvio=payload}
@@ -5220,12 +5365,36 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           }
         }finally{ocupado=false}
       }
-      form.onsubmit=e=>{e.preventDefault();guardarPedido(false)};
+      form.onsubmit=e=>{e.preventDefault();
+        if(guiado&&etapa!==4){if(etapa===1)el('siguiente').click();return}
+        guardarPedido(false)
+      };
       if(el('revertir'))el('revertir').onclick=()=>guardarPedido(true);
+    }
+    function avisoCierre(t){
+      return t.datos.marca+' · Pedido del '+fechaCorta(t.datos.fecha)+'. Quedarán '+t.faltan+' unidades sin despachar y ninguna por recibir. Se conservan las entregas y las facturas completas.';
+    }
+    async function cerrarResto(t,bt){
+      if(ocupado||!t||t.cerrado||t.cotiza||!t.recibidas||!t.faltan||currentUserApp!==usuario)return;
+      if(!confirm(avisoCierre(t)+' ¿Cerrar el pedido?'))return;
+      const solicitud=bt.dataset.solicitud||(bt.dataset.solicitud=uuid());
+      const datos={...t.datos,estado:'cerrado'};
+      const zona=c.querySelector('.pc-wrap');
+      try{
+        ocupado=true;bt.disabled=true;zona.inert=true;
+        const resp=await conTimeout(sb.rpc('prov_pedido_guardar',{p_id:t.id,p_version:t.version,p_solicitud:solicitud,p_datos:datos}),16000);
+        if(!bt.isConnected||usuario!==currentUserApp)return;
+        if(resp.error?.code==='42501'){ocultarLiquidez();irLista();return}
+        if(resp.error||resp.data?.id!==t.id||resp.data.solicitud!==solicitud||resp.data.version!==t.version+1)throw Error();
+        b.lista=b.lista.map(a=>a.id===t.id?{...a,version:resp.data.version,datos}:a);
+        pintar();toast('Pedido cerrado. Se conservan las entregas registradas.');
+      }catch{if(bt.isConnected)toast('Cierre sin confirmar. Actualiza y revisa el pedido antes de repetir.')}
+      finally{ocupado=false;bt.disabled=false;zona.inert=false}
     }
     listaPedidos();
     function listaPedidos(){
       c.querySelectorAll('[data-pc]').forEach(bt=>bt.onclick=()=>{
+        if(bt.dataset.pc==='finalizar')return cerrarResto(libro.items[Number(bt.dataset.idx)],bt);
         tocado=false;abrir(libro.items[Number(bt.dataset.idx)],bt.dataset.pc==='recibir',Number(bt.dataset.n));
       });
     }
@@ -5235,12 +5404,13 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       if(directa)grupos=[];
       const ids=grupos.map(t=>t.id);
       let recibo=uuid(),serie='',peticiones=[];
-      const entrada=(l,i,j)=>`<label class="ym-cantidad"><span><b>${esc(l.modelo)}</b> · faltan ${l.falta}</span><input inputmode="numeric" data-grupo="${i}" data-linea="${j}" value="0" aria-label="Recibidas de ${esc(l.modelo)}"></label>`;
+      const entrada=(l,i,j)=>`<label class="ym-cantidad"><span><b>${esc(l.modelo)}</b> · faltan ${l.falta}</span><input inputmode="numeric" data-grupo="${i}" data-linea="${j}" value="0" aria-label="Recibidas de ${esc(l.modelo)}"></label>${campoPrecio(l,i+"-"+j)}`;
       const bloque=grupos.map((t,i)=>`<article class="ym-parte"><h3>${esc(t.datos.marca)} · ${fechaCorta(t.datos.fecha)}</h3>
-       <small>Registro ${esc(t.id.slice(-6))} · Entrega prevista ${fechaCorta(t.datos.llegada)}</small>
+       <small>Registro ${esc(t.id.slice(-6))}${t.datos.llegada?' · Entrega prevista '+fechaCorta(t.datos.llegada):''}</small>
        ${t.pendienteDoc?`<label>Entrega<select id="pc-antes${i}"><option value="-1">Nueva entrega</option>${t.datos.entregas.map((e,j)=>e.factura?'':'<option value="'+j+'">Vincular a la del '+fechaCorta(e.dia)+'</option>').join('')}</select></label>`:''}
        ${t.lineas.map((l,j)=>entrada(l,i,j)).join('')}
-       <label class="pc-check"><input type="checkbox" id="pc-cubre${i}">Esta factura cubre también lo que queda por llegar de este pedido</label>
+       <label class="pc-check"><input type="checkbox" id="pc-cubre${i}">Esta factura también cobra las unidades que faltan</label>
+       <label class="pc-check" id="pc-fin-fila${i}" hidden><input type="checkbox" id="pc-fin${i}"><span id="pc-fin-texto${i}"></span></label>
       </article>`).join('');
       mostrar(directa?'Recibir sin pedido':'Distribuir la factura',`<p>${esc(new Map(b.proveedores).get(f[1]))} · ${ficha(f)}</p>
        <form id="pc-lote"><label>Recepción física<input type="date" id="pc-real" max="${p.fecha}" value="${esHoy}" required></label>
@@ -5251,9 +5421,24 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
        ${directa?'':'<small>Los modelos adicionales se guardan con el primer pedido de los seleccionados.</small>'}
        <div id="pc-otros"></div><button type="button" id="pc-mas">Añadir producto</button>
        <div id="pc-analisis" role="status"></div>
-       <label class="pc-check"><input type="checkbox" id="pc-contado" required>Verifiqué las unidades recibidas y los faltantes</label>
+       <label class="pc-check"><input type="checkbox" id="pc-contado" required>Revisé cantidades, precios y faltantes</label>
        <div id="pc-fallo" role="alert"></div><button type="submit" class="pc-principal" id="pc-confirmar">Confirmar recepción</button></form>`);
       const form=el('lote'),inputs=()=>lista('[data-grupo]');
+      function faltantes(t,cant,previa){
+        const antes=t.datos.entregas[previa];
+        return t.lineas.reduce((n,l,j)=>n+Math.max(0,l.uds-l.rec+(antes?.cant[j]||0)-cant[j]),0);
+      }
+      function opcionesDeCierre(){
+        grupos.forEach((t,i)=>{
+          const cant=lista('[data-grupo="'+i+'"]').map(n=>Number(n.value||0));
+          t.lineas.forEach((l,j)=>compararPrecio(l,i+'-'+j,cant[j],f));
+          const quedan=faltantes(t,cant,Number(el('antes'+i)?.value??-1));
+          const mostrar=cant.some(q=>q>0)&&quedan>0;
+          el('fin-fila'+i).hidden=!mostrar;
+          if(!mostrar)el('fin'+i).checked=false;
+          el('fin-texto'+i).textContent='No llegará más · cerrar '+quedan+' sin despachar de este pedido';
+        });
+      }
       function partes(){
         const otros=lista('#pc-otros .pc-linea').map(l=>{
           const modelo=l.querySelector('.pc-modelo').value.trim(),qty=l.querySelector('.pc-uds').value,precio=lectorYM.dinero(l.querySelector('.pc-precio').value);
@@ -5275,28 +5460,35 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(!cant.some(Boolean))throw Error('Indica al menos una unidad para vincular el pedido.');
           if(dia<t.datos.fecha&&previa<0)throw Error('La entrega precede al pedido.');
           const anterior=t.datos.entregas[previa];
-          ps.push({id:t.id,version:t.version,previa,dia:anterior?.dia||dia,cant,cubre,extras:[...(anterior?.extras||[])]});
+          ps.push({id:t.id,version:t.version,previa,...importesFactura(cant,i+'-'),dia:anterior?.dia||dia,cant,cubre,cerrar:el('fin'+i).checked&&faltantes(t,cant,previa)>0,extras:[...(anterior?.extras||[])]});
         });
         if(!ps.length)throw Error('Indica qué recibiste de cada pedido.');
         ps[0].extras.push(...otros);return ps
       }
       function analizar(){
         try{
-          const ps=partes();let valor=0,uds=0,mas=0,falta=0;
+          opcionesDeCierre();const ps=partes();let valor=0,uds=0,mas=0,falta=0,canceladas=0,estimado=false,variacion=0;
           for(const a of ps){
             const t=grupos[ids.indexOf(a.id)],ls=a.directa?.lineas||t.lineas;
-            a.cant.forEach((q,j)=>{const saldo=t?t.lineas[j].falta+(t.datos.entregas[a.previa]?.cant[j]||0):q;
-              uds+=q;valor+=ls[j].precio*q;mas+=Math.max(0,q-saldo);falta+=Math.max(0,saldo-q)});
+            a.cant.forEach((q,j)=>{
+              const saldo=t?Math.max(0,ls[j].uds-ls[j].rec+(t.datos.entregas[a.previa]?.cant[j]||0)):q;
+              if(q&&!a.directa&&!a.precios?.[j])estimado=true;
+              if(a.precios?.[j])variacion+=q*(a.precios[j]-(ls[j].precioLista||ls[j].precio));
+              uds+=q;valor+=(a.precios?.[j]||ls[j].precio)*q;mas+=Math.max(0,q-saldo);
+              if(a.cerrar)canceladas+=Math.max(0,saldo-q);else falta+=Math.max(0,saldo-q);
+            });
             a.extras.forEach(x=>{uds+=x.uds;valor+=x.precio*x.uds;mas+=x.uds});
           }
-          el('analisis').textContent=(directa?'Recepción directa':ps.length+' pedidos')+' · '+uds+' recibidas · '+falta+' pendientes · '+mas+' adicionales. A precio estimado '+dinero(valor)+'. '+(valor!==f[5]?'Diferencia de '+dinero(Math.abs(valor-f[5]))+' con la factura. Revisa descuentos y faltantes.':'El total coincide.');
+          const cambio=variacion?' En los modelos comparados, '+dinero(Math.abs(variacion))+(variacion<0?' menos.':' más.'):'';
+          el('analisis').textContent=(directa?'Recepción directa':ps.length+(ps.length===1?' pedido':' pedidos'))+' · '+uds+' recibidas · '+falta+' pendientes'+(canceladas?' · '+canceladas+' sin despachar':'')+' · '+mas+' adicionales. '+(estimado?'Con precios estimados ':'Con los precios indicados ')+dinero(valor)+'. '+(valor!==f[5]?'Diferencia de '+dinero(Math.abs(valor-f[5]))+' con la factura. Revisa descuentos y faltantes.':'El total coincide.')+cambio;
         }catch(e){el('analisis').textContent=e.message}
       }
       function proponer(tipo){
+        el('contado').checked=false;
         let resto=tipo==='foto'?fuente.map(x=>({...x})):[];
         grupos.forEach((t,i)=>{
           if(el('antes'+i))el('antes'+i).value='-1';
-          el('cubre'+i).checked=false;
+          el('cubre'+i).checked=false;el('fin'+i).checked=false;
           lista('[data-grupo="'+i+'"]').forEach((inp,j)=>{
             const l=t.lineas[j];let q=tipo==='todo'?l.falta:0;
             if(tipo==='foto'&&!t.pendienteDoc)for(const r of resto)if(normal(r.modelo)===normal(l.modelo)&&r.uds>0){
@@ -5312,13 +5504,19 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         el('otros').innerHTML=resto.filter(x=>x.uds||directa).map(productos).join('');analizar()
       }
       for(const [i,t] of grupos.entries())if(el('antes'+i))el('antes'+i).onchange=()=>{
-        const old=t.datos.entregas[+el('antes'+i).value];lista('[data-grupo="'+i+'"]').forEach((n,j)=>n.value=old?.cant[j]||0);analizar()};
+        el('fin'+i).checked=false;const old=t.datos.entregas[+el('antes'+i).value];lista('[data-grupo="'+i+'"]').forEach((n,j)=>n.value=old?.cant[j]||0);analizar()};
       if(el('todos'))el('todos').onclick=()=>proponer('todo');
       if(el('cero'))el('cero').onclick=()=>proponer('cero');
       if(el('leido'))el('leido').onclick=()=>proponer('foto');
       el('mas').onclick=()=>{el('otros').insertAdjacentHTML('beforeend',productos({}));analizar()};
       form.onclick=e=>{if(e.target.matches('.pc-quitar')){e.target.closest('.pc-linea').remove();analizar()}};
-      form.oninput=()=>{tocado=true;analizar()};
+      form.oninput=e=>{
+        tocado=true;
+        if(e.target!==el('contado'))el('contado').checked=false;
+        if(e.target.hasAttribute('data-grupo'))el('fin'+e.target.dataset.grupo).checked=false;
+        analizar()
+      };
+      grupos.forEach((t,i)=>t.lineas.forEach((l,j)=>ponerPrecio(i+'-'+j,precioLeido(l,fuente))));
       proponer('foto');
       form.onsubmit=async ev=>{
         ev.preventDefault();if(ocupado||!dialog.isConnected||usuario!==currentUserApp)return;
@@ -5327,6 +5525,11 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(s!==serie){serie=s;peticiones=ps.map(()=>uuid())}
           ps.forEach((a,i)=>a.solicitud=peticiones[i]);
           if(!el('contado').checked)return;
+          const cierres=ps.filter(a=>a.cerrar).map(a=>{
+            const t=grupos[ids.indexOf(a.id)];
+            return avisoCierre({...t,faltan:faltantes(t,a.cant,a.previa)});
+          });
+          if(cierres.length&&!confirm(cierres.join('\n')+' ¿Continuar?'))return;
           ocupado=true;form.inert=true;el('confirmar').textContent='Guardando…';el('fallo').textContent='';
           const out=await conTimeout(sb.rpc('prov_recibir_lote',{p_factura:f[0],p_importe:f[5],p_partes:ps}),20000);
           if(usuario!==currentUserApp||!dialog.isConnected)return;
@@ -5335,7 +5538,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(!Array.isArray(out.data)||out.data.length!==ps.length||!ps.every((a,i)=>a.solicitud===out.data[i].solicitud&&a.id===out.data[i].id))throw Error('Falta confirmación. Actualiza antes de repetir.');
           for(const a of ps){
             const old=libro.items.find(t=>t.id===a.id),y=copiar(a.directa||old.datos);
-            const entrega={dia:a.dia,factura:f[0],cant:a.cant,extras:a.extras,cubre:a.cubre,compartida:ps.length>1};
+            const entrega={dia:a.dia,factura:f[0],...(a.precios?{precios:a.precios}:{}),cant:a.cant,extras:a.extras,cubre:a.cubre,compartida:ps.length>1};
+            if(a.cerrar)y.estado='cerrado';
             if(a.previa>=0)y.entregas[a.previa]=entrega;else y.entregas.push(entrega);
             b.lista=[{id:a.id,datos:y,version:a.version+1,origen:'app',ingresos:old?.ingresos||[]},...b.lista.filter(t=>t.id!==a.id)];
           }
@@ -5346,7 +5550,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     }
     function elegirFactura(){
        const libres=b.facturas.filter(f=>!libro.asignadas.has(f[0]));
-       mostrar('Recibir una factura',`<label>Proveedor y factura de los últimos 90 días<select id="pc-documento-lote"><option value="">Elegir factura</option>${libres.map((f,i)=>'<option value="'+i+'">'+esc(new Map(b.proveedores).get(f[1]))+' · '+ficha(f)+'</option>').join('')}</select></label><small>Solo se muestran facturas sin vincular. Verifica el número, fecha e importe.</small>`);
+       mostrar('Vincular factura existente',`<p>Elige una factura que ya guardaste en Proveedores para indicar qué llegó de uno o varios pedidos. Si ya la vinculaste al guardarla, este paso sobra.</p><label>Proveedor y factura de los últimos 90 días<select id="pc-documento-lote"><option value="">Elegir factura</option>${libres.map((f,i)=>'<option value="'+i+'">'+esc(new Map(b.proveedores).get(f[1]))+' · '+ficha(f)+'</option>').join('')}</select></label><small>Solo se muestran facturas sin vincular. Verifica el número, fecha e importe.</small>`);
        el('documento-lote').onchange=()=>{const v=el('documento-lote').value;if(v!=='')ofrecer(libres[+v])}
     }
     c.querySelector('#pc-repartir').onclick=elegirFactura;
@@ -5361,15 +5565,15 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         const coincide=t.lineas.filter(l=>l.falta&&normal(l.modelo).length>=3&&normal(f[6]).includes(normal(l.modelo))).length;
         const igual=f[5]===t.estimado||f[5]===t.sinFactura;
         return {t,coincide,igual};
-      }).sort((a,b)=>b.coincide-a.coincide||Number(b.igual)-Number(a.igual)||Math.abs(M.dia(a.t.datos.llegada)-M.dia(f[3]||p.fecha))-Math.abs(M.dia(b.t.datos.llegada)-M.dia(f[3]||p.fecha)));
+      }).sort((a,b)=>b.coincide-a.coincide||Number(b.igual)-Number(a.igual)||a.t.datos.fecha.localeCompare(b.t.datos.fecha));
       if(!posibles.length){distribuir(f,true);return}
       if(lecturasRecientes.get(f[0])?.length&&!posibles.some(v=>v.t.pendienteDoc)&&posibles.some(v=>lecturasRecientes.get(f[0]).some(l=>v.t.lineas.some(z=>normal(z.modelo)===normal(l.modelo))))){distribuir(f);return}
       mostrar('¿A qué pedido corresponde?',`<p>Factura guardada · ${ficha(f)}</p><p>${esc(f[6])}</p><button type="button" class="pc-principal" id="pc-varios">Repartir entre pedidos</button> <button type="button" id="pc-directa">Sin pedido anterior</button>`+posibles.map(({t,coincide,igual},i)=>
-        `<article><h3>${esc(t.datos.marca)} · pedido del ${fechaCorta(t.datos.fecha)}</h3><small>Entrega prevista ${fechaCorta(t.datos.llegada)} · ${dinero(t.estimado)} por facturar</small>
+        `<article><h3>${esc(t.datos.marca)} · pedido del ${fechaCorta(t.datos.fecha)}</h3><small>${t.datos.llegada?'Entrega prevista '+fechaCorta(t.datos.llegada)+' · ':''}${dinero(t.estimado)} por facturar</small>
         ${coincide||igual?`<p>${coincide?'Modelo en la descripción. ':''}${igual?'Coincide el monto.':''}</p>`:''}
         <p>${t.lineas.map(l=>esc(l.modelo)+' · '+l.rec+' de '+l.uds+' recibidas').join('<br>')}</p>
         ${t.datos.entregas.map((e,j)=>!libro.docs.has(e.factura)?`<button data-elegir="${i}" data-previa="${j}">Vincular a entrega del ${fechaCorta(e.dia)}</button>`:'').join('')}
-        <button type="button" class="pc-principal" data-elegir="${i}">Registrar nueva entrega</button></article>`).join('')+
+        ${t.cerrado?'<small>Cerrado · solo vincular lo recibido.</small>':'<button type="button" class="pc-principal" data-elegir="'+i+'">Registrar nueva entrega</button>'}</article>`).join('')+
         '<button type="button" id="pc-luego">Continuar sin vincular</button>');
       el('varios').onclick=()=>distribuir(f);el('directa').onclick=()=>distribuir(f,true);el('luego').onclick=cerrar;
       lista('[data-elegir]').forEach(bt=>bt.onclick=()=>abrir(posibles[Number(bt.dataset.elegir)].t,true,Number(bt.dataset.previa??-1),f[0]));
@@ -5562,8 +5766,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     }
     else if(vista==='prioridades')cuerpo=ordenPagos(x);
     else if(vista==='acuerdos')cuerpo=acuerdos(x);
-    else if(vista==='caja')cuerpo=caja(x);
-    else cuerpo=vistazoHoy(x)+movimientos();
+    else if(vista==='caja')cuerpo=caja(x)+movimientos();
+    else cuerpo=vistazoHoy(x);
     c.innerHTML=`<section class="lq lp${vista==='calendario'?' lp-amplia':''}">
       <header class="lp-top"><div><h1>Liquidez</h1><small>${fecha(r.fecha)} · ${r.hora}</small></div>
         <div class="lp-tools">
@@ -5574,7 +5778,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         </div></header>
       <div id="lp-estado" role="status"></div>
       <div class="lp-nav">${botones('vista',opciones)}</div>
-      ${vista==='pedidos'||vista==='metas'?'<small id=lc-conexion role=status></small>':movimientos()}
+      <small id=lc-conexion role=status></small>
       <div id="lp-alerta" role="alert" class="lq-warn"></div>
       ${cuerpo}
     </section>`;
