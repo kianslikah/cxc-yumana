@@ -775,6 +775,56 @@
 .lp .pc-wrap .pc-principal,.lp .pc-tools button:first-child{background:var(--lp-active);color:#201906;border-color:transparent;padding:9px 15px;font-weight:700}
 .lp .pc-wrap details{background:transparent;padding:12px 0 0;border:none;border-top:1px solid var(--lq-line);border-radius:0}
 .lp .pc-producto{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--lq-line)}
+.lp .pc-ficha{container-type:inline-size}
+.lp .pc-ficha details{margin:0;padding:0}
+.lp .pc-ficha .pc-detalle{border:0}
+.lp .pc-ficha details>summary{display:flex;align-items:center;gap:10px;list-style:none;min-height:44px;padding:0;margin:0}
+.lp .pc-ficha summary::-webkit-details-marker{display:none}
+.lp .pc-ficha summary:after{content:'';flex:none;width:7px;height:7px;margin:0 5px 3px 2px;border:solid var(--lq-mute);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.lp .pc-ficha details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.lp .pc-ficha summary b{font-size:19px;font-weight:600}
+.lp .pc-ficha summary small{font-weight:400}
+.lp .pc-ficha .pc-estado{margin-left:auto;flex:none;max-width:46%;text-align:right;font-weight:500;font-size:13px}
+.lp .pc-ficha .pc-detalle[open]>summary .pc-importe{display:none}
+.lp .pc-ficha .pc-secundario{justify-content:space-between;color:var(--lq-mute);font-size:13px;font-weight:500}
+.lp .pc-ficha details[open]>.pc-secundario{color:var(--lp-active)}
+.lp .pc-ficha .pc-notas{padding:0 0 10px;white-space:pre-line}
+.lp .pc-ficha .pc-notas small{margin-bottom:5px}
+.lp .pc-ficha .pc-tools{margin:12px 0 0}
+.lp .pc-ficha .pc-tools button{min-height:44px}
+.lp .pc-articulos{margin-top:13px;line-height:1.3;font-size:14px}
+.lp .pc-renglon{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;text-align:right;gap:2px 5px;padding:10px 0;border-bottom:1px solid var(--lq-line)}
+.lp .pc-renglon>:first-child{text-align:left;grid-row:1/3;margin-right:5px}
+.lp .pc-renglon .pc-nombre{font-size:14.5px;letter-spacing:-.15px;font-weight:600}
+.lp .pc-renglon small{margin-top:3px;font-size:12px;line-height:1.3}
+.lp .pc-renglon .pc-numero{color:var(--lp-active);font-size:16px;font-weight:650}
+.lp .pc-unitario:before{content:'× ';color:var(--lq-mute)}
+.lp .pc-subtotal{grid-column:2/4;font-size:12px;color:var(--lq-mute)}
+.lp .pc-titulos{padding:0 0 8px;font-size:12px;color:var(--lq-mute)}
+.lp .pc-titulos>:nth-child(2):after{content:' ×'}
+.lp .pc-titulos>:last-child{display:none}
+.lp .pc-pie{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:13px 0;font-weight:500}
+.lp .pc-pie b{font-size:19px;letter-spacing:-.25px;font-weight:650;color:var(--lp-active)}
+@container (min-width:430px){
+ .lp .pc-renglon{grid-template-columns:minmax(0,1fr) 42px 78px 90px;gap:10px}
+ .lp .pc-renglon>:first-child,.lp .pc-subtotal{grid-area:auto;margin:0}
+ .lp .pc-unitario:before,.lp .pc-titulos>:nth-child(2):after{content:none}
+ .lp .pc-titulos>:last-child{display:block}
+ .lp .pc-subtotal{color:var(--text);font-size:14px;font-weight:600}
+}
+@container (max-width:325px){
+ .lp .pc-renglon,.lp .pc-renglon .pc-nombre{font-size:13px}
+ .lp .pc-renglon .pc-numero{font-size:14px}
+ .lp .pc-titulos{font-size:12px}
+ .lp .pc-ficha details>summary{gap:5px}
+ .lp .pc-ficha summary small,.lp .pc-ficha .pc-estado{font-size:12px}
+ .lp .pc-ficha .pc-importe{max-width:105px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lp .pc-ficha summary:after{transition:transform .22s ease-out}
+ .lp .pc-detalle[open]>.pc-articulos{animation:pc-entrada .26s ease-out}
+ @keyframes pc-entrada{from{opacity:.12;transform:translateY(-5px)}}
+}
 .lp .pc-wrap label{font-size:13px;line-height:1.4;display:grid;gap:4px;min-width:0}
 .lp .pc-wrap input:not([type=checkbox]),.lp .pc-wrap select,.lp #pc-dialogo textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;font-size:16px}
 .lp #pc-dialogo{margin:auto;color:var(--text);background:var(--lp-panel);border:1px solid var(--lq-line);border-radius:20px;padding:20px;width:min(625px,96vw);max-width:96vw;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
@@ -1118,7 +1168,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261227-liquidez';
+const APP_VERSION='v20261227-pedidos-compactos';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -4891,25 +4941,40 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     const fila=t=>{
       const d=t.datos,idx=libro.items.indexOf(t);
       const accion=(a,txt,i=-1)=>`<button type="button" data-pc="${a}" data-idx="${idx}" data-n="${i}">${txt}</button>`;
-      const notas=t.cotiza?'Cotización · fuera del tope':t.cerrado?'Cerrado · '+(t.faltan?t.faltan+' sin despachar · ':'')+'0 por recibir':
-        t.faltan?'Faltan '+t.faltan+' uds.':'Entrega completa';
-      return `<article class="pc-ficha" data-ficha="${idx}"><div class="pc-fila"><div><h3>${esc(d.marca)}</h3><small>${d.marca!==t.proveedor?esc(t.proveedor)+' · ':''}Pedido del ${fechaCorta(d.fecha)}</small></div>
-       <div><b>${dinero(t.pedido)}</b><small>${t.unidades} uds. pedidas</small></div></div>
-       ${d.negociando?'<small>Precio por negociar · se estima con la lista</small>':''}
-       <p>${t.recibidas} recibidas · ${notas}${t.sobran?' · '+t.sobran+' adicionales':''}</p>
-       ${t.activo?`<p>${!t.cerrado&&t.faltan&&d.llegada?'Entrega estimada '+fechaCorta(d.llegada)+' · ':''}Pago previsto ${fechaCorta(d.pago)} · <b>${dinero(t.estimado)}</b> por facturar</p>`:''}
-       ${t.pendienteDoc?'<p class="lq-warn">Mercancía recibida sin factura vinculada.</p>':''}
-       ${t.cerrado&&t.faltan?'<small>Se cerró el faltante. Si te facturaron esas unidades, revisa el reclamo o la nota de crédito.</small>':t.cubierto&&t.faltan?'<small>Factura por el pedido completo. Se controla la entrega de las unidades restantes.</small>':''}
-       ${t.posibles.length?'<small class="lq-warn">Revisa facturas en Recibir o Editar.</small>':''}
-       <div class="lp-flex pc-tools">
-        ${!t.cotiza&&!t.cerrado?accion('recibir',t.faltan?'Recibir':'Otra entrega'):''}
-        ${t.pendienteDoc?accion('recibir','Vincular factura',d.entregas.findIndex(e=>!libro.docs.has(e.factura))):''}
-        ${!t.cerrado&&t.recibidas&&t.faltan?accion('finalizar','No llegará más'):''}
-        ${accion('editar',t.cotiza?'Confirmar o editar':'Editar')}
+      const estado=t.cotiza?'Cotización · fuera del tope':t.cerrado?'Cerrado'+(t.faltan?' · '+t.faltan+' sin despachar':''):
+        t.faltan?t.faltan+' por recibir':'Entrega completa';
+      const aproximada=d.fechaAproximada===true||/^\s*fecha (?:de pedido )?aproximada\b/i.test(d.nota||'');
+      const fecha=fechaCorta(d.fecha)+' '+d.fecha.slice(0,4)+(aproximada?' · aprox.':'');
+      const catalogo=t.lineas.every(l=>l.precioLista===l.precio);
+      const renglon=l=>{
+        const modelo=l.modelo.trim(),alias=String(l.descripcion||l.alias||'').trim();
+        const nombre=alias.toUpperCase().endsWith(' '+modelo.toUpperCase())?alias.slice(0,-modelo.length).trim():alias;
+        const descripcion=nombre&&nombre.toUpperCase()!==modelo.toUpperCase()?nombre.replace(/^Congelador (?=\d)/i,'Congelador de '):'';
+        const diferencia=l.exceso?l.exceso+(l.exceso===1?' adicional':' adicionales'):l.falta&&(t.recibidas||t.cerrado)?l.falta+(t.cerrado?' sin despachar':' por recibir'):'';
+        return `<div class="pc-renglon">
+          <div><span class="pc-nombre">${esc(descripcion||modelo)}</span>${descripcion?'<small>'+esc(modelo)+'</small>':''}
+          ${diferencia?'<small class="lq-warn">'+diferencia+'</small>':''}</div>
+          <span class="pc-numero">${l.uds}</span><span class="pc-unitario">${dinero(l.precio)}</span><span class="pc-subtotal">${dinero(l.uds*l.precio)}</span>
+        </div>`;
+      };
+      return `<article class="pc-ficha" data-ficha="${idx}">
+       <details class="pc-detalle"><summary>
+        <span><b>${esc(d.marca)}</b>${d.marca!==t.proveedor?'<small>'+esc(t.proveedor)+'</small>':''}
+        <small>${t.cotiza?'Cotización':'Pedido'} del <time datetime="${esc(d.fecha)}">${fecha}</time></small></span>
+        <span class="pc-estado">${estado}<small class="pc-importe">${dinero(t.pedido)}${catalogo?' de catálogo':''}</small></span>
+       </summary>
+       <div class="pc-articulos">
+        <div class="pc-renglon pc-titulos"><span>Producto</span><span>Cant.</span><span>Precio c/u</span><span>Subtotal</span></div>
+        ${t.lineas.map(renglon).join('')}
+        <div class="pc-pie"><span>${catalogo?'Total de catálogo':t.cotiza?'Total cotizado':'Total del pedido'}</span><b>${dinero(t.pedido)}</b></div>
        </div>
-       <details><summary>Ver productos y entregas</summary>
-       ${d.nota?`<p>${esc(d.nota)}</p>`:''}
-       ${t.lineas.map(l=>`<div class="pc-producto"><b>${esc(l.modelo)}</b>${l.precioLista?'<small>Lista '+dinero(l.precioLista)+' · '+esc(l.fuente)+' · '+esc(l.alias)+'</small>':''}<span>${l.uds} × ${dinero(l.precio)} · ${dinero(l.uds*l.precio)}</span><small>Recibido ${l.rec} de ${l.uds}${l.falta?(t.cerrado?' · sin despachar ':' · pendiente ')+l.falta:l.exceso?' · extra '+l.exceso:''}</small></div>`).join('')}
+       <details><summary class="pc-secundario">Notas y condiciones</summary><div class="pc-notas">
+        ${d.nota?'<small>'+esc(d.nota)+'</small>':''}
+        ${d.negociando?'<small>Precio por negociar.</small>':''}
+        ${t.lineas.filter(l=>l.fuente||l.precioLista&&l.precioLista!==l.precio).map(l=>'<small>'+esc(l.modelo)+(l.precioLista?' · Lista '+dinero(l.precioLista):'')+(l.fuente?' · '+esc(l.fuente):'')+'</small>').join('')}
+        <small>Registro ${esc(t.id.slice(-6))} · versión ${t.version}</small>
+       </div></details>
+       ${d.entregas.length?`<details><summary class="pc-secundario">Entregas · ${d.entregas.length}</summary>
        ${d.entregas.map((e,j)=>{
          const f=libro.docs.get(e.factura);
          return `<div class="pc-producto"><b>${fechaCorta(e.dia)} · ${f?'Factura '+esc(f[2]||'sin número')+(e.compartida?' · compartida':' · '+dinero(f[5]))+' · '+esc(f[0].slice(-6)):'Sin vincular'}</b>
@@ -4919,8 +4984,20 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
        }).join('')}
        ${t.real?linea('Total de facturas vinculadas',t.real):''}
        ${t.recibidas?linea('Recibido a precios del pedido',t.recibido):''}
-       <small>Registro ${esc(t.id.slice(-6))} · versión ${t.version}</small>
-       </details></article>`;
+       </details>`:''}
+       </details>
+       ${t.recibidas?`<small>Recibidas ${t.recibidas} de ${t.unidades}${t.sobran?' · '+t.sobran+(t.sobran===1?' adicional':' adicionales'):''}</small>`:''}
+       ${t.activo?`<small>${!t.cerrado&&t.faltan&&d.llegada?'Entrega estimada '+fechaCorta(d.llegada)+' · ':''}Pago previsto ${fechaCorta(d.pago)}${t.estimado!==t.pedido?' · '+dinero(t.estimado)+' por facturar':''}</small>`:''}
+       ${t.pendienteDoc?'<p class="lq-warn">Mercancía recibida sin factura vinculada.</p>':''}
+       ${t.cerrado&&t.faltan?'<small>Se cerró el faltante. Si te facturaron esas unidades, revisa el reclamo o la nota de crédito.</small>':t.cubierto&&t.faltan?'<small>Factura por el pedido completo. Se controla la entrega de las unidades restantes.</small>':''}
+       ${t.posibles.length?'<small class="lq-warn">Revisa facturas en Recibir o Editar.</small>':''}
+       <div class="lp-flex pc-tools">
+        ${!t.cotiza&&!t.cerrado?accion('recibir',t.faltan?'Recibir':'Otra entrega'):''}
+        ${t.pendienteDoc?accion('recibir','Vincular factura',d.entregas.findIndex(e=>!libro.docs.has(e.factura))):''}
+        ${!t.cerrado&&t.recibidas&&t.faltan?accion('finalizar','No llegará más'):''}
+        ${accion('editar',t.cotiza?'Confirmar o editar':'Editar')}
+       </div>
+       </article>`;
     };
     const orden=pendientes.slice().sort(ordenarEntregasLQ);
     return `<div class="pc-wrap">
