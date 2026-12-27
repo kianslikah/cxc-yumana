@@ -1015,6 +1015,28 @@
  .lp .hm-cuentas{font-size:14px;gap:4px 10px}
 }
 
+/* Los anticipos se muestran únicamente si hay pagos que registrar. */
+#fAnticipos{border-block:1px solid var(--border);margin:2px 0 4px}
+#fAnticipos summary{display:flex;align-items:center;gap:8px;min-height:50px;cursor:pointer;font-size:15px;color:var(--text)}
+#fAnticipos summary::-webkit-details-marker{display:none}
+#fAnticipos summary::after{content:'';width:7px;height:7px;transform:rotate(45deg);border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);margin:-3px 4px 0 3px}
+#fAnticipos[open] summary::after{transform:rotate(225deg);margin-top:4px}
+#fAntCuenta{margin-left:auto;color:var(--text-2);font-size:13px}
+#fAnticipos button{border:0;background:none;color:var(--gold-soft);font:inherit;font-size:14px;min-height:46px;cursor:pointer;touch-action:manipulation}
+#fAnticipos #fAntNuevo{width:100%;border:1px solid var(--border);border-radius:11px;margin:6px 0 12px}
+#fAntLista .ant-fila{border-top:1px solid var(--border-soft)}
+#fAntLista .ant-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+#fAntLista .ant-cab strong{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+#fAntLista .ant-cab small{display:block;font-size:12px;font-weight:400;color:var(--text-2);margin-top:3px}
+#fAntLista .ant-cab button{min-width:52px;text-align:right}
+#fAntLista .ant-cab .ant-quitar{color:var(--text-2)}
+#fAntLista .fg{margin-bottom:9px}
+#fAntLista select{min-height:46px;padding:10px;color-scheme:dark}
+#fAntLista .ant-nota{font-size:13px;color:var(--text-2);margin:0 0 10px}
+#fSaldoInicial{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--text-2);margin:0 0 10px;font-variant-numeric:tabular-nums}
+#fSaldoInicial strong{font-size:16px;color:var(--text);font-weight:600}
+#fSaldoInicial.exceso strong{color:var(--red)}
+#fAnticipos input,#fAnticipos select,#fRevision{scroll-margin-block:10px}
 /* Factura: las acciones permanecen a mano mientras se revisa cada paso. */
 #modalFactura [hidden]{display:none!important}
 #modalFactura{padding:12px;overscroll-behavior:contain}
@@ -1246,6 +1268,11 @@
           <div class="fg"><label for="fVence">Vencimiento</label><input type="date" id="fVence"></div>
         </div>
         <div class="fg"><label for="fDesc">Descripción (opcional)</label><input type="text" id="fDesc" placeholder="Detalle de la factura"></div>
+        <details id="fAnticipos">
+          <summary><span>Abonos previos</span><span id="fAntCuenta">Opcional</span></summary>
+          <div id="fAntLista"></div>
+          <button id="fAntNuevo" type="button">+ Añadir otro abono</button>
+        </details>
         <details id="fOpciones">
           <summary>Condiciones de la factura</summary>
           <div class="flags-grid">
@@ -1261,6 +1288,7 @@
       </section>
     </div>
     <div class="fac-pie">
+      <div id="fSaldoInicial" aria-live="polite" hidden><span></span><strong></strong></div>
       <div id="fPendiente" role="status"></div>
       <div class="modal-msg" id="fMsg" role="alert"></div>
       <div class="modal-actions">
@@ -1360,7 +1388,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261227-pasos';
+const APP_VERSION='v20261227-anticipos';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -2638,7 +2666,11 @@ const pasosFactura=(()=>{
      const nombre=DATA.proveedores.find(p=>p.id===destino())?.proveedor;
      el('facSub').textContent=nombre||'Elige el proveedor';
    }
-   el('fRevision').hidden=!revisar();
+   const abonos=abonosIniciales.pintar(paso===3);
+   const hayAbonos=!!abonos?.pagos.length;
+   el('fRevision').hidden=!revisar()&&!hayAbonos;
+   el('fRevision').querySelector('span').textContent=hayAbonos?'Revisé la factura, los abonos y el saldo pendiente':'Revisé el proveedor, el número, el monto y las fechas';
+   el('fConfirm').textContent=hayAbonos?'Guardar con abonos':'Guardar factura';
    el('fVerFoto').hidden=!FAC_FOTO_NUEVA||paso<2;
    siguiente.disabled=false;
    siguiente.classList.toggle('manual',paso===1&&!revisar());
@@ -2653,6 +2685,8 @@ const pasosFactura=(()=>{
    }else if(paso===3){
      if(!(Number(el('fMonto').value)>0))falta='Ingresa el monto en dólares.';
      else if(d?.necesitaRevision)falta='El monto cambió. Vuelve a Productos para revisarlo.';
+     else if(abonos?.error)falta=abonos.error;
+     else if(hayAbonos&&!final.checked)falta='Confirma los abonos y el saldo pendiente.';
      else if(revisar()&&!final.checked){
        const numero=!el('fNum').value.trim(),vence=!el('fVence').value;
        falta=numero&&vence?'Revisa el número y el vencimiento antes de confirmar.':
@@ -2686,6 +2720,7 @@ const pasosFactura=(()=>{
    if(modal.contains(document.activeElement))document.activeElement.blur();
  }
  function iniciar(){
+   abonosIniciales.reiniciar();
    el('fOpciones').open=!!FAC_EDIT;
    el('fLecturaEstado').textContent='';
    ir(1);
@@ -2720,6 +2755,147 @@ const pasosFactura=(()=>{
  el('fLector').addEventListener('input',()=>{mensaje.textContent='';actualizar()});
  el('fImagen').addEventListener('input',()=>{mensaje.textContent=''});
  return {iniciar,actualizar,leida,avisar,puedeGuardar:()=>modal.classList.contains('show')&&(paso===0||paso===3)};
+})();
+
+// Los abonos son un borrador hasta confirmar la factura completa.
+const abonosIniciales=(()=>{
+ const el=id=>document.getElementById(id);
+ const caja=el('fAnticipos'),lista=el('fAntLista'),nuevo=el('fAntNuevo'),saldo=el('fSaldoInicial');
+ const filas=()=>Array.from(lista.children);
+ const dinero=c=>'$'+(c/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const cents=valor=>{
+   const partes=String(valor).trim().match(/^(\d{1,9})(?:[.,](\d{1,2}))?$/);
+   return partes?Number(partes[1])*100+Number((partes[2]||'').padEnd(2,'0')):0;
+ };
+ let solicitud,proveedor,adjunto,intento;
+ function reiniciar(){
+   caja.open=false;caja.hidden=!!FAC_EDIT;lista.replaceChildren();
+   saldo.hidden=true;solicitud=proveedor=adjunto=intento=null;
+ }
+ function datos(f){
+   const campo=nombre=>f.querySelector('[name="'+nombre+'"]').value.trim();
+   const metodo=campo('metodo');
+   return {solicitud:f.dataset.id,monto:cents(campo('importe'))/100,fecha:campo('fecha'),metodo,
+     titular_zelle:metodo==='Zelle'?campo('titular')||null:null,observaciones:campo('nota')||null};
+ }
+ const usada=f=>Array.from(f.querySelectorAll('input,select')).some(c=>c.value.trim()&&!c.closest('[hidden].ant-titular'));
+ function revisar(){
+   const total=cents(el('fMonto').value),pagos=[],claves=new Set();
+   let suma=0,error='',campo=null;
+   const falta=(texto,control)=>{if(!error){error=texto;campo=control}};
+   for(const f of filas()){
+     if(!usada(f))continue;
+     const p=datos(f),c=Math.round(p.monto*100),n=pagos.length+1;
+     const ctrl=nombre=>f.querySelector('[name="'+nombre+'"]');
+     if(!c)falta('Revisa el monto del abono '+n+'.',ctrl('importe'));
+     if(!p.fecha||p.fecha>hoyLocal())falta('Indica la fecha del abono '+n+' hasta hoy.',ctrl('fecha'));
+     if(!p.metodo)falta('Elige cómo pagaste el abono '+n+'.',ctrl('metodo'));
+     const clave=[p.fecha,p.metodo,c].join('|');
+     if(claves.has(clave))falta('Hay dos abonos con la misma fecha, monto y método. Revísalos.',ctrl('importe'));
+     claves.add(clave);suma+=c;pagos.push(p);
+     if(total&&suma>total)falta('Los abonos superan el total de esta factura.',ctrl('importe'));
+   }
+   if(pagos.length&&total===0)falta('Revisa el monto de la factura en USD.',el('fMonto'));
+   if(pagos.length&&proveedor!==FAC_PROV_SEL)falta('Los abonos son de otro proveedor. Vuelve a Foto o quítalos.',caja.querySelector('summary'));
+   return {pagos,suma,total,error,campo};
+ }
+ function pintar(visible){
+   if(FAC_EDIT){saldo.hidden=true;return null}
+   const r=revisar(),n=r.pagos.length;
+   el('fAntCuenta').textContent=n?n+(n===1?' abono':' abonos'):'Opcional';
+   saldo.hidden=!visible||!n;
+   if(!saldo.hidden){
+     const exceso=r.suma>r.total;
+     saldo.classList.toggle('exceso',!!r.total&&exceso);
+     saldo.querySelector('span').textContent='Abonado '+dinero(r.suma);
+     saldo.querySelector('strong').textContent=!r.total?'Pendiente —':exceso?'Exceso '+dinero(r.suma-r.total):'Pendiente '+dinero(r.total-r.suma);
+   }
+   for(const f of filas()){
+     const p=datos(f),bs=p.metodo==='Bolívares';
+     f.querySelector('.ant-nota').hidden=!bs;
+     f.querySelector('.ant-titular').hidden=p.metodo!=='Zelle';
+   }
+   nuevo.hidden=!!lista.children.length&&!usada(lista.lastElementChild);
+   return r;
+ }
+ function mostrar(f,abierta){
+   f.querySelector('.ant-campos').hidden=!abierta;
+   const titulo=f.querySelector('strong'),p=datos(f);
+   titulo.textContent='Abono '+(filas().indexOf(f)+1);
+   if(!abierta){
+     titulo.textContent=dinero(Math.round(p.monto*100))+' · '+p.metodo;
+     const fecha=document.createElement('small');
+     fecha.textContent=p.fecha.split('-').reverse().join('/');titulo.append(fecha);
+   }
+   f.querySelector('.ant-editar').hidden=abierta;
+ }
+ function cambiar(){
+   el('fRevisada').checked=false;el('fMsg').textContent='';
+   pasosFactura.actualizar();
+ }
+ function enfocar(r){
+   if(caja.contains(r.campo)){
+     caja.open=true;
+     const f=r.campo.closest('.ant-fila');if(f)mostrar(f,true);
+   }
+   pasosFactura.avisar(r.error,r.campo);
+ }
+ function agregar(){
+   const r=revisar();
+   if(r.error){enfocar(r);return}
+   if(!filas().length)proveedor=FAC_PROV_SEL;
+   for(const f of filas()){
+     if(!usada(f)){mostrar(f,true);f.querySelector('input').focus();return}
+     mostrar(f,false);
+   }
+   const f=document.createElement('div');f.className='ant-fila';f.dataset.id=crypto.randomUUID();
+   f.innerHTML='<div class="ant-cab"><strong></strong><button class="ant-editar" type="button">Editar</button><button class="ant-quitar" type="button">Quitar</button></div>'+
+     '<div class="ant-campos"><div class="fg-row">'+
+     '<div class="fg"><label>Monto (USD)</label><input type="text" name="importe" inputmode="decimal" autocomplete="off" placeholder="0,00" maxlength="12"></div>'+
+     '<div class="fg"><label>Fecha de pago</label><input name="fecha" type="date"></div></div>'+
+     '<div class="fg"><label>Medio de pago</label><select name="metodo"><option value="">Seleccionar</option><option>Efectivo USD</option><option>Bolívares</option><option>USDT</option><option>Zelle</option></select></div>'+
+     '<p class="ant-nota" hidden>En monto, escribe el equivalente en dólares.</p>'+
+     '<div class="fg ant-titular" hidden><label>Titular Zelle (opcional)</label><input name="titular" type="text"></div>'+
+     '<div class="fg"><label>Nota (opcional)</label><input name="nota" type="text" placeholder="Ej. Flete"></div></div>';
+   for(const c of f.querySelectorAll('input,select')){
+     c.id='anticipo-'+f.dataset.id+'-'+c.name;
+     c.previousElementSibling.htmlFor=c.id;
+   }
+   f.querySelector('[name=fecha]').max=hoyLocal();
+   f.querySelector('.ant-editar').onclick=()=>{mostrar(f,true);f.querySelector('input').focus()};
+   f.querySelector('.ant-quitar').onclick=()=>{
+     f.remove();
+     for(const otra of filas())mostrar(otra,!otra.querySelector('.ant-campos').hidden);
+     if(!lista.children.length){proveedor=null;caja.open=false}
+     cambiar();
+   };
+   lista.append(f);mostrar(f,true);cambiar();
+   f.scrollIntoView({block:'nearest'});
+ }
+ caja.ontoggle=()=>{if(caja.open&&!lista.children.length&&!FAC_EDIT)agregar()};
+ nuevo.onclick=agregar;
+ function foto(archivo,prov){return adjunto?.archivo===archivo&&adjunto.prov===prov?adjunto.ruta:null}
+ function recordar(archivo,prov,ruta){adjunto={archivo,prov,ruta}}
+ async function guardar(datos,r){
+   solicitud=solicitud||crypto.randomUUID();
+   const args={p_solicitud:solicitud,p_factura:datos,p_abonos:r.pagos};
+   const firma=JSON.stringify(args);
+   if(intento&&intento!==firma)throw Error('El envío anterior sigue sin confirmar. Revisa el historial antes de hacer cambios.');
+   intento=firma;
+   let resp;
+   try{resp=await conTimeout(sb.rpc('prov_factura_con_abonos',args),25000)}catch{}
+   if(resp?.error?.code==='P0001'||resp?.error?.code==='42501'||resp?.error?.code==='PGRST202'){
+     intento=null;
+     throw Error(resp.error.code==='P0001'?resp.error.message:'No se pudo registrar la factura con abonos. Revisa el acceso al servicio.');
+   }
+   const v=resp?.data;
+   if(resp?.error||v?.ok!==true||v.factura_id!==datos.proveedor_id+'__id_'+solicitud||
+      Math.round(Number(v.abonado)*100)!==r.suma||Math.round(Number(v.pendiente)*100)!==r.total-r.suma)
+     throw Error('No se confirmó el envío. Reintenta sin cambiar los datos o revisa el historial.');
+   datos.id=v.factura_id;datos.abonado=v.abonado;
+   intento=null;
+ }
+ return {reiniciar,pintar,revisar,enfocar,foto,recordar,guardar,incierto:()=>!!intento};
 })();
 
 function abrirFactura(facId, modoGlobal){
@@ -3712,7 +3888,13 @@ async function guardarFactura(){
       msg.className='modal-msg error';msg.textContent=aviso;return;
     }
   }
-  if(borradorFoto&&!document.getElementById('fRevisada')?.checked){pasosFactura.avisar('Confirma los datos de la factura.',document.getElementById('fRevisada'));return}
+  const cuentaAlGuardar=currentUserApp;
+  const abonos=FAC_EDIT?null:abonosIniciales.revisar(),conAbonos=!!abonos?.pagos.length;
+  if(abonos?.error){abonosIniciales.enfocar(abonos);return}
+  if(!conAbonos&&abonosIniciales.incierto()){pasosFactura.avisar('Revisa el historial antes de volver a guardar.');return}
+  if((borradorFoto||conAbonos)&&!document.getElementById('fRevisada')?.checked){
+    pasosFactura.avisar(conAbonos?'Confirma los abonos y el saldo pendiente.':'Confirma los datos de la factura.',document.getElementById('fRevisada'));return;
+  }
   msg.textContent='';
   var num=document.getElementById('fNum').value.trim();
   var monto=parseFloat(document.getElementById('fMonto').value);
@@ -3723,17 +3905,19 @@ async function guardarFactura(){
   var provDestino=FAC_EDIT?FAC_EDIT.proveedor_id:FAC_PROV_SEL;
   if(!FAC_EDIT && !provDestino){ msg.className='modal-msg error'; msg.textContent='Elige un proveedor.'; return; }
   if(!monto||monto<=0){ pasosFactura.avisar('Escribe un monto válido.',document.getElementById('fMonto')); return; }
-  if(!FAC_EDIT&&num&&(DATA.facturasPorProv?.[provDestino]||[]).some(f=>f.num===num&&+f.monto===monto)&&!confirm('Ya existe una factura con el mismo número y monto. ¿Es otra entrega distinta?'))return;
+  if(!FAC_EDIT&&!conAbonos&&num&&(DATA.facturasPorProv?.[provDestino]||[]).some(f=>f.num===num&&+f.monto===monto)&&!confirm('Ya existe una factura con el mismo número y monto. ¿Es otra entrega distinta?'))return;
   guardandoFac=true;document.querySelector('#modalFactura .modal').inert=true;
   var btn=document.getElementById('fConfirm'); btn.disabled=true; btn.innerHTML='<span class="loader"></span>';
   try{
     var fotoUrl=FAC_FOTO_URL;
-    if(FAC_FOTO_NUEVA){
+    if(FAC_FOTO_NUEVA&&!FAC_EDIT)fotoUrl=abonosIniciales.foto(FAC_FOTO_NUEVA,provDestino);
+    if(FAC_FOTO_NUEVA&&(!fotoUrl||FAC_EDIT)){
       var ext=(FAC_FOTO_NUEVA.name.split('.').pop()||'jpg').toLowerCase();
       var ruta=provDestino+'/'+Date.now()+'_'+Math.random().toString(36).substr(2,5)+'.'+ext;
       var up=await sb.storage.from('prov-fotos').upload(ruta, FAC_FOTO_NUEVA, {cacheControl:'0', upsert:false});
       if(up.error) throw up.error;
       fotoUrl=ruta;
+      if(!FAC_EDIT)abonosIniciales.recordar(FAC_FOTO_NUEVA,provDestino,ruta);
     }
     var datos={
       num:num||null, monto:monto, llegada:llegada, vence:vence,
@@ -3746,6 +3930,11 @@ async function guardarFactura(){
     if(FAC_EDIT){
       var ru=await sb.from('prov_facturas').update(datos).eq('id',FAC_EDIT.id);
       if(ru.error) throw ru.error;
+    } else if(conAbonos){
+      if(!cuentaAlGuardar||cuentaAlGuardar!==currentUserApp||FAC_PROV_SEL!==provDestino)
+        throw Error('Cambió la sesión o el proveedor. Revisa la factura antes de guardar.');
+      datos.proveedor_id=provDestino;
+      await abonosIniciales.guardar(datos,abonos);
     } else {
       datos.id=provDestino+'__id_'+Date.now()+'_'+Math.random().toString(36).substr(2,5);
       datos.proveedor_id=provDestino;
@@ -3761,14 +3950,14 @@ async function guardarFactura(){
     guardandoFac=false;document.querySelector('#modalFactura .modal').inert=false;
     btn.disabled=false; btn.textContent='Guardar factura';
     cerrarFactura();
-    toast(esNueva?'Factura creada.':'Factura actualizada.');
+    toast(conAbonos?'Factura y abonos guardados.':esNueva?'Factura creada.':'Factura actualizada.');
     if(!await cargarDatos(true)){toast('Factura guardada. Recarga la página para ver los saldos actuales.','error');return;}
     irDetalle(irProv);
     if(esNueva||nuevaLectura)sugerirPedidoFactura(documento);
   }catch(e){
     guardandoFac=false;document.querySelector('#modalFactura .modal').inert=false;
     msg.className='modal-msg error'; msg.textContent='Error: '+(e.message||e);
-    btn.disabled=false; btn.textContent='Guardar factura';
+    btn.disabled=false; pasosFactura.actualizar();
   }
 }
 
