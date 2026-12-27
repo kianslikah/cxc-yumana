@@ -818,6 +818,42 @@
 .lp .ym-ir{color:var(--lp-active);font-weight:600;display:inline-block;padding:10px 0}
 .lp .pc-wrap .ym-parte small{text-align:left}
 #pc-fallo{color:var(--text);margin:8px 0}
+.lp .hm-inicio{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:16px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.lp .hm-inicio article{border-radius:18px;padding:clamp(16px,2vw,24px);overflow-wrap:anywhere}
+.lp .hm-agenda{background:linear-gradient(130deg,#d4a24e10,transparent 70%),var(--lp-panel);border-color:#d4a24e55}
+.lp .hm-cab,.lp .hm-envio,.lp .hm-cuota{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lp .hm-inicio h3{margin:0;font-size:18px;line-height:1.3}
+.lp .hm-inicio small{display:block;color:var(--lq-mute);font-size:14px;line-height:1.45;margin:4px 0 0;letter-spacing:0;font-weight:400}
+.lp .hm-inicio .hm-oro{color:var(--acento)}
+.lp .hm-inicio .lp-link{font-size:14px;min-height:38px;justify-content:start;color:var(--acento);text-align:left;white-space:normal}
+.lp .hm-inicio .hm-grande{display:block;font-size:clamp(27px,3vw,36px);letter-spacing:-.04em;font-weight:600;line-height:1.2}
+.lp .hm-inicio .hm-pend{display:block;font-size:20px;margin-block:4px;line-height:1.4;font-weight:500}
+.lp .hm-inicio :is(.hm-fila,.hm-proveedor){padding:0;margin:10px 0 0;border:0;border-top:1px solid var(--lq-line);background:none;border-radius:0}
+.lp .hm-inicio :is(.hm-fila,.hm-proveedor)>summary{padding:11px 0 3px;margin:0;display:flex;align-items:center;gap:8px;list-style:none;font-size:15px;font-weight:500}
+.lp .hm-inicio summary::-webkit-details-marker{display:none}
+.lp .hm-inicio :is(.hm-fila,.hm-proveedor)>summary:after{content:'›';color:var(--acento);font-size:21px;line-height:1;margin-left:auto}
+.lp .hm-inicio :is(.hm-fila,.hm-proveedor)[open]>summary:after{transform:rotate(90deg)}
+.lp .hm-inicio summary>b,.lp .hm-inicio .lq-row b{margin-left:auto;flex-shrink:0}
+.lp .hm-inicio :is(.hm-fila,.hm-proveedor)>summary:has(b):after{margin-left:0}
+.lp .hm-inicio .lq-row{align-items:baseline;gap:9px;padding:10px 0 5px;margin-top:9px;font-size:14px}
+.lp .hm-inicio .hm-doc{margin-top:10px;background:var(--bg-2);padding:10px 12px;border-radius:10px}
+.lp .hm-doc .lq-row{margin:0;padding:0;border:0}
+.lp .hm-cuota,.lp .hm-envio{font-size:15px;border-top:1px solid var(--lq-line);padding-top:12px;margin-top:12px}
+.lp .hm-cuota strong,.lp .hm-envio b{font-weight:550;color:var(--acento)}
+.lp .hm-cuota .lp-link,.lp .hm-envio b{flex-shrink:0;font-size:14px}
+.lp .hm-meta{border-top:1px solid var(--lq-line);padding-top:16px;margin-top:16px}
+.lp .hm-inicio .lp-quick summary{margin-top:12px}
+.lp .hm-cuentas{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-size:15px;padding:6px 0 3px}
+.lp .hm-cuentas b{font-weight:550}
+.lp .hm-inicio .hm-grande+.hm-cuentas{margin-top:2px}
+@media(max-width:760px){
+ .lp .hm-inicio{grid-template-columns:minmax(0,1fr);gap:12px}
+ .lp .hm-inicio article{padding:12px 15px 16px}
+ .lp .hm-inicio small{font-size:13px}
+ .lp .hm-inicio h3{font-size:17px}
+ .lp .hm-cuentas{font-size:14px;gap:4px 10px}
+}
+
 </style>
 </head>
 <body>
@@ -3881,6 +3917,53 @@ function libroPedidosLQ(r,x,lista=r.pedidos?.lista){
   }
   return {meses,items,docs,asignadas,alertas,tope:b.tope,actual:mes,libre:x.sinPlan||0};
 }
+function resumenDeHoyLQ(r,o,x){
+  const p=r.plan,M=PlanLiquidez,h=x.mes[0],hoy=h.fecha;
+  const {lista,sinFecha}=M.prioridades(p,o,x);
+  const avisos=new Map(lista.filter(t=>!t.prestamo).map(t=>[x.acuerdos[t.indice].id,t]));
+  // Primero consolidar cuotas por registro. El número impreso puede repetirse.
+  const porId=new Map(),grupos=new Map();
+  for(const t of h.partes){
+    if(!t.factura)continue;
+    const f=t.factura,a=avisos.get(f.id);
+    if(!porId.has(f.id)){
+      const linea={f,a,monto:0,prevista:''};
+      porId.set(f.id,linea);
+      if(!grupos.has(f.proveedor))grupos.set(f.proveedor,{nombre:f.proveedor,filas:[],orden:5,monto:0});
+      grupos.get(f.proveedor).filas.push(linea);
+    }
+    const g=grupos.get(f.proveedor),l=porId.get(f.id);
+    l.monto+=t.monto;g.monto+=t.monto;
+    if(t.prevista&&(!l.prevista||t.prevista<l.prevista))l.prevista=t.prevista;
+    g.orden=Math.min(g.orden,a.prioridad);
+  }
+  const pagos=[...grupos.values()].sort((a,b)=>a.orden-b.orden||b.monto-a.monto);
+  for(const g of pagos)g.filas.sort((a,b)=>a.a.prioridad-b.a.prioridad||a.f.vence.localeCompare(b.f.vence));
+  const preparar=lista.filter(t=>!t.prestamo&&t.fechaPago>hoy&&t.accion<=hoy);
+  const cuotas=x.prestamos.filter(t=>t.fecha>=hoy&&t.fecha<=M.iso(h.d+7)&&(t.interes||t.capital)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  let libro=null;
+  try{if(!r.errorPedidos)libro=libroPedidosLQ(r,x)}catch{/* Seguir mostrando las facturas y los préstamos. */}
+  const envios=libro?libro.items.filter(t=>t.activo&&!t.cerrado&&t.faltan).sort((a,b)=>a.datos.llegada.localeCompare(b.datos.llegada)):[];
+  const porDia=new Map();
+  for(const t of libro?.items||[])if(t.estimado)porDia.set(t.pago,(porDia.get(t.pago)||0)+t.estimado);
+  // Las entregas ya facturadas se incluyen mediante el calendario, una sola vez.
+  const dias=x.filas.slice(0,14).map(f=>({...f,adicional:porDia.get(f.fecha)||0}));
+  const ventanas=[7,14].map(n=>{
+    const tramo=dias.slice(0,n),pedidos=M.suma(tramo,f=>f.adicional);
+    const pagos=M.suma(tramo,f=>f.pago),total=pagos+pedidos;
+    return {n,hasta:tramo.at(-1).fecha,pagos,pedidos,total};
+  });
+  const dudas=!libro||libro.alertas.length||libro.items.some(t=>t.posibles.length);
+  // Referencia independiente del plan guardado. Contar los pagos antes de cobrar.
+  // Separar el faltante inmediato de la meta para las próximas jornadas.
+  const ritmo=p.cajaPendiente?null:distribuirMetas(p.caja.total,dias,p.reserva,new Map());
+  const neto=ritmo&&h.abre?ritmo.urgente+ritmo.filas[0].meta:0;
+  const faltante=ritmo&&h.abre?Math.max(0,neto-h.neto):0;
+  const alPagar=p.cajaPendiente?null:p.caja.total+h.neto-h.pago-dias[0].adicional;
+  return {pagos,preparar,sinFecha,cuotas,libro,envios,ventanas,dudas,ritmo,neto,faltante,alPagar,porDia};
+}
+
+
 function leerLineasPedidoLQ(texto){
   return texto.split(/\r?\n/).map(v=>v.trim()).filter(Boolean).map((s,i)=>{
     const a=s.split(/\t|;|\|/).map(v=>v.trim());
@@ -4183,28 +4266,15 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     const intereses=p.prestamos.filter(t=>t.interesPorRevisar).map(t=>'<p>Confirma el interés del '+fecha(t.interesPorRevisar)+'. No se ha marcado pagado ni se incluye de nuevo.</p>');
     const cantidad=cambios.length+cierres.length;
     const revisar=avisos.length+intereses.length;
-    return `<div class="lc-sync">
+    const portada=o.vista==='metas';
+    if(portada&&!cantidad&&!revisar)return '';
+    return `<div class="lc-sync">${portada?'':`
       <div class="lp-flex"><span><strong>${p.facturas.length} facturas abiertas</strong> · ${sinCaja?'Caja por confirmar · Último saldo del':'Caja confirmada el'} ${fechaCorta(p.fechaCaja)}</span>${panel&&o.vista!=='caja'?navegar('caja','Actualizar caja'):''}</div>
-      ${sinCaja?'<small>Los abonos actualizan los pagos. Confirma el saldo cuando lo sepas para calcular metas y caja proyectada.</small>':''}
-      ${cantidad||revisar?`<details id="lc-cambios"><summary>${cantidad?'Ver '+cantidad+' cambios desde el plan guardado':'Revisar el plan'}${revisar?' · '+revisar+' por revisar':''}</summary>
+      ${sinCaja?'<small>Los abonos actualizan los pagos. Confirma el saldo cuando lo sepas para calcular metas y caja proyectada.</small>':''}`}
+      ${cantidad||revisar?`<details id="lc-cambios"><summary>${cantidad?'Ver '+cantidad+(cantidad===1?' cambio':' cambios')+' desde el plan guardado':'Revisar el plan'}${revisar?' · '+revisar+' por revisar':''}</summary>
       ${entradas.join('')+salidas.join('')+avisos.join('')+intereses.join('')}
       <small>El calendario descuenta los envíos en tránsito una vez. Los saldos de esta lista son los de cada factura.</small></details>`:''}
-      <div id="lc-conexion" role="status"></div></div>`;
-  }
-  function previstos(x){
-    const h=x.mes[0],siguientes=x.filas.filter(f=>f.pago&&f.fecha!==h.fecha).slice(0,4);
-    return `<div class="lp-layout"><article class="lp-hero"><div class="lp-over">Pagos previstos para hoy</div>
-     <div class="lp-amount" id="lp-restante">${dinero(h.pago)}</div>
-     <p>${fecha(h.fecha)} · ${leyenda()}</p>
-     ${h.pago?`<button class="lp-primary" type="button" data-ir="calendario" data-fecha="${h.fecha}">Ver pagos de hoy</button>`:navegar('calendario','Ver calendario')}
-     ${navegar('prioridades','Qué pagar primero')}
-     ${h.partes.some(t=>t.prevista)?'<small>Incluye importes pendientes de fechas anteriores.</small>':''}</article>
-     <article class="lp-balance"><h3>Próximos pagos</h3>
-      ${siguientes.map(f=>`<button type="button" class="lp-due" data-ir="calendario" data-fecha="${f.fecha}"><span class="lp-date">${fechaCorta(f.fecha)}</span><span>${esc(resumenPago(f.partes[0].titulo))}${f.partes.length>1?' y otros':''}</span><b>${dinero(f.pago)}</b><span>›</span></button>`).join('')}
-      ${x.sinPlan?navegar('acuerdos',dinero(x.sinPlan)+' sin programar','vencidas'):''}</article></div>
-      <details class="lp-quick"><summary>Última caja confirmada · ${fecha(p.fechaCaja)}</summary>
-      ${linea('Saldo histórico',p.caja.total)+linea('Reserva objetivo',p.reserva)}
-      <small>El saldo anterior no indica lo que puedes retirar o invertir hoy.</small></details>`;
+      ${portada?'':'<div id="lc-conexion" role="status"></div>'}</div>`;
   }
   function recibidos(d){
     const f=r.dias.find(t=>t.fecha===d);
@@ -4242,55 +4312,146 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
   const leyenda=()=>o.calendario==='base'?'Pagos base':'Con abonos';
   const simulado=x=>x.urgente?alerta('Faltan '+dinero(x.urgente)+' antes de poder cobrar. El cierre supone ese aporte adicional.'):'';
   const diferencia=(x)=>x.riesgo?`<div class="lp-aviso">Sin más cobros, faltarían <b>${dinero(x.riesgo.falta)}</b> el ${fecha(x.riesgo.fecha)}.${x.riesgo.hasta?' Último día para reunirlo · '+fecha(x.riesgo.hasta)+'.':''}</div>`:'';
-  function metas(x){
-    const h=x.mes[0],fin=x.mes.at(-1),m=h.meta,anotado=!!o.avances[h.fecha],pendiente=Math.max(0,m-h.neto);
-    const porcentaje=m?Math.min(100,Math.max(0,h.neto*100/m)):0;
-    const siguientes=x.filas.filter(f=>f.pago>0).slice(0,3);
-    const saldoMes=Math.max(0,x.neto-M.suma(x.mes,f=>f.neto));
-    const mensaje=!m?'Hoy no hay meta':!anotado?'Meta neta de hoy':pendiente?'Te falta generar hoy':'Meta de hoy cumplida';
-    const valor=!m?0:pendiente;
-    const totalHoy=!anotado?'Sin avance anotado':h.neto<0?'Gasto neto de '+dinero(-h.neto):'Llevas '+dinero(h.neto);
-    return `<div class="lp-layout">
-      <article class="lp-hero">
-        <div class="lp-over">${mensaje}</div>
-        <div class="lp-amount" id="lp-restante">${dinero(valor)}</div>
-        <div class="lp-pista">${m?'Cobros después de gastos':h.abre?'Ya tienes cubierto el objetivo.':'Los cobros de hoy cuentan como extra.'}</div>
-        <div class="lp-meter"><i style="width:${porcentaje}%"></i></div>
-        <div class="lp-flex lp-scale"><span>${totalHoy}</span><span>Meta ${dinero(m)}</span></div>
-        <details id="lp-anotar" class="lp-quick">
-         <summary>${anotado?'Editar avance de hoy':'Anotar cobros y gastos'}</summary>
-         <form class="lp-form" data-avance="${h.fecha}">${entrada('cobro','Cobros nuevos',o.avances[h.fecha]?.cobro)}${entrada('gasto','Gastos',o.avances[h.fecha]?.gasto)}
-         <button>Anotar avance</button>${anotado?`<button type="button" data-quitar="${h.fecha}">Borrar</button>`:''}</form>
-         <p>Escribe el acumulado desde el corte. Deja fuera los pagos del calendario. Al editar reemplazas la cifra anterior.</p>
-        </details>
-      </article>
-      <article class="lp-balance">
-        <div class="lp-over">Caja del corte</div><div class="lp-mid">${dinero(p.caja.total)}</div>
-        ${linea('Pagos previstos para hoy',h.pago)}
-        ${linea('Caja al cumplir la meta de hoy',h.cierreMeta)}
-        ${panel?navegar('caja','Actualizar caja'):`<small>Consulta sin conexión</small>`}
-      </article>
-    </div>
-    ${simulado(x)}
-    <div class="lp-layout lp-bottom">
-      <article class="lp-upcoming">
-       <div class="lp-flex"><h3>Próximos pagos</h3>${navegar('prioridades','Qué pagar primero')}</div>
-       ${siguientes.map(f=>{
-         const grupos=[...new Set(f.partes.map(t=>resumenPago(t.titulo)))];
-         const etiqueta=grupos.slice(0,2).join(grupos.length>2?', ':' y ')+(grupos.length>2?' y '+(grupos.length-2)+' más':'');
-         return `<button type="button" class="lp-due" data-ir="calendario" data-fecha="${f.fecha}"><span class="lp-date">${fechaCorta(f.fecha)}</span><span>${esc(etiqueta)}</span><b>${dinero(f.pago)}</b><span aria-hidden="true">›</span></button>`;
-       }).join('')||'<p>Sin pagos programados.</p>'}
-       ${x.sinPlan?navegar('acuerdos',dinero(x.sinPlan)+' sin programar','vencidas'):''}
-      </article>
-      <article class="lp-end">
-        <div class="lp-flex"><h3>Hasta el ${fechaCorta(fin.fecha)}</h3>${navegar('calendario','Ajustar','opciones')}</div>
-        <p>${nombres[o.modo]} · ${leyenda()}</p>
-        ${linea('Neto por reunir',saldoMes)}
-        ${linea('Caja prevista si cumples',x.caja)}
-        ${x.caja<p.reserva?`<small>El cierre quedaría ${dinero(p.reserva-x.caja)} por debajo de tu reserva.</small>`:`<small>Reserva de referencia · ${dinero(p.reserva)}</small>`}
-      </article>
-    </div>${diferencia(x)}`;
+  function agendaHoy(x,b){
+    const h=x.mes[0],hoy=h.fecha,cuotas=b.cuotas,cuota=t=>{
+      const d=M.dia(t.fecha)-h.d;
+      const cuando=!d?'Hoy':d===1?'Mañana':'En '+d+' días';
+      return `<div class="hm-cuota"><div><strong>${cuando} · Préstamo · ${fechaCorta(t.fecha)}</strong>
+       <small>${t.capital?'Interés '+dinero(t.interes)+' · Capital voluntario '+dinero(t.capital):'Interés mensual'}</small></div>
+       ${navegar('prestamos',dinero(t.interes+t.capital))}</div>`;
+    };
+    const detalle=({f,a,monto,prevista})=>{
+      const plazo=a.tipo==='flexible'&&a.limite&&!a.riesgo&&!f.revisarCondicion?M.dia(a.limite)-M.dia(hoy)-a.margen:0;
+      const condicion=a.riesgo?'Revisar plazo de envío':f.revisarCondicion||f.ajustePendiente?'Confirmar condiciones':a.tipo==='flexible'?'Confirma el margen antes de aplazar':tiposAviso[a.tipo];
+      return `<div class="hm-doc">
+       ${linea('Factura '+esc(f.numero)+' · '+medio(f.medio),monto)}
+       <small>${historial(f)} · Saldo ${dinero(f.saldo)} · Registro ${esc(f.id.slice(-8))}</small>
+       ${prevista?`<small>Pago pendiente del ${fechaCorta(prevista)}</small>`:''}
+       ${f.transito?`<small>Ya en tránsito ${dinero(f.transito)}</small>`:''}
+       <small>${condicion}${a.limite?' · Límite '+fechaCorta(a.limite):''}${a.margen?' · Envío con '+a.margen+' días de margen':''}</small>
+       ${plazo>0?`<small>Margen según el aviso · ${plazo} día${plazo===1?'':'s'} antes del límite de envío. Comprueba los días de cierre.</small>`:''}
+       ${f.nota?`<small>${esc(f.nota)}</small>`:''}
+       ${navegar('acuerdos','Ver acuerdo','[data-acuerdo=&quot;'+a.indice+'&quot;]')}</div>`;
+    };
+    const grupo=g=>{
+      const n=g.filas.length,t=g.filas[0].a;
+      const pronto=g.filas.some(l=>l.f.revisarCondicion||l.f.ajustePendiente);
+      const etiqueta=t.riesgo?'Riesgo de retraso':pronto?'Confirmar condiciones':t.tipo==='flexible'?'Margen por confirmar':tiposAviso[t.tipo];
+      return `<details class="hm-proveedor"><summary><span>${esc(g.nombre)}
+        <small>${n} factura${n===1?'':'s'} · <span class="${g.orden<=1||pronto?'hm-oro':''}">${etiqueta}</span></small></span>
+        <b>${dinero(g.monto)}</b></summary>${g.filas.map(detalle).join('')}</details>`;
+    };
+    const siguiente=x.filas.find(f=>f.fecha>hoy&&f.pago);
+    const proximo=!h.pago&&siguiente&&(siguiente.partes.some(t=>t.factura)||!cuotas.some(t=>t.fecha===siguiente.fecha));
+    const previos=b.preparar.map(t=>{
+      const f=x.acuerdos[t.indice];
+      return linea(esc(f.proveedor)+' · '+esc(f.numero)+'<small>Pago del '+fechaCorta(t.fechaPago)+' · '+(t.riesgo?'Revisa el tiempo de envío':tiposAviso[t.tipo])+'</small>',t.monto);
+    });
+    const sinFecha=b.sinFecha.map(t=>{
+      const f=x.acuerdos[t.indice];
+      return linea(esc(f.proveedor)+' · '+esc(f.numero)+'<small>'+historial(f)+' · Saldo '+dinero(f.saldo)+' · Registro '+esc(f.id.slice(-8))+'</small>',t.monto);
+    });
+    return `<article class="hm-agenda">
+      <div class="hm-cab"><h3>Pagos de hoy</h3>${navegar('prioridades','Prioridades')}</div>
+      <strong class="hm-grande hm-oro" id="hm-hoy">${dinero(h.pago)}</strong>
+      ${h.pago?`<small>${leyenda()}${b.pagos.length?' · Toca el proveedor para ver sus facturas.':''}</small>`:'<small>Sin pagos programados para hoy.</small>'}
+      ${cuotas.filter(t=>t.fecha===hoy).map(cuota).join('')}
+      ${b.pagos.map(grupo).join('')}
+      ${proximo?`<button type="button" class="lp-link" data-ir="calendario" data-fecha="${siguiente.fecha}">Próximo pago · ${fechaCorta(siguiente.fecha)} · ${dinero(siguiente.pago)} ›</button>`:''}
+      ${cuotas.filter(t=>t.fecha>hoy).map(cuota).join('')}
+      ${p.prestamos.filter(t=>t.interesPorRevisar).map(t=>`<small class="hm-oro">Confirma el interés del ${fechaCorta(t.interesPorRevisar)} en Actualizar caja. Está fuera de los totales.</small>`).join('')}
+      ${previos.length?`<details class="hm-fila"><summary>Gestionar hoy para pagar después (${previos.length})</summary>${previos.join('')}<small>Estos importes se cuentan en la fecha prevista de pago.</small>${navegar('prioridades','Revisar plazos')}</details>`:''}
+      ${sinFecha.length?`<details class="hm-fila"><summary>Vencido sin programar · ${dinero(x.sinPlan)}</summary>${sinFecha.join('')}<small>Fuera de las metas hasta que programes el abono.</small>${navegar('acuerdos','Ver vencidas','vencidas')}</details>`:''}
+    </article>`;
   }
+  function cajaHoy(x,b){
+    const h=x.mes[0],actualizado=!!o.avances[h.fecha],corte=p.caja;
+    const medios=['efectivo','zelle','usdt'];
+    const faltan=medios.map(k=>({k,monto:M.suma(h.partes.filter(t=>t.medio===k),t=>t.monto)-corte[k]})).filter(t=>t.monto>0);
+    const desglose=medios.map(k=>`<div><small>${medio(k)}</small><b>${dinero(corte[k])}</b></div>`).join('');
+    const cuentas=`<div class="hm-cuentas">${desglose}</div>`;
+    const ajuste=panel?navegar('caja','Actualizar caja'):'';
+    const falta=sinCaja?0:Math.max(0,p.reserva-b.alPagar);
+    const referencia=b.dudas||p.prestamos.some(t=>t.interesPorRevisar)?'<small class="hm-oro">Estimación parcial. Revisa los pedidos o intereses pendientes antes de decidir.</small>':'';
+    const meta=!h.abre?dinero(0):sinCaja?'Por calcular':dinero(b.faltante);
+    const periodo=b.ventanas[1];
+    const nota=h.abre?'Neto después de gastos para proteger '+dinero(p.reserva)+' hasta el '+fechaCorta(periodo.hasta)+'.':'Día sin meta. Los cobros cuentan como extra y los pagos siguen vigentes.';
+    return `<article class="hm-caja"><div class="hm-cab"><h3>Caja del corte</h3>${ajuste}</div>
+      ${sinCaja?`<strong class="hm-pend">Por confirmar</strong>
+        <details class="hm-fila"><summary>Último saldo · ${fecha(p.fechaCaja)}</summary>
+          ${cuentas}${linea('Total histórico',corte.total)}</details>`:
+       `<strong class="hm-grande" id="hm-corte">${dinero(corte.total)}</strong>${cuentas}
+        ${faltan.map(t=>`<small class="hm-oro">Al corte faltaban ${dinero(t.monto)} en ${medio(t.k)} para los pagos asignados de hoy.</small>`).join('')}
+        ${actualizado?linea('Neto desde el corte',h.neto):''}
+        ${linea('Después de los pagos de hoy',b.alPagar)}
+        <small class="${falta?'hm-oro':''}">${falta?'Faltarían '+dinero(falta)+' para la reserva.':'Quedarían '+dinero(b.alPagar-p.reserva)+' sobre la reserva de hoy.'}</small>`}
+      ${b.porDia.has(h.fecha)?`<small>${sinCaja?'Se prevén':'El saldo proyectado incluye'} ${dinero(b.porDia.get(h.fecha))} de pedidos por facturar hoy.</small>`:''}
+      <div class="hm-meta"><h3>${!h.abre?'Meta de hoy':sinCaja?'Neto por generar hoy':b.faltante?'Te falta generar hoy':'Meta de hoy cubierta'}</h3>
+      <strong class="${sinCaja&&h.abre?'hm-pend':'hm-grande hm-oro'}" id="lp-restante">${meta}</strong>
+      <small>${sinCaja&&h.abre?'Confirma efectivo, Zelle y USDT para calcular la meta con tu reserva de '+dinero(p.reserva)+'.':nota}</small>
+      ${!sinCaja?`${b.ritmo.urgente>0?`<small class="hm-oro">Al corte faltaban ${dinero(b.ritmo.urgente)} para proteger la reserva antes de cobrar.${h.abre?' Ya están incluidos en la meta.':''}</small>`:''}
+        ${h.abre&&actualizado?`<small>Meta ${dinero(b.neto)} · Neto anotado ${dinero(h.neto)}</small>`:''}
+        ${referencia}<details id="lp-anotar" class="lp-quick"><summary>${actualizado?'Editar avance de hoy':'Anotar cobros y gastos'}</summary>
+        ${formAvance(h)}<small>Escribe el acumulado desde el corte. Al editar reemplazas la cifra anterior.</small></details>`:''}</div>
+    </article>`;
+  }
+  function vistazoHoy(x){
+    const b=resumenDeHoyLQ(r,o,x),h=x.mes[0];
+    const periodos=b.ventanas.map(t=>{
+      const cubrir=sinCaja?0:p.caja.total+h.neto-p.reserva-t.total;
+      return `<details class="hm-fila"><summary><span>${t.n} días <small>Hasta el ${fechaCorta(t.hasta)}</small>${sinCaja?'':`<small class="${cubrir<0?'hm-oro':''}">${cubrir<0?'Faltan '+dinero(-cubrir)+' netos':'Reserva cubierta'}</small>`}</span><b>${dinero(t.total)}</b></summary>
+         ${linea('Facturas y préstamos del plan',t.pagos)}
+         ${t.pedidos?linea('Pedidos sin facturar · estimado',t.pedidos):''}
+         ${sinCaja?'<small>Confirma la caja para calcular cuánto falta.</small>':linea(cubrir<0?'Neto por reunir para mantener la reserva':'Sobre la reserva tras esos pagos',Math.abs(cubrir))}
+         <small>Incluye hoy. Sin contar futuros cobros, gastos ni facturas sin programar.</small></details>`;
+    });
+    const libro=b.libro,envios=b.envios;
+    function pedidos(){
+      if(!libro)return '<small>Sin datos de pedidos. Actualiza antes de comprar.</small>';
+      const mes=libro.actual,esteMes=libro.items.filter(t=>!t.cotiza&&t.datos.fecha.slice(0,7)===mes);
+      const a=libro.meses.get(mesPedido)||libro.meses.get(mes);
+      // Limitar por el tope y por la caja sin suponer ventas, solo hasta el horizonte comprobado.
+      let financiable=null;
+      if(!sinCaja&&!b.dudas&&a.mes>=mes){
+        try{
+          const base=presupuestoLQ(r,o,x,0);
+          const tramo=base.periodos.find(t=>t.fin.slice(0,7)>=a.mes);
+          if(!base.incierto&&tramo)financiable=Math.max(0,Math.min(a.margen,tramo.caja.margen));
+        }catch{/* La agenda sigue disponible si faltan datos para el presupuesto. */}
+      }
+      const porRecibir=envios.filter(t=>t.datos.llegada<=h.fecha).sort((a,b)=>b.datos.llegada.localeCompare(a.datos.llegada));
+      const orden=t=>`<div class="hm-envio"><span>${esc(t.datos.marca)} · ${t.faltan} por recibir
+       <small>${esc(t.proveedor)} · Pedido del ${fechaCorta(t.datos.fecha)}</small></span>
+       <b>${t.datos.llegada<h.fecha?'Revisar ':t.datos.llegada===h.fecha?'Hoy (est.)':fechaCorta(t.datos.llegada)}${t.datos.llegada<h.fecha?fechaCorta(t.datos.llegada):''}</b></div>`;
+      return `${porRecibir.slice(0,2).map(orden).join('')}
+        ${envios.length>2||envios.length>porRecibir.length?`<details class="hm-fila"><summary>${envios.length} pedidos por recibir</summary>${envios.map(orden).join('')}</details>`:!envios.length?'<small>Sin despachos pendientes registrados.</small>':''}
+        ${linea('Total pedido en '+tituloMes(mes+'-01').split(' ')[0],M.suma(esteMes,t=>t.pedido))}
+        <details class="hm-fila"><summary><span>${a.margen<0?'Exceso sobre el tope':a.revisar?'Margen por revisar':'Margen hasta el tope'}<small>Pagos de ${tituloMes(a.mes+'-01')}</small></span><b>${dinero(Math.abs(a.margen))}</b></summary>
+         ${linea('Tope mensual',libro.tope)+linea('Pagado o en tránsito',a.aplicado)+linea('Facturas pendientes',a.facturas)+linea('Pedidos sin facturar',a.pedidos)}
+         <small>Lo pedido en el mes usa el valor original registrado, sin cotizaciones. El tope se calcula por mes de pago. Para cambiar de mes, abre Pedidos.</small>
+         ${financiable!==null?`<small>Se comprueban los pagos hasta fin de ${tituloMes(a.mes===mes?x.vuelta:a.mes+'-01')}, sin sumar nuevos ingresos. Descuenta los gastos que falten${x.sinPlan?' y revisa los '+dinero(x.sinPlan)+' sin programar':''}.</small>` :''}
+         ${navegar('compras','Revisar capacidad de compra')}</details>
+        ${financiable!==null?linea('Pedido adicional con caja del corte',financiable):'<small>Capacidad de compra por confirmar. El margen es solo el espacio hasta el tope.</small>'}
+        ${b.dudas?'<small class="hm-oro">Hay entregas por conciliar. El margen es provisional.</small>':''}`;
+    }
+    const restantes=Math.max(0,x.neto-M.suma(x.mes,f=>f.neto));
+    return `<div class="hm-inicio">
+      ${agendaHoy(x,b)}${cajaHoy(x,b)}
+      <article><div class="hm-cab"><h3>Próximos pagos</h3>${navegar('calendario','Calendario')}</div>
+       ${periodos.join('')}<small>Son acumulados desde hoy, sin contar ingresos futuros.</small>
+       ${b.dudas?'<small class="hm-oro">Previsión parcial. Comprueba los pedidos.</small>':''}
+       ${recibidos(h.fecha)}
+       <details class="hm-fila"><summary>Cómo se calcula la meta</summary>
+       <small>Se reparte el neto necesario en las jornadas de venta de los próximos 14 días. Los pagos se cubren antes de cobrar cada día. Se incluyen los pedidos pendientes con fecha de pago y el capital voluntario del plan. Al anotar cobros y gastos cambia lo que falta.</small>
+       <small>Los cobros de los tres sistemas pueden estar incompletos. Quedan fuera de la caja hasta que los concilies. Se excluyen de la meta los saldos sin fecha.</small>
+       ${!sinCaja?`<small>El calendario conserva su propio objetivo · ${nombres[o.modo]} · ${leyenda()}. Su cálculo usa facturas y préstamos.</small>
+       ${linea('Meta de hoy del calendario',h.meta)+linea('Neto por reunir en el mes',restantes)+linea('Caja prevista al cumplirlo',x.caja)}
+       ${simulado(x)}${diferencia(x)}${navegar('calendario','Ajustar calendario','opciones')}`:''}</details>
+      </article>
+      <article><div class="hm-cab"><h3>Pedidos</h3>${navegar('pedidos','Ver pedidos')}</div>${pedidos()}</article>
+    </div>`;
+  }
+
   function compararFechas(x){
     if(pruebaMes)return '';
     const opcion=o.calendario==='base'?'abonos':'base';
@@ -5402,7 +5563,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     else if(vista==='prioridades')cuerpo=ordenPagos(x);
     else if(vista==='acuerdos')cuerpo=acuerdos(x);
     else if(vista==='caja')cuerpo=caja(x);
-    else cuerpo=sinCaja?previstos(x):metas(x);
+    else cuerpo=vistazoHoy(x)+movimientos();
     c.innerHTML=`<section class="lq lp${vista==='calendario'?' lp-amplia':''}">
       <header class="lp-top"><div><h1>Liquidez</h1><small>${fecha(r.fecha)} · ${r.hora}</small></div>
         <div class="lp-tools">
@@ -5413,7 +5574,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         </div></header>
       <div id="lp-estado" role="status"></div>
       <div class="lp-nav">${botones('vista',opciones)}</div>
-      ${vista==='pedidos'?'<small id=lc-conexion role=status></small>':movimientos()}
+      ${vista==='pedidos'||vista==='metas'?'<small id=lc-conexion role=status></small>':movimientos()}
       <div id="lp-alerta" role="alert" class="lq-warn"></div>
       ${cuerpo}
     </section>`;
