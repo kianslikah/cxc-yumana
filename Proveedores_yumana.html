@@ -928,6 +928,51 @@
 .ym-doc pre,#pc-extraido{font-size:13px;max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 .ym-doc input{width:auto;accent-color:var(--gold)}
 .ym-doc summary,.ym-doc b{font-weight:600}
+.ym-bs{font-variant-numeric:tabular-nums}
+.ym-bs b,.ym-bs strong{color:var(--text)}
+.ym-bs small{display:block;font-size:12px;line-height:1.4}
+.ym-bs .ym-cab,.ym-bs .ym-modos,.ym-bs .ym-suma{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ym-bs .ym-modos{margin:10px 0}
+.ym-bs .ym-modos button{flex:1;min-height:38px;color:var(--text-2)}
+.ym-bs button[aria-pressed=true],.ym-bs button.ym-usar{background:var(--gold);color:var(--bg);font-weight:600}
+.ym-bs .ym-producto{border-top:1px solid var(--border);padding:10px 0}
+.ym-bs .ym-nombre{display:flex;align-items:flex-start;gap:8px}
+.ym-bs .ym-nombre button{padding:0;border:0;font-size:14px;line-height:1.4;text-align:left;color:var(--text);font-weight:600;overflow-wrap:anywhere}
+.ym-bs .ym-nombre button:last-child{flex-shrink:0;white-space:nowrap;margin-left:auto;color:var(--text-2);font-weight:500;font-size:12px;padding:1px 0 4px 6px}
+.ym-bs .ym-valores{display:grid;grid-template-columns:minmax(54px,.8fr) minmax(75px,1.1fr) minmax(78px,1.3fr);gap:7px;align-items:end}
+.ym-bs .ym-valores label,.ym-bs .ym-valores div{min-width:0;font-size:12px;text-align:right}
+.ym-bs .ym-valores label{text-align:left}
+.ym-bs input,.ym-bs textarea{box-sizing:border-box;width:100%;display:block;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:7px;margin-top:3px;font-size:16px}
+.ym-bs input:focus,.ym-bs textarea:focus{outline:1px solid var(--gold)}
+.ym-bs [hidden]{display:none!important}
+.ym-bs output{display:block;font-size:14px;font-weight:600;color:var(--text)}
+.ym-bs .ym-resumen{border-top:1px solid var(--border);margin:10px 0 0;padding:10px 0 3px}
+.ym-bs .ym-usar{width:100%;margin-top:7px;min-height:40px}
+.ym-bs .ym-aviso{color:var(--gold)}
+.ym-bs .ym-catalogo details{margin-top:3px}
+.ym-bs .ym-catalogo summary{font-size:12px;color:var(--text-2)}
+.ym-bs .ym-catalogo p{margin:5px 0}
+.ym-bs .ym-edicion button{margin:6px 5px 3px 0}
+.ym-bs .ym-edicion textarea{resize:vertical}
+
+.ym-bs .ym-excel{width:100%;margin:9px 0 3px}
+.ym-bs .ym-revisar{display:flex;gap:7px;align-items:center;color:var(--gold)}
+.ym-bs .ym-revisar input{width:17px;height:17px;margin:0}
+.ym-bs button:disabled{cursor:default;opacity:.58}
+.ym-bs .ym-origen{font-size:12px;color:var(--gold)}
+.ym-bs.ym-con-excel .ym-excel{float:right;width:auto;padding:3px 7px;margin:6px 0}
+.ym-bs.ym-con-excel .ym-estado{padding:10px 0;margin:0}
+.ym-bs .ym-lista{clear:both}
+.ym-bs .ym-vinculada>.ym-aviso{display:none}
+.ym-bs .ym-vinculada .ym-origen{display:inline-block}
+.ym-bs .ym-vinculada .ym-catalogo{float:right;max-width:66%;margin-bottom:2px}
+.ym-bs .ym-vinculada .ym-catalogo details{margin:0}
+.ym-bs .ym-vinculada .ym-catalogo small,.ym-bs .ym-vinculada .ym-catalogo summary{font-size:11px;line-height:18px}
+.ym-bs .ym-vinculada .ym-catalogo:has(details[open]){float:none;max-width:none}
+.ym-bs .ym-valores{clear:both}
+.ym-bs .ym-producto:last-child{padding-bottom:12px}
+.ym-bs .ym-estado{margin-top:3px}
+
 .lp .ym-criterio{grid-column:1/-1;line-height:1.5;overflow-wrap:anywhere}.lp .ym-import{margin:12px 0}.lp .ym-import input[type=file]{padding:10px 0;font-size:16px}
 .lp .ym-parte,.lp #pc-analisis{padding:14px;margin:12px 0;line-height:1.5;overflow-wrap:anywhere}
 .lp #pc-analisis{border-left:2px solid var(--lp-active)}
@@ -1198,7 +1243,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261227-recepcion';
+const APP_VERSION='v20261227-costos';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -2636,11 +2681,89 @@ const lectorYM=(()=>{
    }
    return duda;
  }
- function analizar(rows,foto=false){
+ // Los importes en Bs. solo sirven para verificar las unidades. Nunca son costos en USD.
+ const normalFoto=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+ const enBs=t=>/\b(?:BOLIVAR(?:ES)?|VES)\b|\bBS(?:\s*\.|\s*[:)]|\s*\d|\s*$)|\(\s*BS\b/m.test(normalFoto(t));
+ const esReversa=t=>/\b(?:NOTA\s+DE\s+CREDITO|DEVOLUCION)\b/.test(normalFoto(t));
+ const encabezadoBs=t=>/\b(?:CANT(?:IDAD)?|UDS|UNIDADES|QTY)\b.*\b(?:CONCEPTO|DESCRIPCION|DETALLE|PRODUCTO|ARTICULO)\b.*\b(?:PRECIO|P[.]?\s*U|UNITARIO|COSTO)\b/.test(normalFoto(t));
+ const finTabla=t=>/^(?:SUBTOTAL|TOTAL|DESCUENTO|BASEIMPONIBLE|IVA|EXENTO|SENIAT|RIF|NROCONTROL|COPIA|FIRMA|OBSERVACIONES|NOTA|CLIENTE|DIRECCION|TELEFONO)/.test(clave(t));
+ function centimosBs(t){
+   if(!/^(?:\d{1,12}|\d{1,3}(?:\.\d{3}){1,3}),\d{2}$|^(?:\d{1,12}|\d{1,3}(?:,\d{3}){1,3})\.\d{2}$/.test(t))return 0;
+   return Number(t.replace(/[.,]/g,''));
+ }
+ function renglonesBs(textos){
+   const ini=textos.findIndex(encabezadoBs);
+   if(ini<0)return [];
+   const lista=[];
+   for(const s of textos.slice(ini+1)){
+     if(finTabla(s))break;
+     const t=s.replace(/\s+/g,' ').trim();
+     // Exigir precio y subtotal impresos al final. No interpretar las anotaciones inferiores.
+     const m=t.match(/^(.+?)\s+(?:Bs\.?\s*)?(\d+(?:[.,]\d{3})*[.,]\d{2})\s+(?:[—–-]\s*)?(?:Bs\.?\s*)?(\d+(?:[.,]\d{3})*[.,]\d{2})$/i);
+     if(!m)continue;
+     const q=m[1].match(/^(\d{1,6})\s+/);
+     const concepto=m[1].slice(q?.[0].length||0).replace(/\s+\d{1,2}(?:[.,]\d+)?\s*%$/,'').trim();
+     if(!/[a-z]{2}/i.test(concepto)||concepto.length>180||finTabla(concepto))continue;
+     const valor=centimosBs(m[2]),subtotal=centimosBs(m[3]),cantidad=cant(q?.[1]);
+     const valida=valor>0&&subtotal>0&&cantidad>0&&Math.abs(cantidad*valor-subtotal)<=1;
+     const incompleta=/\d[*x×]\d*['’:;]$/i.test(concepto);
+     const modelo=concepto.replace(/(\d)\*(?=\d)/g,'$1×').replace(/(\d×\d*)['’:;]$/,'$1…');
+     lista.push({modelo,uds:valida?cantidad:0,precio:0,...(incompleta?{incompleta:true}:{})});
+     if(lista.length>250)throw Error('Más de 250 líneas. Divide el documento.');
+   }
+   return lista;
+ }
+ // La hoja puede estar inclinada. Localizar la tabla por su encabezado y releerla con más contraste.
+ async function enfocarTabla(im,data,worker,estado,original){
+   const filas=(data.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines));
+   const inicio=filas.findIndex(l=>encabezadoBs(l.text));
+   if(inicio<0)return [];
+   const cab=filas[inicio],{x0,x1,y0,y1}=cab.bbox,ancho=x1-x0;
+   if(ancho<im.width*.3||cab.words.length<3)return [];
+   let ultima=cab;
+   for(const l of filas.slice(inicio+1)){
+     if(finTabla(l.text)||l.bbox.y0-ultima.bbox.y1>ancho*.1)break;
+     if(l.bbox.x1-l.bbox.x0>ancho*.5&&/\d[.,]\d{2}/.test(l.text))ultima=l;
+   }
+   if(ultima===cab)return [];
+   const a=cab.words[0].bbox,b=cab.words.at(-1).bbox;
+   const angulo=Math.atan((a.y0+a.y1-b.y0-b.y1)/(b.x0+b.x1-a.x0-a.x1));
+   if(!Number.isFinite(angulo)||Math.abs(angulo)>.23)return [];
+   const izquierda=x0-40,arriba=(y0+y1)/2-26,alto=(ultima.bbox.y0+ultima.bbox.y1)/2+25-arriba;
+   if(alto<40)return [];
+   const escala=Math.min(1.6,2400/Math.max(ancho+85,alto));
+   const t=document.createElement('canvas');t.width=Math.round((ancho+85)*escala);t.height=Math.round(alto*escala);
+   const m=t.getContext('2d');m.fillStyle='white';m.fillRect(0,0,t.width,t.height);
+   m.scale(escala,escala);m.translate((x0+x1)/2-izquierda,0);m.rotate(angulo);
+   m.drawImage(original,-(x0+x1)/2,-arriba,im.width,im.height);
+   const pic=m.getImageData(0,0,t.width,t.height),pix=pic.data;
+   for(let i=0;i<pix.length;i+=4){
+     const v=(pix[i]+pix[i+1]+pix[i+2])/3;
+     pix[i]=pix[i+1]=pix[i+2]=128+3*(v-135);
+   }
+   m.putImageData(pic,0,0);
+   estado('Verificando cantidades de la tabla…');
+   const segunda=await worker.recognize(t);
+   return segunda.data.text.split('\n');
+ }
+ function analizar(rows,foto=false,enfoque=[]){
    const lineas=[],montos=[],tx=rows.map(f=>f.join(' ').trim()).join('\n'),normal=tx.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
    const num=normal.match(/\b(?:FACTURA|INVOICE|NOTA DE ENTREGA)[ \t]*(?:(?:NRO|NO|N[°º]?|NUMERO|NUM)[.: ]*)?[\s:#-]*([A-Z0-9-]*\d[A-Z0-9-]*)\b/)?.[1]||'';
    const fecha=normal.match(/\b(?:VENCE|VENCIMIENTO|VENC\.|FECHA DE VENCIMIENTO)[ :]*(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d\d)\b/);
    const vence=fecha?[fecha[3],fecha[2].padStart(2,'0'),fecha[1].padStart(2,'0')].join('-'):'';
+   const bolivares=enBs(normal),reversa=esReversa(normal);
+   const referencia=foto&&normal.match(/\bORDEN\s+DE\s+ENTREGA\b[ \t]*(?:(?:NRO|NO|N[°º]?|NUMERO|NUM)[.: ]*)?[:#-]?[ \t]*(\d{3,})\b/)?.[1]||'';
+   if(foto&&reversa)return {texto:tx,num:'',vence:'',total:0,lineas:[],alerta:true,reversa:true,ambiguas:0};
+   if(foto&&bolivares&&rows.some(r=>encabezadoBs(r.join(' ')))){
+     const inicial=renglonesBs(rows.map(r=>r.join(' '))),segunda=renglonesBs(enfoque);
+     const calidad=ls=>ls.filter(l=>l.uds).length;
+     const elegidas=segunda.length>=inicial.length&&calidad(segunda)>=calidad(inicial)?segunda:inicial;
+     // Si las dos lecturas verificadas discrepan en la misma línea, dejar la cantidad en blanco.
+     if(elegidas===segunda&&inicial.length===segunda.length)segunda.forEach((l,i)=>{
+       if(inicial[i].uds&&l.uds!==inicial[i].uds)l.uds=0;
+     });
+     return {texto:tx,num,referencia,vence,total:0,lineas:elegidas,alerta:true,bolivares:true,ambiguas:0};
+   }
    let idx=null,ambiguas=0,orden='';
    const agregar=(modelo,q,precio)=>{
      modelo=String(modelo||'').trim();
@@ -2660,7 +2783,9 @@ const lectorYM=(()=>{
      }
      if(/^(?:FACTURA|NROFACTURA|CANTIDADTOTAL|VENCE|TOTAL|SUBTOTAL|FECHA|RIF|DIRECCION|IMPUESTO|TELEFONO|DESCUENTO|MONTO|BASEIMPONIBLE|IVA|CODIGOPOSTAL|NOTADECREDITO|CLIENTE|CONDICION|VENDEDOR|PAGINA)/.test(k))continue;
      if(foto){
+       if(/\b(?:SENIAT|RIF|CHOFER|PLACA|CEDULA|TELEFONO|PROVIDENCIA|RAZON SOCIAL|N[°º]?\s*DE CONTROL)\b|\b[VJEGP][.-]\s*\d[\d.-]{5,}/i.test(normalFoto(t)))continue;
        const l=detalleFoto(t,orden);
+       if(l&&!l.uds&&bolivares)continue;
        if(l){
          if(l.uds)agregar(l.modelo,l.uds,l.precio);
          else if(lineas.length<250)lineas.push(l);
@@ -2690,11 +2815,11 @@ const lectorYM=(()=>{
      else if(cant(parts[0])&&parts.indexOf(modelo)>0)agregar(modelo,cant(parts[0]),dinero(fin[0]));
      else if(len===1)agregar(modelo,0,dinero(fin[0]));
    }
-   const alerta=/NOTA DE CREDITO|DEVOLUCION|BOLIVARES|\bBS\.?\s*\d|\bVES\b/.test(normal);
+   const alerta=reversa||bolivares;
    if(alerta)for(const l of lineas)l.precio=0;
-   return {texto:tx,num,vence,total:!alerta&&new Set(montos).size===1?montos[0]:0,lineas,alerta,ambiguas};
+   return {texto:tx,num,vence,referencia,bolivares,total:!alerta&&new Set(montos).size===1?montos[0]:0,lineas,alerta,ambiguas};
  }
- async function ocr(im,estado){
+ async function ocr(im,estado,original=null,enfoque=null){
    estado('Preparando lector en este dispositivo…');await libreria('tesseract.min.js');
    let worker,fallo,timer,terminado=false;
    const abortar=new Promise((_,no)=>{fallo=no;timer=setTimeout(()=>no(Error('La lectura tardó mucho. Prueba una foto recortada.')),70000)});
@@ -2704,14 +2829,18 @@ const lectorYM=(()=>{
          errorHandler:()=>fallo(Error('No se pudo leer. Revisa la foto o escribe los datos.')),logger:m=>{if(m.status==='recognizing text')estado('Leyendo foto · '+Math.round(100*m.progress)+' %')}});
        if(terminado){worker.terminate();return []}
        await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
-       const {data}=await worker.recognize(im);
+       const {data}=await worker.recognize(im,{},original?{text:true,blocks:true}:{text:true});
+       if(original&&enBs(data.text)&&!esReversa(data.text)&&!terminado){
+         // Si la segunda lectura no está disponible, conservar la primera para revisión.
+         try{enfoque.push(...await enfocarTabla(im,data,worker,estado,original))}catch{}
+       }
        return data.text.split(/\n/).map(x=>[x.replace(/\s+/g,' ').trim()]);
      })()]);
    }finally{clearTimeout(timer);terminado=true;if(worker)worker.terminate()}
  }
  async function leer(file,estado,orden=false){
    if(!file||file.size>18000000)throw Error('Usa un archivo de hasta 18 MB.');
-   let alterno='',filas=[],nota='',catalogo=[];
+   let alterno='',filas=[],nota='',catalogo=[],enfoque=[];
    estado('Abriendo archivo…');
    if(/\.xlsx$/i.test(file.name)){
      await libreria('exceljs.min.js');let libro=new ExcelJS.Workbook();await libro.xlsx.load(await file.arrayBuffer());
@@ -2747,14 +2876,14 @@ const lectorYM=(()=>{
        let c=document.createElement('canvas');c.width=Math.round(s*im.naturalWidth);c.height=Math.round(s*im.naturalHeight);
        const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);
        const recorte=orden&&burbuja(im);
-       filas=await ocr(recorte||c,estado);
+       filas=await ocr(recorte||c,estado,orden?null:im,enfoque);
        if(recorte)alterno=(await ocr(burbuja(im,3),estado)).flat().join('\n');
      }finally{URL.revokeObjectURL(url)}
    }
    if(catalogo.length)return {lineas:catalogo,nota,texto:catalogo.map(l=>l.modelo+' · '+(l.precio/100).toFixed(2)+' · pág. '+l.pagina).join('\n')};
    if(!filas.length)throw Error('No se encontró texto legible.');
    if(orden&&file.type.startsWith('image/')){const tx=filas.flat().join('\n').replace(/\s+\d{1,2}:\d{2}.*$/gm,'').trim();return {texto:tx,lineas:[],nota,alterno}}
-   return {...analizar(filas,!orden&&file.type.startsWith('image/')),nota};
+   return {...analizar(filas,!orden&&file.type.startsWith('image/'),enfoque),nota};
  }
  // Relaciona cada precio con su ficha por coordenadas, sin mezclar columnas del catálogo.
  function fichas(words,pagina){
@@ -2846,7 +2975,40 @@ const lectorYM=(()=>{
    ctx.putImageData(pixels,0,0);return c
  }
 
- return {leer,analizar,clave,pedido,dinero,fichas,especificacion};
+ // Lista de descanso con el modelo y la medida en filas consecutivas. Leer únicamente COSTO.
+ async function costosDescanso(file){
+   if(!file||file.size>18000000||!/[.]xlsx$/i.test(file.name))throw Error('Elige un Excel .xlsx de hasta 18 MB.');
+   await libreria('exceljs.min.js');
+   const libro=new ExcelJS.Workbook();await libro.xlsx.load(await file.arrayBuffer());
+   const salida=[],metros=v=>/^([012](?:[.,]\d{1,2})?)\s*M$/i.exec(v.trim())?.[1];
+   for(const h of libro.worksheets){
+     if(h.state!=='visible'||h.rowCount>6000||h.columnCount>240)continue;
+     const columnas=h.getRow(1).values.map(clave);
+     if(columnas.filter(k=>k==='COSTO'||k==='COSTOUSD').length!==1)continue;
+     const col=columnas.findIndex(k=>k==='COSTO'||k==='COSTOUSD');
+     let grupo='',ancho=0;
+     for(let i=2;i<=h.rowCount;i++){
+       const row=h.getRow(i),a=row.getCell(1).text.trim(),b=row.getCell(2).text.trim();
+       const nombre=normalFoto(a);
+       if(/^COLCHONETAS$/.test(nombre)){grupo='colchoneta';ancho=0;continue}
+       if(/^(?:[A-Z0-9.-]+\s+)?BAMB(?:OO|U)\b/.test(nombre))grupo='bamboo';
+       else if(grupo==='bamboo'&&(!metros(b)||/^[A-Z]/.test(nombre)))grupo='';
+       let alto=0;
+       if(grupo==='colchoneta'){
+         if(metros(a)){ancho=Math.round(Number(metros(a).replace(',','.'))*100);continue}
+         if(!a)continue;
+         const x=nombre.match(/^[X×*]\s*(\d+)\s*CM$/);
+         if(!x){grupo='';continue}
+         alto=+x[1];
+       }else if(grupo==='bamboo'&&metros(b))ancho=Math.round(Number(metros(b).replace(',','.'))*100);
+       else continue;
+       const celda=row.getCell(col),precio=typeof celda.value==='number'?dinero(celda.value):0;
+       if(ancho&&precio)salida.push({grupo,ancho,alto,precio,celda:celda.address,hoja:h.name});
+     }
+   }
+   return salida;
+ }
+ return {leer,analizar,clave,pedido,dinero,fichas,especificacion,costosDescanso};
 })();
 // Se carga la ruta privada con la sesión vigente. Las referencias antiguas se interpretan sin abrir su enlace público.
 const fotosYM=(()=>{
@@ -2895,6 +3057,7 @@ const lecturasRecientes=new Map();
 function borrarLectura(){
  revisionFoto++;
  if(borradorFoto){
+  borradorFoto.limpiar?.();
   for(const [id,val] of Object.entries(borradorFoto.puestos||{})){
    const campo=document.getElementById(id);if(campo.value===val)campo.value='';
   }
@@ -2914,6 +3077,250 @@ function pintarFotoPreview(){
  const btn=document.createElement('button');btn.className='quitar';btn.id='fQuitarFoto';btn.textContent='×';btn.setAttribute('aria-label','Quitar foto');
  btn.onclick=()=>{if(guardandoFac)return;FAC_FOTO_NUEVA=null;FAC_FOTO_URL=null;borrarLectura();pintarFotoPreview()};prev.appendChild(btn);
 }
+// Identifica posibles fichas por descripción. La entrada de inventario siempre se confirma aparte.
+function fichaDescanso(texto){
+ const normal=String(texto||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()
+  .replace(/\bBAMBU\b/g,'BAMBOO').replace(/[×*]/g,'X').trim();
+ const tipo=normal.match(/^(COLCHONETA|COLCHON)\b/)?.[1];
+ if(!tipo)return null;
+ const medida=normal.match(/\b(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:CM|M)?\s*(?:X\s*(\d+))?(?!\d)/);
+ const n=Number(medida?.[1]?.replace(',','.'))||0;
+ return {tipo,bamboo:/\bBAMBOO\b/.test(normal),mat:/\bMATRIMONIAL\b/.test(normal),
+  ancho:Math.round(n<3?n*100:n),alto:Number(medida?.[2])||0};
+}
+function referenciasDescanso(texto,fichas){
+ const a=fichaDescanso(texto);
+ if(!a)return [];
+ return fichas.filter(f=>{
+   const b=fichaDescanso(f.descripcion);
+   if(!b||a.tipo!==b.tipo)return false;
+   if(a.tipo==='COLCHONETA')return !!(a.ancho&&a.alto&&a.ancho===b.ancho&&a.alto===b.alto);
+   if(!a.bamboo||!b.bamboo)return false;
+   // Matrimonial y 1,40 son candidatos distintos. No asignar un código por semejanza.
+   return a.mat?b.mat||b.ancho===140:a.ancho===140?b.mat||b.ancho===140:a.ancho>0&&a.ancho===b.ancho;
+ }).sort((x,y)=>Number(y.activo)-Number(x.activo)||Number(fichaDescanso(y.descripcion).mat===a.mat)-Number(fichaDescanso(x.descripcion).mat===a.mat));
+}
+function nombreEnFoto(s){
+ const ficha=fichaDescanso(s);
+ if(!ficha)return s;
+ return s.replace(/^COLCHONETA\b/i,'Colchoneta').replace(/^COLCHON\b/i,'Colchón')
+  .replace(/\bS\/ORT\b\.?/i,'semiortopédico').replace(/\bBAMBOO\b/i,'Bamboo')
+  .replace(/\bMATRIMONIAL\b/i,'matrimonial').replace(/(\d)×(?=\d)/g,'$1 × ');
+}
+function tituloEnFoto(texto){
+ // En la vista corta conservar la medida. El botón Editar abre el texto completo.
+ const m=texto.match(/^Colchón semiortopédico Bamboo P\/GOMA (?:T\/ACOL )?(matrimonial|\d+ × [\d…]+)$/i);
+ return m?'Colchón Bamboo '+m[1]:texto;
+}
+function preciosEnDivisas(lectura,d,zona){
+ const monto=document.getElementById('fMonto'),desc=document.getElementById('fDesc');
+ const ref=lectura.referencia;
+ const usd=c=>'$'+(c/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+ zona.innerHTML='<div class="ym-bs">'+
+  '<div class="ym-cab"><b>'+(ref?'Orden de entrega · '+esc(ref):'Documento en Bs.')+'</b><span class="ym-cuenta"></span></div>'+
+  '<small class="ym-indicacion">Precios impresos en Bs. Usa tus costos en dólares.</small>'+
+  '<button class="ym-excel" type="button"></button><input hidden class="ym-archivo" type="file" accept=".xlsx"><small class="ym-estado"></small>'+
+  '<div class="ym-modos"><button type="button" aria-pressed="true">Precio final</button><button type="button" aria-pressed="false">10 % + 10 %</button></div>'+
+  '<div class="ym-lista"></div><button type="button" class="ym-mas">Añadir producto</button>'+
+  '<div class="ym-resumen"><div class="ym-suma"></div><small class="ym-aviso"></small>'+
+  '<button type="button" class="ym-usar" hidden></button></div></div>'+
+  '<details><summary>Texto de la foto</summary><pre>'+esc(lectura.texto.slice(0,14000))+'</pre></details>'+
+  '<label><input type="checkbox" id="fRevisada"> Revisé proveedor, número, monto y fechas</label>';
+ const panel=zona.querySelector('.ym-bs'),q=s=>panel.querySelector(s),lista=q('.ym-lista'),usar=q('.ym-usar');
+ const revisada=zona.querySelector('#fRevisada'),modos=panel.querySelectorAll('.ym-modos button');
+ const filas=()=>Array.from(lista.children),usuario=currentUserApp;
+ let descuento=false,catalogo=null,aplicado=false;
+ function referencias(fila){
+   const box=fila.querySelector('.ym-catalogo'),nombre=fila.querySelector('textarea').value;
+   box.replaceChildren();
+   const a=fichaDescanso(nombre);
+   if(!a||!catalogo||(!a.bamboo&&a.tipo!=='COLCHONETA'))return;
+   const opciones=referenciasDescanso(nombre,catalogo);
+   if(!opciones.length){box.innerHTML='<small>Sin ficha exacta en Inventario</small>';return}
+   const resumen=opciones.length===1?'1 ficha similar':opciones.length+' fichas similares';
+   box.innerHTML='<details><summary>'+resumen+(opciones.every(p=>!p.activo)?' · '+(opciones.length>1?'inactivas':'inactiva'):'')+'</summary>'+
+    opciones.slice(0,6).map(p=>'<p>'+esc(p.descripcion)+'<small>'+esc(p.codigo_valery||'Sin código')+' · '+(p.activo?'Activa':'Inactiva')+'</small></p>').join('')+
+    '<small>Revisa la medida. La ficha se elige en Inventario.</small></details>';
+ }
+ function agregar(l){
+   const fila=document.createElement('div'),nombre=nombreEnFoto(l.modelo);
+   fila.className='ym-producto';
+   fila.innerHTML='<div class="ym-nombre"><button type="button"></button><button type="button">Editar</button></div>'+
+     '<div class="ym-edicion" hidden><textarea rows="2" aria-label="Descripción del producto" maxlength="180"></textarea>'+
+     '<button type="button">Listo</button><button type="button">Quitar línea</button></div>'+
+     '<small class="ym-aviso" hidden>Medida incompleta · verifica el tamaño</small><div class="ym-catalogo"></div>'+
+     '<small class="ym-origen"></small><div class="ym-valores"><label>Unidades<input inputmode="numeric" maxlength="6" placeholder="Cant."></label>'+
+     '<label><span></span><input inputmode="decimal" maxlength="12" placeholder="0,00"></label>'+
+     '<div><small></small><output>—</output></div></div>'+
+     '<label class="ym-revisar" hidden><input type="checkbox"> Confirmo esta medida del Excel</label>';
+   const [titulo,editar,listo,quitar]=fila.querySelectorAll('button'),editor=fila.querySelector('.ym-edicion');
+   const campo=fila.querySelector('textarea');
+   campo.value=nombre;titulo.textContent=tituloEnFoto(nombre)||'Descripción';fila.querySelector('input').value=l.uds||'';
+   fila.querySelector('.ym-aviso').hidden=!l.incompleta;
+   titulo.onclick=editar.onclick=()=>{editor.hidden=false;campo.focus()};
+   campo.oninput=()=>{
+     titulo.textContent=tituloEnFoto(campo.value.trim())||'Descripción';
+     fila.querySelector('.ym-aviso').hidden=!campo.value.includes('…');referencias(fila);
+   };
+   listo.onclick=()=>{editor.hidden=true};
+   quitar.onclick=()=>{fila.remove();estadoExcel();cambiar()};
+   lista.appendChild(fila);referencias(fila);
+   if(!nombre)editar.click();
+ }
+ function calcular(){
+   let bruto=0,neto=0,udsTotal=0,hayPrecio=false,completo=true;
+   const lineas=filas().map(fila=>{
+     const [u,p]=fila.querySelectorAll('.ym-valores input');
+     fila.classList.toggle('ym-vinculada',!!fila.dataset.excel);
+     const modelo=fila.dataset.excel||fila.querySelector('textarea').value.trim();
+     const uds=/^\d{1,6}$/.test(u.value.trim())?Number(u.value):0;
+     const base=/^\d{1,7}(?:[.,]\d{1,2})?$/.test(p.value.trim())?lectorYM.dinero(p.value):0;
+     const precio=descuento?Math.round(base*81/100):base;
+     if(p.value.trim())hayPrecio=true;
+     const valida=uds&&modelo&&precio&&precio*uds<=99999999999;
+     if(!valida)completo=false;
+     fila.querySelector('label span').textContent=descuento?'USD lista':'USD final';
+     fila.querySelector('.ym-valores small').textContent=descuento&&precio?usd(precio)+' c/u':'Subtotal';
+     fila.querySelector('output').textContent=valida?usd(uds*precio):'—';
+     bruto+=base*uds;neto+=precio*uds;udsTotal+=uds;
+     return {modelo,uds,precio};
+   });
+   completo=completo&&lineas.length>0&&neto<=99999999999;
+   const coincide=!!monto.value&&Number(monto.value)===neto/100;
+   const distinto=!!monto.value&&!coincide;
+   const dudas=filas().some(f=>!f.querySelector('.ym-revisar').hidden&&!f.querySelector('.ym-revisar input').checked);
+   if(dudas)aplicado=false;
+   q('.ym-cuenta').textContent=udsTotal+' uds.';
+   q('.ym-suma').innerHTML=completo?'<span>'+(descuento?'Lista '+usd(bruto):'Total')+'</span><strong>'+usd(neto)+'</strong>':'';
+   q('.ym-resumen .ym-aviso').textContent=!hayPrecio?'También puedes escribir solo el monto total abajo.':
+    !completo?'Completa descripción, unidades y precio de cada producto.':
+    distinto?'El cálculo difiere del monto ingresado. Revisa ambos.':
+    dudas?'Confirma las medidas sugeridas por el Excel.':
+    descuento?'Dos descuentos sucesivos · 19 % en total':'';
+   usar.hidden=!completo||distinto||!!FAC_EDIT&&!coincide;
+   usar.textContent=aplicado&&coincide?'Monto aplicado ✓':'Usar '+usd(neto);
+   usar.disabled=dudas||aplicado&&coincide;
+   d.lineas=lineas.filter(l=>l.modelo).map(l=>({...l,precio:aplicado&&coincide&&completo?l.precio:0}));
+   return {lineas,neto,completo,coincide,hayPrecio};
+ }
+ function cambiar(){
+   revisada.checked=false;aplicado=false;
+   for(const [id,v] of Object.entries(d.puestos)){
+     const campo=document.getElementById(id);if(campo.value===v)campo.value='';
+     delete d.puestos[id];
+   }
+   calcular();
+ }
+ const botonExcel=q('.ym-excel'),archivo=q('.ym-archivo'),estado=q('.ym-estado');
+ const precioDe=f=>f.querySelector('input[inputmode=decimal]');
+ const conCosto=()=>filas().some(f=>f.dataset.excel);
+ function desvincular(fila){
+   if(!fila.dataset.excel)return;
+   precioDe(fila).value='';delete fila.dataset.excel;
+   fila.querySelector('.ym-origen').textContent='';
+   fila.querySelector('.ym-nombre button').textContent=tituloEnFoto(fila.querySelector('textarea').value);
+   fila.querySelector('.ym-revisar').hidden=true;
+ }
+ function estadoExcel(){
+   const n=filas().filter(f=>f.dataset.excel).length;
+   modos[1].disabled=!!n;botonExcel.textContent=n?'Quitar Excel':'Usar costos del Excel';
+   panel.classList.toggle('ym-con-excel',!!n);
+   q('.ym-modos').hidden=!!n;
+   q('.ym-indicacion').hidden=!!n;
+   estado.textContent=n?n+' de '+filas().length+' costos finales en USD':'';
+ }
+ botonExcel.hidden=!lectura.lineas.some(l=>fichaDescanso(l.modelo));
+ botonExcel.onclick=()=>{
+   if(conCosto()){filas().forEach(desvincular);estadoExcel();cambiar();return}
+   archivo.click();
+ };
+ archivo.onchange=async()=>{
+   const file=archivo.files[0];archivo.value='';if(!file||d.leyendo)return;
+   if(descuento&&filas().some(f=>precioDe(f).value)){estado.textContent='Ya hay precios de lista. Revísalos antes de cargar costos finales.';return}
+   d.leyendo=true;panel.inert=true;estado.textContent='Buscando costos por medida…';
+   try{
+     const opciones=await lectorYM.costosDescanso(file);
+     if(!panel.isConnected||borradorFoto!==d||usuario!==currentUserApp)return;
+     for(const fila of filas()){
+       const t=fila.querySelector('textarea').value,f=fichaDescanso(t);
+       if(!f||precioDe(fila).value||f.tipo==='COLCHON'&&f.mat&&f.ancho&&f.ancho!==140)continue;
+       const candidatos=opciones.filter(o=>f.tipo==='COLCHONETA'?
+         o.grupo==='colchoneta'&&f.ancho===o.ancho&&f.alto===o.alto:
+         o.grupo==='bamboo'&&f.bamboo&&(f.mat&&!f.ancho?140:f.ancho)===o.ancho);
+       if(candidatos.length!==1)continue;
+       const c=candidatos[0],medida=(c.ancho/100).toFixed(2).replace('.',',')+' m';
+       const etiqueta=f.tipo==='COLCHONETA'?'Colchoneta '+medida+' × '+c.alto+' cm':'Colchón Bamboo '+medida;
+       fila.dataset.excel=etiqueta;
+       fila.querySelector('.ym-nombre button').textContent=etiqueta;
+       fila.querySelector('.ym-origen').textContent='Costo '+c.celda+(f.mat?' · matrimonial':'');
+       const revision=fila.querySelector('.ym-revisar');
+       revision.hidden=!(f.mat||t.includes('…'));
+       revision.lastChild.textContent=f.mat?' Confirmo que matrimonial es '+medida:' Confirmo el ancho de '+medida;
+       fila.querySelector('.ym-revisar input').checked=false;
+       precioDe(fila).value=(c.precio/100).toFixed(2).replace('.',',');
+     }
+     if(!conCosto()){estado.textContent='Sin costos únicos para completar. Revisa la columna COSTO y las medidas.';return}
+     descuento=false;modos[0].setAttribute('aria-pressed','true');modos[1].setAttribute('aria-pressed','false');
+     estadoExcel();cambiar();
+   }catch{estado.textContent='No pude leer esta lista. Puedes escribir tus precios.'}
+   finally{d.leyendo=false;panel.inert=false}
+ };
+ panel.addEventListener('input',e=>{
+   if(e.target===archivo)return;
+   const fila=e.target.closest('.ym-producto');
+   if(fila?.dataset.excel&&e.target.matches('textarea,input[inputmode=decimal]')){
+     const valor=precioDe(fila).value;
+     desvincular(fila);if(e.target===precioDe(fila))precioDe(fila).value=valor;
+     estadoExcel();
+   }
+   cambiar();
+ });
+
+ const revisarMonto=()=>{revisada.checked=false;aplicado=false;delete d.puestos.fMonto;calcular()};
+ monto.addEventListener('input',revisarMonto);
+ d.limpiar=()=>monto.removeEventListener('input',revisarMonto);
+ modos.forEach((b,i)=>b.onclick=()=>{
+   if(descuento===!!i||i&&conCosto())return;
+   descuento=!!i;modos.forEach(v=>v.setAttribute('aria-pressed',String(b===v)));cambiar();
+ });
+ q('.ym-mas').onclick=()=>{if(filas().length<250){agregar({modelo:''});estadoExcel();cambiar()}};
+ usar.onclick=()=>{
+   const {completo,coincide,neto,lineas}=calcular();
+   if(usar.disabled||!completo||!coincide&&(monto.value||FAC_EDIT))return;
+   if(!monto.value){monto.value=(neto/100).toFixed(2);d.puestos.fMonto=monto.value}
+   if(!FAC_EDIT&&!desc.value){
+     desc.value=lineas.map(l=>l.uds+' × '+l.modelo).join(' · ').slice(0,300);d.puestos.fDesc=desc.value;
+   }
+   aplicado=true;revisada.checked=false;calcular();
+ };
+ d.verificar=()=>{
+   const r=calcular();
+   if(!r.hayPrecio)return '';
+   if(FAC_EDIT&&!r.coincide)return 'Se conserva el monto guardado. Revisa los costos o deja vacíos los precios para continuar.';
+   if(new Set(r.lineas.map(l=>l.modelo.toUpperCase())).size<r.lineas.length)return 'Hay descripciones repetidas. Verifica si son el mismo producto o dos variantes.';
+   if(!r.completo)return 'Completa los precios en dólares o déjalos todos vacíos para usar solo el monto.';
+   if(!r.coincide&&monto.value)return 'El monto y la suma de los productos no coinciden. Revisa los precios y descuentos.';
+   if(usar.disabled&&!aplicado)return 'Confirma las medidas propuestas antes de usar los costos.';
+   if(!aplicado||!r.coincide)return 'Pulsa Usar '+usd(r.neto)+' para confirmar los precios en dólares.';
+   return '';
+ };
+ lectura.lineas.forEach(agregar);estadoExcel();calcular();
+ if(usuario?.rol==='admin'&&lectura.lineas.some(l=>fichaDescanso(l.modelo))){
+   // Solo consulta descripciones. No se envían la foto, los precios ni el texto extraído.
+   (async()=>{
+     const listaFichas=[];
+     for(let desde=0;;desde+=500){
+       const {data,error}=await sb.from('inv_productos').select('descripcion,codigo_valery,activo')
+         .ilike('descripcion','%colch%').order('id').range(desde,desde+499);
+       if(error||!data||!panel.isConnected||usuario!==currentUserApp||borradorFoto!==d)return;
+       listaFichas.push(...data);
+       if(data.length<500)break;
+     }
+     if(listaFichas.length){catalogo=listaFichas;filas().forEach(referencias)}
+   })().catch(()=>{});
+ }
+}
+
 async function leerFacturaYM(archivo){
  const k=++revisionFoto,zone=document.getElementById('fLector'),user=currentUserApp;
  const vigente=()=>k===revisionFoto&&user===currentUserApp&&FAC_FOTO_NUEVA===archivo;
@@ -2926,6 +3333,7 @@ async function leerFacturaYM(archivo){
   const lectura=await lectorYM.leer(archivo,s=>{if(vigente())zone.querySelector('span').textContent=s});
   if(!vigente())return;
   const {lineas,total,num,vence,alerta,texto}=lectura;
+  if(lectura.bolivares&&!lectura.reversa){preciosEnDivisas(lectura,d,zone);d.leyendo=false;return}
   const poner=(id,v)=>{let a=document.getElementById(id);if(!FAC_EDIT&&!a.value&&v){a.value=v;d.puestos[id]=a.value}};
   if(!alerta){poner('fNum',num);poner('fVence',vence);poner('fMonto',total?(total/100).toFixed(2):'');poner('fDesc',lineas.map(x=>x.modelo).join(' · ').slice(0,300))}
   d.leyendo=false;d.lineas=alerta?[]:lectura.ambiguas?lineas.map(l=>({...l,precio:0})):lineas;
@@ -2937,14 +3345,18 @@ async function leerFacturaYM(archivo){
     (lineas.some(l=>!l.uds)?'<p>Hay cantidades sin confirmar. Revisa las líneas antes de recibir.</p>':'')+
     '<details><summary>Revisar lectura</summary>'+resumen+'<pre>'+esc(texto.slice(0,14000))+'</pre></details>'+
     '<label><input type="checkbox" id="fRevisada"> Revisé proveedor, número, monto y fechas</label>';
- }catch(e){if(!vigente())return;borradorFoto=null;aviso('No se completó la lectura. Puedes introducir los datos o probar otra foto.')}
+ }catch(e){if(!vigente())return;d.limpiar?.();borradorFoto=null;aviso('No se completó la lectura. Puedes introducir los datos o probar otra foto.')}
 }
 
 
 async function guardarFactura(){
   if(guardandoFac)return;
   var msg=document.getElementById('fMsg'); msg.className='modal-msg'; msg.textContent='';
-  if(borradorFoto?.leyendo){msg.textContent='Espera la lectura o pulsa Seguir a mano.';return}
+  if(borradorFoto?.leyendo){msg.textContent='Espera a que termine la lectura.';return}
+  if(borradorFoto?.verificar){
+    const aviso=borradorFoto.verificar();
+    if(aviso){msg.className='modal-msg error';msg.textContent=aviso;return}
+  }
   if(borradorFoto&&!document.getElementById('fRevisada')?.checked){msg.textContent='Revisa el borrador y marca la casilla de verificación.';return}
   msg.textContent='';
   var num=document.getElementById('fNum').value.trim();
@@ -5632,10 +6044,11 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
             if(!imagen.type.startsWith('image/'))throw Error('Selecciona una foto de la factura.');
             const r=await lectorYM.leer(imagen,s=>{if(vigente())aviso.textContent=s});
             if(!vigente())return;
-            if(r.alerta)throw Error('Verifica moneda y tipo de documento. Revisa las cantidades a mano.');
+            if(r.alerta&&(!r.bolivares||!r.lineas.length))throw Error('Verifica moneda y tipo de documento. Revisa las cantidades a mano.');
             const fuente=r.ambiguas?r.lineas.map(x=>({...x,precio:0})):r.lineas;
             if(guardada&&fuente.length)lecturasRecientes.set(k,fuente);
             aplicarFoto(fuente);
+            if(r.bolivares)aviso.textContent='Foto en Bs. Verifica las cantidades y anota los precios en USD. '+aviso.textContent;
           }catch(e){if(vigente())aviso.textContent=e.message||'No se pudo leer la foto. Completa a mano.'}
           finally{leyendoFoto=false;form.inert=false}
         }
