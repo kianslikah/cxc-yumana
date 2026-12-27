@@ -92,6 +92,11 @@
   .app-card:hover{transform:translateY(-4px);border-color:var(--border);box-shadow:var(--shadow);}
   .app-card:hover::after{opacity:1;}
   .app-card:hover .app-go{transform:translateX(3px);color:var(--gold-soft);}
+  @media (prefers-reduced-motion:no-preference){
+    a.app-card:active{transform:scale(.98);transition-duration:.09s;}
+    @view-transition{navigation:auto;}
+    ::view-transition-group(root){animation-duration:.32s;animation-timing-function:ease-out;}
+  }
   .app-icon{width:52px;height:52px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold-soft);margin-bottom:18px;}
   .app-icon svg{width:26px;height:26px;}
   .app-name{font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin-bottom:6px;letter-spacing:0.2px;}
@@ -316,7 +321,7 @@ async function cargarApps(rol){
       if (/(?:^|\/)Proveedores_yumana\.html(?:[?#]|$)/.test(destino)) {
         var enlaceProv = new URL(destino, location.href);
         if (enlaceProv.origin===location.origin && enlaceProv.pathname==='/Proveedores_yumana.html') {
-          enlaceProv.searchParams.set('v','20261227pedidos');
+          enlaceProv.searchParams.set('v','20261227liquidez');
           destino=enlaceProv.href;
         }
       }

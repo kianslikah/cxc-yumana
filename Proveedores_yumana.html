@@ -397,6 +397,10 @@
     .fg-row{grid-template-columns:1fr;}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+  @media (prefers-reduced-motion:no-preference){
+    @view-transition{navigation:auto;}
+    ::view-transition-group(root){animation-duration:.32s;animation-timing-function:ease-out;}
+  }
   #nav [hidden]{display:none}
 /* INICIO COBROS CSS */
 .lq{--lq-mute:var(--text-2,#abb3c1);--lq-line:var(--border,#344254);--lq-accent:var(--gold-bright,#ebbb67);font-size:14px;font-variant-numeric:tabular-nums;line-height:1.5;max-width:1160px;margin:auto}
@@ -1114,7 +1118,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261222-plazos';
+const APP_VERSION='v20261227-liquidez';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -1135,12 +1139,14 @@ function cambiarVista(destino, direccion){
   VISTA=destino;
   if(anterior===destino) return;
   if(animacionVista) animacionVista.cancel();
-  var contenido=document.getElementById('content');
-  if(!contenido.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var secciones=['lista','vencer','stats','flujo','liquidez','config'];
   var sentido=direccion || (secciones.indexOf(destino)>=secciones.indexOf(anterior)?1:-1);
-  animacionVista=contenido.animate([
-    {opacity:.12,transform:'translateX('+(18*sentido)+'px)'},
+  animacionVista=animarEntradaVista(document.getElementById('content'),sentido);
+}
+function animarEntradaVista(contenido,sentido){
+  if(!contenido?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  return contenido.animate([
+    {opacity:.12,transform:'translateX('+(18*Math.sign(sentido))+'px)'},
     {opacity:1,transform:'none'}
   ],{duration:320,easing:'ease-out'});
 }
@@ -4827,7 +4833,9 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     function actualizar(n,comparando){
       if(!Number.isInteger(n)||n<1||n>120)return;
       const abierto=area.querySelector('#lp-tabla-prestamo')?.open;
+      const sentido=n-plazo;
       plazo=n;area.innerHTML=simulacion();conectarPlazos();
+      if(sentido)animarEntradaVista(area,sentido);
       if(abierto)area.querySelector('#lp-tabla-prestamo').open=true;
       if(comparando){
         area.querySelector('#lp-comparar').open=true;
@@ -4949,7 +4957,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
     }
     const mes=c.querySelector('#pc-mes');
-    mes.onchange=()=>{mesPedido=mes.value;pintar()};
+    mes.onchange=()=>{const sentido=mes.value>mesPedido?1:-1;mesPedido=mes.value;pintar(null,sentido)};
     function opciones(filas,id){
       return filas.map(([k,v])=>`<option value="${esc(k)}" ${k===id?'selected':''}>${esc(v)}</option>`).join('');
     }
@@ -5069,8 +5077,10 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         const anteriores=[];
         irPaso=(n,volver=false)=>{
           if(!volver&&etapa&&etapa!==n)anteriores.push(etapa);
+          const sentido=etapa?n-etapa:0;
           etapa=n;
           lista('[data-etapa]').forEach(panel=>panel.hidden=+panel.dataset.etapa!==n);
+          if(sentido)animarEntradaVista(dialog.querySelector('[data-etapa="'+n+'"]'),sentido);
           el('indicador').innerHTML=`<div class="pc-barras" aria-hidden="true">${pasos.map((_,i)=>'<i class="'+(i<n?'hecho':'')+'"></i>').join('')}</div><span>Paso ${n} de 4</span><h3>${pasos[n-1]}</h3>`;
           el('volver').hidden=!anteriores.length;
           el('siguiente').hidden=n>=3||n===2&&el('cruce').hidden;
@@ -5748,7 +5758,11 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       area.append(t);
     });
   }
-  function pintar(mantener){
+  let vistaVisible=null;
+  function pintar(mantener,movimiento=null){
+    const menuPrevio=c.querySelector('.lp-nav');
+    const desplazamiento=menuPrevio?.scrollLeft||0;
+    const focoEnMenu=menuPrevio?.contains(document.activeElement);
     const busqueda=c.querySelector('#lp-buscar')?.value||'',soloVencidas=c.querySelector('#lp-vencidas')?.checked||mantener==='vencidas';
     const x=M.calcular(p,o),vista=o.vista;
     const pendiente=hayCambios();
@@ -5780,10 +5794,25 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       <div class="lp-nav">${botones('vista',opciones)}</div>
       <small id=lc-conexion role=status></small>
       <div id="lp-alerta" role="alert" class="lq-warn"></div>
-      ${cuerpo}
+      <div class="lp-contenido">${cuerpo}</div>
     </section>`;
     opcionesVistaLQ.set(o,{mesVista,pruebaMes,enLista,filtroOrden,periodoCompra,ensayoCompra,mesPedido});
     const el=s=>c.querySelector(s);
+    const menu=el('.lp-nav'),activo=menu.querySelector('[aria-pressed=true]');
+    if(desplazamiento)menu.scrollLeft=desplazamiento;
+    if(focoEnMenu)activo?.focus({preventScroll:true});
+    // La actualización de saldos y la edición de formularios conservan la vista quieta.
+    if(vistaVisible&&vistaVisible!==vista){
+      const posicion=k=>k==='caja'?opciones.length:opciones.findIndex(([v])=>v===k);
+      animarEntradaVista(el('.lp-contenido'),posicion(vista)-posicion(vistaVisible));
+      if(activo&&menu.scrollWidth>menu.clientWidth){
+        const marco=menu.getBoundingClientRect(),boton=activo.getBoundingClientRect();
+        menu.scrollLeft+=Math.min(0,boton.left-marco.left)+Math.max(0,boton.right-marco.right);
+      }
+    }else if(movimiento!==null){
+      animarEntradaVista(el('.lp-pagos')||el('.lp-contenido'),movimiento);
+    }
+    vistaVisible=vista;
     const advertir=t=>{
       const aviso=el('#lp-detalle [role=alert]')||el('#lp-alerta');
       aviso.textContent=t;aviso.scrollIntoView({block:'nearest'});
@@ -5839,7 +5868,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         pruebaMes=pruebaMes?0:12;
         if(pruebaMes)mesVista=1;
       }
-      pintar();
+      const indice=b.dataset.calMes??b.dataset.lista;
+      pintar(null,indice==null?0:indice==='1'?1:-1);
       if(b.dataset.ordenFiltro)el('.lp-filtros').scrollIntoView({block:'nearest'});
     });
     c.querySelectorAll('form[data-regla]').forEach(form=>form.onsubmit=e=>{
@@ -5879,7 +5909,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     });
     c.querySelectorAll('[data-presupuesto]').forEach(t=>t.onclick=()=>{
       if(!confirmarSalida())return;
-      periodoCompra=Number(t.dataset.presupuesto);pintar();
+      const siguiente=Number(t.dataset.presupuesto),sentido=siguiente-periodoCompra;
+      periodoCompra=siguiente;pintar(null,sentido);
     });
     const frmExtra=el('#lc-form');
     if(frmExtra){
