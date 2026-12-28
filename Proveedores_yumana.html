@@ -1144,6 +1144,23 @@
 .ml-ventana .ml-check input,#fLector .ml-check input,.lp .pc-revisar .ml-check input[type=checkbox]{flex:0 0 23px;width:23px;height:23px;min-height:23px;appearance:auto;accent-color:var(--gold);margin:0;padding:0}
 @media(prefers-reduced-motion:reduce){.ml-ventana[open]{animation:none}}
 
+#fLector .tabla-revisar{margin:12px 0;text-align:left}
+#fLector .ym-usd [data-tabla-oculta],#fLector .tabla-revisar [hidden]{display:none!important}
+#fLector .tabla-revisar button{cursor:pointer;color:var(--gold-soft);font:inherit;font-weight:600;background:none;border:0;padding:0;min-height:44px}
+#fLector .tabla-revisar .tabla-boton{width:100%;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);padding:6px}
+#fLector .tabla-revisar .tabla-acciones{display:flex;justify-content:center;margin-top:2px}
+#fLector .tabla-fila{display:grid;grid-template-columns:minmax(0,1fr) 19% 29% 35px;gap:4px;align-items:end;margin-top:9px}
+#fLector .tabla-fila label{font-size:12px;letter-spacing:0;text-transform:none;min-width:0;color:var(--text-2);margin:0}
+#fLector .tabla-fila label:first-child input{text-align:left}
+#fLector .tabla-fila button{font-size:24px}
+#fLector .tabla-pie,#fLector .tabla-fila small{grid-column:1/-1;font-size:13px;color:var(--gold-soft);margin-top:5px}
+#fLector .tabla-revisar b{color:var(--text)}
+#fLector .tabla-revisar button:focus-visible{outline:2px solid var(--gold-soft)}
+@media(max-width:410px){#fLector .tabla-fila{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 44px;gap:6px}
+#fLector .tabla-fila label:first-child{grid-column:1/3}
+#fLector .tabla-fila button{grid-row:1;grid-column:3}
+#fLector .tabla-fila label:nth-child(3){grid-column:2/4}}
+
 #fLector .ym-usd{font-size:14px;font-variant-numeric:tabular-nums}
 #fLector .usd-nota{padding-bottom:12px;line-height:1.65}
 #fLector .usd-nota>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 8px}
@@ -1485,7 +1502,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261228-fotos';
+const APP_VERSION='v20261228-tabla';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -3303,6 +3320,34 @@ const lectorYM=(()=>{
    if(!bruto||!total||rebaja==null||bruto-rebaja!==total||Math.round(bruto*puntos/10000)!==rebaja)return;
    return {bruto,puntos,rebaja,total};
  }
+ // Si el OCR mezcla texto de otra columna con los importes, comparar
+ // lecturas independientes del mismo recuadro. Se exigen las tres etiquetas,
+ // los cuatro valores impresos y las dos operaciones exactas en centavos.
+ function verificarPie(fuentes){
+   const coincidencias=new Map();
+   for(const raw of fuentes){
+     const tx=normalFoto(raw);
+     if(enBs(tx)||esReversa(tx)||/€|\b(?:EUR|COP|MXN|PESOS|EUROS)\b/.test(tx))continue;
+     const filas=tx.split('\n');
+     const dato=re=>{const f=filas.filter(t=>re.test(t));return f.length===1?f[0].split(re).at(-1).trim():''};
+     const sub=dato(/SUB *TOTAL\b/),des=dato(/DESCUENTO *GLOBAL\b/),fin=dato(/TOTAL *A *PAGAR\b/);
+     const imp=t=>{
+       const m=t.match(/(?:^|[^\d.,])(\d{1,7}(?:[,.]\d{3})?[.,]\d\d)(?:[3458])?[\s$%|)sS.]*$/);
+       return m&&!/\d/.test(t.slice(0,m.index))?Number(m[1].replace(/[.,]/g,'')):null;
+     };
+     const porc=des.match(/^[:; ]*(\d{1,2})[,.](\d\d)\s*%\s*(.+)$/);
+     if(!porc)continue;
+     const bruto=imp(sub),rebaja=imp(porc[3]),total=imp(fin),puntos=Number(porc[1]+porc[2]);
+     if(!bruto||!total||rebaja==null||bruto-rebaja!==total||Math.round(bruto*puntos/10000)!==rebaja)continue;
+     const k=[bruto,rebaja,total,puntos].join('/');
+     const r=coincidencias.get(k)||{veces:0,dato:{bruto,rebaja,total,puntos}};
+     r.usd||=/\$|\bUSD\b/.test(tx);
+     r.veces++;coincidencias.set(k,r);
+   }
+   const [r]=coincidencias.values();
+   return coincidencias.size===1&&r.usd&&r.veces>=2?r.dato:null;
+ }
+
  function conciliarDescuento(lectura,resumen,detalle){
    if(!resumen||lectura.alerta||lectura.total&&lectura.total!==resumen.total)return;
    const {bruto,total,puntos}=resumen;
@@ -3351,12 +3396,12 @@ const lectorYM=(()=>{
    }
    return lineas.sort((a,b)=>a.y-b.y)
  }
- function ubicacion(marcos){
+ function ubicacion(marcos,flexible=false){
   const grupos=(esPie,w=0)=>marcos.flatMap(a=>marcos.map(b=>{
      const ancho=w||a.z-a.x;
-     if((esPie?(ancho<490||a.y<590):(a.y>540||a.y<105))||Math.abs(a.d-b.d)>.023||a.s<25||b.s<25)return;
+     if((esPie?(ancho<490||a.y<590):(a.y>540||a.y<105))||Math.abs(a.d-b.d)>.023||Math.min(a.s,b.s)<(flexible?20:25))return;
      const dif=(b.y-a.y)/ancho,r=esPie?.088:.065;
-     if(Math.abs(dif-r)>.014)return;
+     if(Math.abs(dif-r)>(flexible?.023:.014))return;
      return {a,b,ancho,x:a.x,z:a.z,p:a.s+b.s-Math.abs(r-dif)*450};
   })).filter(Boolean).sort((a,b)=>b.p-a.p);
   const pie=grupos(true)[0],cab=pie&&grupos(false,pie.ancho)[0];
@@ -3364,8 +3409,8 @@ const lectorYM=(()=>{
   return {pie,cab};
  }
 
- async function leerNotaEnmarcada(orig,worker,estado,referencia=''){
-   const datos=ubicacion(marcos(orig));
+ async function leerNotaEnmarcada(orig,worker,estado,referencia='',avance=()=>{}){
+   const bordes=marcos(orig),datos=ubicacion(bordes)||ubicacion(bordes,true);
    if(!datos)return;
    const {pie,cab}=datos,an=pie.ancho;
    function lienzo(x,y,w,h,s=4,k=5,rad=4,ang=0,base=244,est=1){
@@ -3400,14 +3445,15 @@ const lectorYM=(()=>{
      return z.data.text.trim().replace(/ +/g,' ');
    }
    estado('Comprobando subtotal y descuento…');
-   let resumen;
+   let resumen;const pies=[];
    for(const config of [[3.5,8,4,230,1],[4,2,7,235,1.1],[4,4,5,240,1.15],[4,6,3,244,1.15]]){
      const pieTexto=await reconocer(zona(pie.a,.478,.006,.528,.079,...config));
-     resumen=resumenDescuentoUSD(pieTexto);
+     pies.push(pieTexto);
+     if(enBs(pieTexto)||esReversa(pieTexto))return;
+     resumen=resumenDescuentoUSD(pieTexto)||verificarPie(pies);
      if(resumen)break;
-     if(!/descuento|subtotal|a pagar/i.test(pieTexto))return;
+     if(pies.length===2&&!pies.some(t=>/descuento|subtotal|a pagar/i.test(t)))return;
    }
-   if(!resumen)return;
    const nums=referencia?[referencia]:[];
    for(const config of [[4,6,2,240,1.1],[3.5,8,4,230,1],[4,6,1.5,226,1.05],[4,4,5,240,1.15]]){
      const titulo=await reconocer(zona(cab.a,.053,-.027,.365,.026,...config));
@@ -3417,12 +3463,49 @@ const lectorYM=(()=>{
      if(new Set(nums).size<nums.length)break;
    }
    const num=nums.find((v,i)=>nums.indexOf(v)!==i)||'';
-   if(!num)return;
+   if(!resumen&&(!num||!pies.some(t=>/descuento|subtotal|a pagar/i.test(t)&&/\$|USD/i.test(t))))return;
    const resultado={resumen,num,lineas:[]};
+   if(resumen)avance({...resultado});
    estado('Comparando productos con el subtotal…');
    // El OCR puede omitir la coma de los centavos y confundir el signo de
    // moneda final con un dígito. Aceptar solo un desglose único y exacto.
+   // Si solo se reconoce parte de la nota, mantener separados el número,
+   // el total impreso y los renglones. Un indicio nunca modifica el monto.
+   const cifrasLeidas=[],unidadLeida=[];
+   function observarCifras(t){
+     if(resumen){
+       const precioUnico=t.match(/^(?:[.,\d]{1,2}\n)?1[.,]?0\d +([\d.,]+\$?)(?: [^\n]*)?$/);
+       if(precioUnico){
+         const v=precioUnico[1].replace(/\D/g,'');
+         if(v===String(resumen.bruto)||v.slice(0,-1)===String(resumen.bruto))unidadLeida.push(resumen.bruto);
+       }
+     }
+     const lista=t.split('\n').map(s=>s.trim().match(/^([1-9]\d{0,5})[,.]?00 +(\d[\d.,]*\$?)(?: |$)/)).filter(Boolean);
+     if(!lista.length||lista.length>8)return;
+     cifrasLeidas.push(lista.map(([,u,p])=>{
+       const imp=p.match(/^(\d{1,7})[,.](\d\d)(?:\$|\d)?$/);
+       const valor=imp?Number(imp[1]+imp[2]):/^\d{1,7}00(?:\$|\d)?$/.test(p)?Number(p.match(/^(\d{1,7}00)(?:\$|\d)?$/)[1]):0;
+       return {uds:+u,precio:valor};
+     }));
+   }
+   const voto=valores=>{
+     const cuenta=new Map();
+     for(const v of valores)if(v)cuenta.set(v,(cuenta.get(v)||0)+1);
+     const r=[...cuenta].sort((a,b)=>b[1]-a[1]);
+     return r.length&&r[0][1]>=2&&r[0][1]>(r[1]?.[1]||0)?r[0][0]:0;
+   };
+   function parciales(){
+     const n=voto(cifrasLeidas.map(a=>a.length));
+     if(!n)return unidadLeida.length>=2?[{uds:1,precio:unidadLeida[0],modelo:'',calculado:true}]:[];
+     const filas=cifrasLeidas.filter(a=>a.length===n);
+     return Array.from({length:n},(_,i)=>({
+       uds:voto(filas.map(a=>a[i].uds)),precio:voto(filas.map(a=>a[i].precio)),modelo:''
+     }));
+   }
+
    function desglosar(cifras){
+     observarCifras(cifras);
+     if(!resumen)return;
      const grupos=cifras.split('\n').map(t=>t.trim().match(/^(\d{1,6})[,.]?00 +([\d.,]+\$?)(?: |$)/));
      if(grupos.length>8||grupos.some(t=>!t||!Number(t[1])))return;
      let opciones=[[]];
@@ -3448,7 +3531,10 @@ const lectorYM=(()=>{
      }
    }
    if(!importes)importes=desglosar(await reconocer(zona(cab.b,.502,.035,.228,.064,5,0,3,244,1.15)));
-   if(!importes)return resultado;
+   const exacto=!!importes;
+   if(!importes)importes=parciales();
+   if(!importes.length)return resultado;
+   if(exacto)avance({...resultado,propuestas:importes.map(l=>({...l,modelo:''}))});
    // Contrastar los códigos con otras lecturas del mismo renglón cuando
    // hay letras dudosas. No completar un modelo a partir del precio.
    const variantes=[],referencias=[],etiquetas=[],duplicados=new Set();
@@ -3484,7 +3570,7 @@ const lectorYM=(()=>{
        const validas=opciones.length>1?opciones.filter(m=>duplicados.has(m)):opciones;
        return validas.length===1?validas[0]:'';
      });
-     if(confirmados.every(Boolean)&&new Set(confirmados).size===importes.length)resultado.lineas=importes.map((l,i)=>({...l,modelo:confirmados[i]}));
+     if(confirmados.every(Boolean)&&new Set(confirmados).size===importes.length&&new Set(confirmados.map(m=>m.split(/\d/)[0])).size===1)resultado.lineas=importes.map((l,i)=>({...l,modelo:confirmados[i]}));
    }
    if(!resultado.lineas.length&&importes.length===1){
      // Si la referencia entre corchetes se ve borrosa, contrastar su parte
@@ -3493,6 +3579,92 @@ const lectorYM=(()=>{
      const ref=zonaRef.toUpperCase().match(/\b(?:REF|F)\s*:\s*([A-Z]{2,6}-[A-Z]{2,5}(\d{2,6}[A-Z]))\b/);
      if(ref&&zonaRef.toUpperCase().split('\n')[0].includes(ref[2]))resultado.lineas=[{...importes[0],modelo:ref[1]}];
    }
+   // Buscar los códigos en la referencia impresa y en la descripción,
+   // no en el número de la cabecera. Conservar para revisión los dudosos.
+   if(!resultado.lineas.length&&importes.length){
+     estado('Revisando las referencias de cada producto…');
+     const trozos=etiquetas.slice();
+     for(const cfg of [[.14,.032,.175,.077,5,7,1.8,229,1.2],[.14,.032,.175,.077,4,5,2.5,245,1.35],[.17,.034,.131,.064,5,7,1.8,229,1.2]]){
+       trozos.push((await reconocer(zona(cab.b,...cfg),'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-:[]')).toUpperCase());
+     }
+     // En notas de un renglón, la referencia suele repetirse debajo del nombre.
+     let aislado='';
+     if(importes.length===1){
+       for(const cfg of [[.16,.033,.205,.046,4,8,2,229,1.2],[.115,.032,.294,.063,4,6,1.45,225,1.15],[.167,.04,.205,.044,5,5,1.8,229,1.1],[.115,.032,.294,.063,4,4,1.8,239,1.3]]){
+         trozos.push((await reconocer(zona(cab.b,...cfg))).toUpperCase());
+       }
+       await worker.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-:.'});
+       const codigo=await worker.recognize(zona(cab.b,.061,.035,.114,.031,5,6,2,235,1.15));
+       aislado=codigo.data.text.trim().toUpperCase();
+     }
+     const veces=new Map(),vistos=[];
+     for(const t of trozos){
+       const codigos=Array.from(t.matchAll(/(?:^|[^A-Z0-9])([A-Z]{2,6}-[A-Z]{2,5}\d{2,6}[A-Z])(?=[^A-Z0-9]|$)/g),m=>m[1]);
+       const unicos=[...new Set(codigos)];
+       for(const cod of unicos)veces.set(cod,1+(veces.get(cod)||0));
+       vistos.push(unicos);
+     }
+     const posibles=new Map();
+     for(const [modelo,n] of veces){
+       const familia=modelo.split(/\d/)[0];
+       const grupo=posibles.get(familia)||[];grupo.push({modelo,n});posibles.set(familia,grupo);
+     }
+     const candidatos=[];
+     for(const grupo of posibles.values()){
+       if(grupo.length!==importes.length)continue;
+       const familia=grupo.map(x=>x.modelo),coinciden=vistos.map(ls=>ls.filter(x=>familia.includes(x))).filter(ls=>ls.length===familia.length);
+       const ordenes=new Set(coinciden.map(ls=>ls.join(' ')));
+       if(!ordenes.size&&familia.length>1&&variantes.length){
+         const secuencia=Array.from({length:familia.length},(_,i)=>{
+           const compatibles=familia.filter(c=>variantes.some(ls=>ls[i]===c));
+           return compatibles.length===1?compatibles[0]:'';
+         });
+         if(secuencia.every(Boolean)&&new Set(secuencia).size===familia.length)ordenes.add(secuencia.join(' '));
+       }
+       if(ordenes.size!==1)continue;
+       candidatos.push({codigos:[...ordenes][0].split(' '),puntos:grupo.reduce((s,x)=>s+x.n,0),veces:coinciden.length});
+     }
+     candidatos.sort((a,b)=>b.puntos-a.puntos);
+     const mejor=candidatos[0];
+     const modelos=mejor&&mejor.puntos>=2&&mejor.puntos>(candidatos[1]?.puntos||0)?mejor.codigos:[];
+     if(importes.length===1&&!modelos.length){
+       const repetidos=[...veces].filter(([,n])=>n>=2);
+       if(repetidos.length===1)modelos.push(repetidos[0][0]);
+       else if(!repetidos.length&&/^[A-Z]{2,6}-[A-Z]{2,5}\d{2,6}[A-Z]$/.test(aislado)){
+         const final=aislado.match(/\d+[A-Z]$/)[0];
+         if(trozos.filter(t=>t.includes(final)).length>=2)modelos.push(aislado);
+       }
+     }
+     const sugeridas=importes.map((l,i)=>({...l,modelo:modelos[i]||''}));
+     if(exacto&&modelos.length&&mejor?.veces>1&&candidatos.length===1&&mejor.codigos.every(c=>veces.get(c)>=2))resultado.lineas=sugeridas;
+     else resultado.propuestas=sugeridas;
+   }
+   if(!exacto&&resultado.lineas.length){
+     resultado.propuestas=resultado.lineas;resultado.lineas=[];
+   }
+   if(resultado.propuestas&&resumen){
+     const lista=resultado.propuestas;
+     // Una única diferencia se presenta para revisión. Nunca se acepta como
+     // lectura ni se usa al recibir sin confirmar el detalle.
+     const suma=lista.reduce((s,l)=>s+l.uds*l.precio,0);
+     if(lista.every(l=>l.uds>0)&&suma!==resumen.bruto){
+       const posibles=[];
+       for(const l of lista){
+         const p=(resumen.bruto-suma)/l.uds+l.precio;
+         if(!Number.isSafeInteger(p)||p<=0||p>999999999)continue;
+         if(lista.some(otra=>otra!==l&&!otra.precio))continue;
+         if(l.precio&&Math.abs(p-l.precio)>p*.06)continue;
+         posibles.push({l,p});
+       }
+       if(posibles.length===1){
+         const {l,p}=posibles[0];l.precio=p;l.calculado=true;
+       }else{
+         for(const l of lista)l.precio=0;
+       }
+     }
+   }
+   if(!resumen&&resultado.propuestas)for(const l of resultado.propuestas)l.precio=0;
+
    return resultado;
  }
  function analizar(rows,foto=false,enfoque=[]){
@@ -3576,15 +3748,17 @@ const lectorYM=(()=>{
    const totales=new Set(montos);
    const lectura={texto:tx,num,vence,referencia,bolivares,total:!alerta&&totales.size===1?montos[0]:0,lineas,alerta,ambiguas};
    if(foto&&!alerta){
-     const imp=enfoque.notaUSD,resumen=resumenDescuentoUSD(tx);
-     const hayDescuento=imp||resumen||/^\s*(?:MONTO\s*)?DESCUENTO(?:\s*GLOBAL\b|\s*[:;]?\s*\d+(?:[,.]\d+)?\s*%)/m.test(normal);
+     const zona=enfoque.notaUSD,imp=zona?.resumen?zona:null,resumen=resumenDescuentoUSD(tx);
+     if(zona?.propuestas)lectura.propuestas=zona.propuestas;
+     if(zona?.num&&!num)lectura.num=zona.num;
+     const hayDescuento=zona||resumen||/^\s*(?:MONTO\s*)?DESCUENTO(?:\s*GLOBAL\b|\s*[:;]?\s*\d+(?:[,.]\d+)?\s*%)/m.test(normal);
      if(hayDescuento){
        const dato=imp?.resumen||resumen;
        const conflicto=totales.size>1||/\b(?:EUR|COP|MXN|PESOS|EUROS)\b/.test(normal)||
-         (imp&&num&&num!==imp.num)||(imp&&resumen&&(resumen.bruto!==dato.bruto||resumen.puntos!==dato.puntos||resumen.total!==dato.total));
+         (zona?.num&&num&&num!==zona.num)||(imp&&resumen&&(resumen.bruto!==dato.bruto||resumen.puntos!==dato.puntos||resumen.total!==dato.total));
        if(!conflicto)conciliarDescuento(lectura,dato,imp?.lineas.length?imp.lineas:undefined);
        if(!lectura.descuentoGlobal)return {...lectura,alerta:true,revisarDescuento:true,lineas:[],total:0};
-       if(imp){lectura.num=imp.num;lectura.comprobarModelos=true}
+       if(imp){lectura.num=imp.num||num;lectura.comprobarModelos=true}
      }
    }
    return lectura;
@@ -3645,7 +3819,7 @@ const lectorYM=(()=>{
  }
  async function ocr(im,estado,original=null,enfoque=null){
    estado('Preparando lector en este dispositivo…');await libreria('tesseract.min.js');
-   let worker,fallo,timer,terminado=false;
+   let worker,fallo,timer,terminado=false,parcial=null;
    const abortar=new Promise((_,no)=>{fallo=no;timer=setTimeout(()=>no(Error('La lectura tardó mucho. Prueba una foto recortada.')),70000)});
    try{
      return await Promise.race([abortar,(async()=>{
@@ -3661,11 +3835,23 @@ const lectorYM=(()=>{
        if(original&&!enBs(data.text)&&!esReversa(data.text)&&!terminado){
          try{enfoque.divisas=await tablaDivisas(im,data,worker,original)}catch{}
          if(!enfoque.divisas&&!terminado){
-           try{enfoque.notaUSD=await leerNotaEnmarcada(original,worker,estado,referenciaDocumento(data.text))}catch{}
+           // Si la lectura de letras se interrumpe en el teléfono, conservar
+           // el pie comprobado y las cantidades conciliadas para su revisión.
+           try{
+             const nota=await leerNotaEnmarcada(original,worker,estado,referenciaDocumento(data.text),verificado=>{
+               if(terminado)return;
+               enfoque.notaUSD=verificado;
+               parcial=data.text.split(/\n/).map(t=>[t.trim()]);
+             });
+             if(nota&&!terminado)enfoque.notaUSD=nota;
+           }catch{}
          }
        }
        return data.text.split(/\n/).map(x=>[x.replace(/\s+/g,' ').trim()]);
      })()]);
+   }catch(error){
+     if(parcial&&enfoque?.notaUSD?.resumen)return parcial;
+     throw error;
    }finally{clearTimeout(timer);terminado=true;if(worker)worker.terminate()}
  }
  async function leer(file,estado,orden=false){
@@ -3711,7 +3897,7 @@ const lectorYM=(()=>{
      }finally{URL.revokeObjectURL(url)}
    }
    if(catalogo.length)return {lineas:catalogo,nota,texto:catalogo.map(l=>l.modelo+' · '+(l.precio/100).toFixed(2)+' · pág. '+l.pagina).join('\n')};
-   if(!filas.length)throw Error('No se encontró texto legible.');
+   if(!filas.length&&!enfoque.notaUSD)throw Error('No se encontró texto legible.');
    if(orden&&file.type.startsWith('image/')){const tx=filas.flat().join('\n').replace(/\s+\d{1,2}:\d{2}.*$/gm,'').trim();return {texto:tx,lineas:[],nota,alterno}}
    const lectura=analizar(filas,!orden&&file.type.startsWith('image/'),enfoque),tabla=enfoque.divisas;
    if(tabla&&!lectura.alerta&&!lectura.descuentoGlobal&&(!lectura.total||lectura.total===tabla.total)&&(!lectura.num||!tabla.num||lectura.num===tabla.num)){
@@ -4685,7 +4871,8 @@ function costosFotoUSD(lectura,d,zona,usd){
     <div class="usd-aplicado"><span>${porcentaje(imp.puntos)} ya descontado</span><span>−${usd(imp.rebaja)}</span></div>`:
     '<div>Sin descuento impreso · 0 %</div>'}
     <div><b>Total impreso</b><b>${usd(bruto)}</b></div>
-    ${soloTotal?'<small>Solo se verificó el total. Revisa los productos al recibir.</small>':''}
+    ${soloTotal?'<small>'+(lectura.propuestas?.length?'Hay productos por confirmar.':'Solo se verificó el total. Revisa los productos al recibir.')+'</small>':''}
+    ${!lectura.num?'<small>Falta confirmar el número en Datos.</small>':''}
   </div>`:'';
  panel.innerHTML=`${nota}<div class="usd-modos" ${soloTotal?'hidden':''} role="group" aria-label="Cómo calcular los costos">
    <button type="button" aria-pressed="true">${extra?'Adicional %':'Descuento %'}</button>
@@ -4816,6 +5003,102 @@ function costosFotoUSD(lectura,d,zona,usd){
  calcular();
 }
 
+// Las sugerencias incompletas se quedan en este paso hasta la revisión.
+// No se envían a la recepción ni a la memoria de correcciones.
+function revisarTablaFoto(lectura,d,zona){
+ const imp=lectura.descuentoGlobal;
+ const preliminares=lectura.propuestas||[];
+ const caja=document.createElement('section');caja.className='ym-usd tabla-revisar';
+ const usd=n=>'$'+(n/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const decimal=n=>n?(n/100).toFixed(2).replace('.',','):'';
+ const verificado=imp?.bruto||lectura.total||0;
+ const grupo=document.createElement('div');grupo.hidden=true;
+ const abrir=document.createElement('button');abrir.type='button';abrir.className='tabla-boton';
+ abrir.textContent='Completar productos';
+ caja.append(abrir,grupo);
+ const destino=zona.querySelector('.usd-nota');
+ if(destino)destino.after(caja);else zona.append(caja);
+ grupo.innerHTML='<b>Revisa los productos</b><small></small><div class="tabla-filas"></div>'+
+  '<button type="button" class="tabla-mas">+ Añadir producto</button>'+
+  '<div class="ym-total"><span>Suma</span><strong>—</strong></div>'+
+  '<div class="tabla-pie" aria-live="polite"></div>'+
+  '<div class="tabla-acciones"><button type="button">Omitir detalle</button></div>';
+ const filas=grupo.querySelector('.tabla-filas'),aviso=grupo.querySelector('.tabla-pie');
+ const omitir=grupo.querySelector('.tabla-acciones button');
+ const encabezado=grupo.querySelector('small');
+ encabezado.textContent=imp?.puntos?'Usa el precio antes del descuento impreso.':verificado?'Comprueba los modelos, cantidades y precios en dólares.':'Escribe los costos finales en USD. Comprueba la suma con la factura.';
+ function agregar(l={}){
+   if(filas.children.length>=250)return;
+   const fila=document.createElement('div');fila.className='tabla-fila';
+   fila.innerHTML='<label>Modelo o producto<input maxlength="180" placeholder="Modelo" autocomplete="off"></label>'+
+    '<label>Uds.<input inputmode="numeric" maxlength="6" placeholder="0" autocomplete="off"></label>'+
+    '<label>USD c/u<input inputmode="decimal" maxlength="11" placeholder="0,00" autocomplete="off"></label>'+
+    '<button type="button" aria-label="Quitar fila">×</button>';
+   const [m,u,p]=fila.querySelectorAll('input');
+   m.value=l.modelo||'';u.value=l.uds||'';p.value=decimal(l.precio);
+   if(l.calculado){const info=document.createElement('small');info.textContent='Dato calculado. Compáralo con la foto.';fila.append(info)}
+   fila.querySelector('button').onclick=()=>{fila.remove();if(!filas.children.length)agregar();resumen()};
+   filas.append(fila);
+ }
+ function resumen(){
+   let falta=null,suma=0;
+   const lineas=Array.from(filas.children,f=>{
+     const [m,u,p]=f.querySelectorAll('input');
+     const modelo=m.value.trim(),uds=/^[1-9]\d{0,5}$/.test(u.value)?Number(u.value):0;
+     const precio=/^\d{1,7}(?:[.,]\d{1,2})?$/.test(p.value.trim())?lectorYM.dinero(p.value):0;
+     if(!modelo||lectorYM.esDocumento(modelo,lectura.num,lectura.referencia))falta??=m;
+     if(!uds)falta??=u;
+     if(!precio)falta??=p;
+     suma+=uds*precio;
+     return {modelo,uds,precio};
+   });
+   const distinto=verificado&&verificado!==suma;
+   grupo.querySelector('strong').textContent=suma&&Number.isSafeInteger(suma)?usd(suma):'—';
+   aviso.textContent=falta?'Completa los campos pendientes.':!Number.isSafeInteger(suma)||suma>99999999999?'Revisa la suma.':
+     distinto?('La suma debe coincidir con '+usd(verificado)+'. '+(suma<verificado?'Faltan ':'Sobran ')+usd(Math.abs(verificado-suma))+'.'):verificado?'La suma coincide.':'Comprueba que la suma sea el total final en dólares.';
+   return {lineas,suma,falta,distinto};
+ }
+ let previo;
+ function editar(){
+   if(!grupo.hidden||borradorFoto!==d)return;
+   previo={continuar:d.continuar,accion:d.accion,falta:d.falta};
+   grupo.hidden=false;abrir.hidden=true;
+   if(!filas.children.length)(preliminares.length?preliminares:[{}]).forEach(agregar);
+   if(destino)for(const el of [...caja.parentElement.children])if(el!==caja&&el!==destino&&!el.hidden){el.hidden=true;el.dataset.tablaOculta='1'}
+   d.continuar=()=>{usar();return false};
+   d.accion='Usar productos';d.falta='';resumen();pasosFactura.actualizar();
+ }
+ function salir(){
+   grupo.hidden=true;abrir.hidden=false;
+   caja.parentElement.querySelectorAll('[data-tabla-oculta]').forEach(e=>{delete e.dataset.tablaOculta;e.hidden=false});
+   Object.assign(d,previo);document.getElementById('fMsg').textContent='';pasosFactura.actualizar();
+ }
+ omitir.onclick=salir;abrir.onclick=editar;
+ grupo.querySelector('.tabla-mas').onclick=()=>{agregar();resumen();filas.lastElementChild.querySelector('input').focus()};
+ filas.oninput=resumen;
+ function usar(){
+   if(borradorFoto!==d||guardandoFac)return;
+   const {lineas,suma,falta,distinto}=resumen();
+   if(falta){pasosFactura.avisar('Completa el campo marcado.',falta);return}
+   if(distinto||!Number.isSafeInteger(suma)||suma>99999999999){pasosFactura.avisar(aviso.textContent);return}
+   const netas=lineas.map(l=>({...l,precio:Math.round(l.precio*(10000-(imp?.puntos||0))/10000)}));
+   const total=netas.reduce((a,l)=>a+l.uds*l.precio,0);
+   if(netas.some(l=>!l.precio)||total!==(imp?.total||suma)){
+     aviso.textContent='El redondeo de las unidades difiere del total. Revisa los precios o usa solo el monto impreso.';return;
+   }
+   const monto=document.getElementById('fMonto');
+   if(monto.value&&monto.value!==d.puestos.fMonto&&Math.round(Number(monto.value)*100)!==total&&!confirm('¿Sustituir el monto escrito por '+usd(total)+'?'))return;
+   const tasa=zona.querySelector('#fPorcentaje')?.value;
+   salir();d.limpiar?.();d.lineas=netas;d.importeCalculado=0;d.detalleCosto='';
+   monto.value=(total/100).toFixed(2);d.puestos.fMonto=monto.value;
+   document.getElementById('fRevisada').checked=false;
+   costosFotoUSD({...lectura,total,lineas:netas},d,zona,usd);
+   if(tasa){const valor=zona.querySelector('#fPorcentaje');valor.value=tasa;valor.dispatchEvent(new Event('input',{bubbles:true}))}
+   pasosFactura.actualizar();document.getElementById('fCuerpo').scrollTop=0;
+ };
+ if(preliminares.length)editar();
+}
+
 async function leerFacturaYM(archivo){
  const k=++revisionFoto,zone=document.getElementById('fLector'),user=currentUserApp;
  const vigente=()=>k===revisionFoto&&user===currentUserApp&&FAC_FOTO_NUEVA===archivo;
@@ -4866,6 +5149,9 @@ async function leerFacturaYM(archivo){
  }finally{
    if(vigente()){
      if(borradorFoto===d){
+       if(!FAC_EDIT&&lectura&&!lectura.bolivares&&!lectura.reversa&&(!lectura.alerta||lectura.revisarDescuento)&&!lectura.lineas.length){
+         revisarTablaFoto(lectura,d,zone);
+       }
        try{await memoriaFactura.conectar(d,lectura,zone,previa)}catch{
          if(vigente())aviso('Puedes continuar sin guardar correcciones.');
        }
