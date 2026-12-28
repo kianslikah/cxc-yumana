@@ -1103,6 +1103,42 @@
 #modalFactura input[type=checkbox]{flex:0 0 26px;width:26px;height:26px;min-width:26px;min-height:26px;accent-color:var(--gold-soft);padding:0;margin:0;cursor:pointer}
 #modalFactura .fac-check:has(:checked),#modalFactura .ym-revisar:has(:checked){border-color:var(--gold);color:var(--gold-soft);background:rgba(212,162,78,.09)}
 #modalFactura label:has(input[type=checkbox]:focus-visible){outline:2px solid var(--gold-soft);outline-offset:2px}
+/* Equivalencias privadas de producto */
+#btnMemoria{display:block;min-height:44px;padding:10px 0 0;border:0;color:var(--gold-soft);font:inherit;font-size:14px;background:transparent;cursor:pointer}
+#btnMemoria[hidden],.ml-ventana [hidden],.lp .pc-revisar .ml-check[hidden]{display:none!important}
+.ml-ventana{width:min(440px,calc(100vw - 24px));max-height:85vh;max-height:85dvh;background:var(--surface,#1a1f2b);color:var(--text);padding:0;border:1px solid var(--border);border-radius:20px;box-shadow:0 18px 72px #0008;overscroll-behavior:contain;font-size:15px}
+.ml-ventana::backdrop{background:#060912bd}
+.ml-ventana[open]{animation:pasoFac .2s ease-out}
+.ml-ventana header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:15px 17px;background:var(--surface,#1a1f2b)}
+.ml-ventana h2{font-family:Fraunces,Georgia,serif;font-size:21px;margin:3px 0 0}
+.ml-ventana section{padding:16px 18px 19px;overflow-wrap:anywhere}
+.ml-ventana small,.ml-ventana p,.ml-ventana article span,.ml-aviso{font-size:14px;color:var(--text-2);line-height:1.4}
+.ml-ventana p{margin:0 0 12px}
+.ml-ventana p:empty{display:none}
+.ml-ventana p.ml-original{color:var(--text);margin:2px 0 16px}
+.ml-ventana p[role=alert]{color:var(--red)}
+.ml-ventana label{display:block;margin-bottom:15px;font-size:14px}
+.ml-ventana input:not([type=checkbox]){display:block;border:1px solid var(--border);border-radius:11px;padding:11px 10px;background:var(--bg);font:inherit;font-size:16px;min-height:46px;color:var(--text);width:100%;margin:6px 0 12px}
+.ml-ventana input:focus{outline:2px solid var(--gold-soft)}
+.ml-ventana article{padding:13px 0 0;border-top:1px solid var(--border)}
+.ml-ventana article b,.ml-ventana article span{display:block;margin-top:4px}
+.ml-ventana button,#fLector .ml-producto button,#fLector button.ml-usar{cursor:pointer;background:none;border:0;font:inherit;color:var(--gold-soft);min-height:44px;padding:0 12px}
+.ml-ventana header button{font-size:25px;min-width:44px;color:var(--text-2)}
+.ml-ventana article button:first-child{padding-left:0}
+.ml-ventana article button+button{color:var(--text-2)}
+.ml-ventana button.ml-principal{width:100%;min-height:48px;background:var(--gold);font-weight:600;color:#171209;border-radius:12px}
+#fLector .ml-producto{grid-column:1/-1;width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:0 12px;text-align:left}
+#fLector .usd-linea:has(.ml-producto){padding-bottom:1px;row-gap:0}
+#fLector .ml-producto button,#fLector button.ml-usar{font-size:14px;padding:0;text-align:left;overflow-wrap:anywhere}
+#fLector .usd-linea strong{display:block;font-weight:600;overflow-wrap:anywhere}
+#fLector .usd-linea strong:not([hidden])+b{font-size:12px;font-weight:400;color:var(--text-2)}
+#fLector .usd-linea b{overflow-wrap:anywhere}
+#fLector .ml-producto small{overflow-wrap:anywhere}
+#fLector .ml-producto button.ml-usar,#fLector button.ml-usar{padding:6px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;margin:4px 0}
+.ml-ventana label.ml-check,#fLector .ml-check,.lp .pc-revisar label.ml-check{display:flex;align-items:center;gap:10px;min-height:48px;font-size:14px;color:var(--text);cursor:pointer;line-height:1.25;text-align:left;text-transform:none;letter-spacing:0}
+.ml-ventana .ml-check input,#fLector .ml-check input,.lp .pc-revisar .ml-check input[type=checkbox]{flex:0 0 23px;width:23px;height:23px;min-height:23px;appearance:auto;accent-color:var(--gold);margin:0;padding:0}
+@media(prefers-reduced-motion:reduce){.ml-ventana[open]{animation:none}}
+
 #fLector .ym-usd{font-size:14px;font-variant-numeric:tabular-nums}
 #fLector .usd-nota{padding-bottom:12px;line-height:1.65}
 #fLector .usd-nota>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 8px}
@@ -1444,7 +1480,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261228-notas';
+const APP_VERSION='v20261228-memoria';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -1860,6 +1896,7 @@ function renderDetalle(){
         '<div class="det-stat"><div class="det-stat-lbl">Saldo a favor</div><div class="det-stat-num" style="color:var(--green);">'+fmtUSD(favor)+'</div></div>'+
         '<div class="det-stat"><div class="det-stat-lbl">Facturas</div><div class="det-stat-num" style="color:var(--gold-bright);">'+facs.length+'</div></div>'+
       '</div>'+
+      '<button type="button" id="btnMemoria" hidden>Correcciones de productos</button>'+
     '</div>';
 
   if(pend.length){
@@ -1886,6 +1923,9 @@ function renderDetalle(){
   c.querySelectorAll('.fac-foto').forEach(function(img){
     fotosYM.mostrar(img);
   });
+  const memoria=document.getElementById('btnMemoria');
+  memoria.hidden=document.querySelector('#nav [data-sec="liquidez"]')?.hidden!==false;
+  memoria.onclick=()=>memoriaFactura.abrir(p.id);
   document.getElementById('btnNuevaFac').addEventListener('click',function(){ abrirFactura(null); });
   document.getElementById('btnEstadoCuenta').addEventListener('click',function(){ irEstadoCuenta(PROV_ACTUAL); });
   c.querySelectorAll('.btn-editar-fac').forEach(function(b){
@@ -3776,6 +3816,242 @@ const fotosYM=(()=>{
 let borradorFoto=null,revisionFoto=0,guardandoFac=false;
 const lecturasRecientes=new Map();
 const redondeosUSD=new WeakMap();
+// La memoria solo conserva equivalencias confirmadas. Precios, cantidades,
+// porcentajes, fechas y textos de la factura quedan fuera de las reglas.
+const memoriaFactura=(()=>{
+ const limpiar=t=>String(t||'').normalize('NFC').replace(/\s+/g,' ').trim();
+ const clave=t=>limpiar(t).toUpperCase();
+ const permitido=()=>currentUserApp?.activo&&currentUserApp.rol==='admin'&&currentUserApp.id&&
+   document.querySelector('#nav [data-sec="liquidez"]')?.hidden===false;
+ const producto=t=>t.length>=3&&t.length<=180&&(/[A-ZÁÉÍÓÚÑ]/i.test(t)||/^\d{4,18}$/.test(t))&&
+   !/[@$%]|^(?:RIF|SENIAT|FACTURA|N[º°] DE CONTROL|TOTAL|SUBTOTAL|TEL[EÉ]FONO)\b|^[VJEGP][- .]\s*\d[\d.-]{5,}$/i.test(t);
+ const buscar=(lista,tipo,origen)=>lista.find(r=>r.tipo===tipo&&r.origen===origen);
+ const nombreProv=id=>DATA.proveedores.find(p=>p.id===id)?.proveedor||'este proveedor';
+ const checkbox='<label class="ml-check"><input type="checkbox" checked>Recordar para este proveedor</label>';
+ const asociadas=new WeakMap();
+ function anticipar(){
+   const p=FAC_PROV_SEL,user=currentUserApp;
+   if(!FAC_EDIT&&p&&permitido())return {p,user,datos:Promise.resolve().then(()=>solicitud(p,user)).catch(()=>null)};
+ }
+ function solicitud(p,user,cambios=[]){
+   if(!permitido()||currentUserApp!==user||!p)throw Error('Acceso restringido');
+   return conTimeout(sb.rpc('prov_memoria_lectura',{p_titular:user.id,p_proveedor:p,p_cambios:cambios}),5500)
+    .then(r=>{
+      if(r.error||!Array.isArray(r.data)||user!==currentUserApp||!permitido())throw Error('No disponible');
+      return r.data;
+    });
+ }
+ function ventana(titulo,p){
+   const el=document.createElement('dialog');
+   el.className='ml-ventana';el.setAttribute('aria-label',titulo);
+   el.innerHTML='<header><div><small></small><h2></h2></div><button type="button" aria-label="Cerrar">×</button></header><section></section>';
+   el.querySelector('small').textContent=nombreProv(p);
+   el.querySelector('h2').textContent=titulo;
+   el.querySelector('button').onclick=()=>el.close();
+   el.onclose=()=>el.remove();
+   document.body.append(el);el.showModal();
+   return el;
+ }
+ function editar(p,regla,guardar,desdeFoto=false,puedeRecordar=true){
+   const ventanaEd=ventana(desdeFoto?'Corregir producto':'Editar corrección',p);
+   const body=ventanaEd.querySelector('section'),codigo=regla.tipo==='modelo';
+   body.innerHTML='<form><small>Lectura original</small><p class="ml-original"></p>'+
+     '<label>'+(codigo?'Modelo correcto':'Descripción del producto')+'<input name="destino" autocomplete="off" maxlength="180" required></label>'+
+     (codigo?'<label>Nombre corto <small>Opcional</small><input name="nombre" maxlength="120" placeholder="Ej. Congelador de 100 L" autocomplete="off"></label>':'')+
+     (desdeFoto?(puedeRecordar?checkbox:'<small>Solo para esta factura.</small>'):'')+
+     '<p role="alert"></p><button class="ml-principal">'+(desdeFoto?'Usar en esta factura':'Guardar corrección')+'</button></form>';
+   const form=body.querySelector('form'),campos=form.elements,check=form.querySelector('[type=checkbox]');
+   form.querySelector('.ml-original').textContent=regla.origen;
+   campos.destino.value=regla.destino;
+   if(codigo)campos.nombre.value=regla.nombre||'';
+   if(check)check.checked=regla.recordar!==false;
+   form.onsubmit=async ev=>{
+     ev.preventDefault();
+     if(form.inert)return;
+     const destino=limpiar(campos.destino.value),nombre=limpiar(campos.nombre?.value);
+     const msg=form.querySelector('[role=alert]');
+     if(destino.length<2||!/[a-záéíóúñ0-9]/i.test(destino)||/[$%@]/.test(destino+nombre)){
+       msg.textContent='Revisa el producto. Deja los precios y descuentos fuera del nombre.';return;
+     }
+     if(!desdeFoto&&clave(destino)===clave(regla.origen)&&!nombre){
+       msg.textContent='Para dejar de usar esta corrección, vuelve y pulsa Olvidar.';return;
+     }
+     form.inert=true;
+     try{await guardar({destino,nombre,recordar:!!check?.checked});ventanaEd.close()}
+     catch{msg.textContent='No se pudo confirmar el cambio. Vuelve a abrir la lista para revisarlo.'}
+     finally{form.inert=false}
+   };
+ }
+ async function abrir(p){
+   if(!permitido())return;
+   const usuario=currentUserApp,dlg=ventana('Correcciones',p),area=dlg.querySelector('section');
+   const vigente=()=>dlg.open&&usuario===currentUserApp&&permitido();
+   let lista=[];
+   area.innerHTML='<p>Solo para este proveedor. Los precios, descuentos, cantidades y fechas se revisan en cada factura.</p>'+
+    '<input type="search" placeholder="Buscar producto o modelo" aria-label="Buscar correcciones" hidden>'+
+    '<p role="status">Cargando…</p><div class="ml-lista"></div>';
+   const caja=area.querySelector('input'),aviso=area.querySelector('[role=status]'),filas=area.querySelector('.ml-lista');
+   caja.oninput=pintar;
+   function pintar(){
+     if(!vigente())return;
+     caja.hidden=!lista.length;
+     const visibles=lista.filter(r=>clave([r.origen,r.destino,r.nombre].join(' ')).includes(clave(caja.value)));
+     aviso.textContent=!lista.length?'Aún no hay correcciones. Corrige un producto en Nueva factura y deja marcado «Recordar para este proveedor».':!visibles.length?'Sin coincidencias.':'';
+     filas.replaceChildren();
+     for(const r of visibles){
+       const item=document.createElement('article');
+       item.innerHTML='<small></small><b></b><span></span><div><button>Editar</button><button>Olvidar</button></div>';
+       item.querySelector('small').textContent=(r.tipo==='modelo'?'Modelo':'Descripción')+' · '+new Date(r.fecha).toLocaleDateString('es-VE',{timeZone:'America/Caracas'});
+       item.querySelector('b').textContent=[r.nombre,r.destino].filter(Boolean).join(' · ');
+       item.querySelector('span').textContent='En la foto · '+r.origen;
+       const [ed,ol]=item.querySelectorAll('button');
+       ed.onclick=()=>editar(p,r,({destino,nombre})=>cambiar(r,{destino,nombre}));
+       ol.onclick=async()=>{
+         if(!confirm('¿Olvidar la corrección de «'+r.origen+'»? Las facturas y pedidos se conservan.'))return;
+         try{await cambiar(r,{olvidar:true})}catch{aviso.textContent='No pude confirmar el cambio. Cierra y vuelve a abrir la lista.'}
+       };
+       filas.append(item);
+     }
+   }
+   async function cambiar(r,cambio){
+     if(!vigente()||area.inert)throw Error();
+     area.inert=true;
+     try{
+       lista=await solicitud(p,usuario,[{tipo:r.tipo,origen:r.origen,version:r.version,...cambio}]);
+       pintar();
+     }finally{area.inert=false}
+   }
+   try{lista=await solicitud(p,usuario);pintar()}
+   catch{aviso.textContent='No pude cargar las correcciones. Cierra y vuelve a intentarlo.'}
+ }
+ async function registrar(p,user,cambios,guardado){
+   if(!cambios.length)return;
+   try{
+     const lote=new Map();
+     for(const c of cambios){
+       const llave=c.tipo+'|'+c.origen;
+       if(lote.has(llave)&&JSON.stringify(lote.get(llave))!==JSON.stringify(c))throw Error();
+       lote.set(llave,c);
+     }
+     await solicitud(p,user,[...lote.values()]);
+     if(user===currentUserApp)toast(guardado+' · Correcciones guardadas');
+   }catch{
+     if(user===currentUserApp)toast(guardado+'. No pude confirmar las correcciones. Revísalas sin repetir el registro.','error');
+   }
+ }
+ function conectar(d,lectura,zona,previa){
+   if(FAC_EDIT||!permitido()||lectura.alerta&&!lectura.bolivares||lectura.reversa||!lectura.lineas.length)return;
+   const user=currentUserApp,bs=!!lectura.bolivares,tipo=bs?'descripcion':'modelo';
+   const controles=[],lectorCostos=d.cargarCostos;
+   let proveedor,lista=[],disponible=false,turno=0;
+   const actual=()=>d===borradorFoto&&user===currentUserApp&&proveedor===FAC_PROV_SEL&&!FAC_EDIT&&permitido();
+   const estado=document.createElement('small');estado.className='ml-aviso';estado.hidden=true;zona.append(estado);
+   const items=zona.querySelectorAll(bs?'.ym-producto':'.usd-linea,.ym-renglon');
+   items.forEach((fila,i)=>{
+     const inicial=lectura.lineas[i],origen=clave(inicial?.modelo);
+     if(!inicial||!producto(origen)||!bs&&!inicial.uds)return;
+     const entrada=bs?fila.querySelector('textarea'):null;
+     const original=entrada?entrada.value:inicial.modelo;
+     const codigo=bs?null:(d.codigos||d.lineas)[i];
+     const titulo=bs?null:fila.querySelector('b');
+     const pie=document.createElement('div');pie.className='ml-producto';
+     const sugerencia=document.createElement('button');sugerencia.type='button';sugerencia.className='ml-usar';
+     const editarBtn=document.createElement('button');editarBtn.type='button';editarBtn.textContent='Corregir';
+     const alias=document.createElement('strong'),marca=document.createElement('small');
+     if(bs){
+       pie.innerHTML=checkbox;
+       fila.querySelector('.ym-edicion').prepend(pie);
+       fila.querySelector('.ym-nombre').after(sugerencia);
+     }else{
+       titulo.before(alias);pie.append(editarBtn,marca,sugerencia);fila.append(pie);
+     }
+     const check=pie.querySelector('input');
+     let destino=original,nombre='',recordar=true,tocado=false,regla;
+     function pintar(){
+       regla=buscar(lista,tipo,origen);
+       const cambia=!!regla&&clave(regla.destino)!==origen;
+       const ofrecer=cambia&&!tocado;
+       sugerencia.hidden=!ofrecer;
+       sugerencia.textContent=ofrecer?'Usar '+[regla.nombre,regla.destino].filter(Boolean).join(' · '):'';
+       if(bs){check.parentElement.hidden=!disponible;return}
+       if(!tocado)nombre=cambia?'':regla?.nombre||'';
+       titulo.textContent=destino;alias.textContent=nombre;alias.hidden=!nombre;
+       codigo.modelo=destino;
+       marca.textContent=destino!==original?'Foto · '+original:nombre&&regla?'Guardado':'';
+       marca.hidden=!marca.textContent;
+     }
+     const aplicar=v=>{
+       if(!actual()||!fila.isConnected||guardandoFac||document.getElementById('modalFactura').dataset.paso!=='2')return;
+       tocado=true;destino=v.destino;nombre=v.nombre;recordar=v.recordar;
+       document.getElementById('fRevisada').checked=false;
+       if(entrada){
+         entrada.value=destino;entrada.dispatchEvent(new Event('input',{bubbles:true}));
+         fila.querySelector('.ym-edicion button').click();
+       }
+       pintar();
+     };
+     if(bs){
+       check.addEventListener('input',e=>e.stopPropagation());
+       entrada.addEventListener('input',()=>{tocado=true;sugerencia.hidden=true});
+     }
+     else editarBtn.onclick=()=>{
+       const prov=proveedor;
+       editar(prov,{tipo,origen,destino,nombre,recordar},v=>{if(prov===proveedor)aplicar(v)},true,disponible);
+     };
+     sugerencia.onclick=()=>{if(regla)aplicar({...regla,recordar:false})};
+     controles.push({
+       reiniciar(){
+         if(bs&&tocado&&fila.isConnected&&entrada.value!==original){
+           entrada.value=original;entrada.dispatchEvent(new Event('input',{bubbles:true}));
+         }
+         if(check)check.checked=true;
+         tocado=false;destino=original;nombre='';recordar=true;pintar();
+       },
+       pintar,
+       cambio(){
+         if(!fila.isConnected||!tocado||!(check?check.checked:recordar))return;
+         const valor=bs?limpiar(entrada.value):destino;
+         if(valor.length<2||/[$%@]/.test(valor)||clave(valor)===clave(original)&&!nombre||
+            regla&&regla.destino===valor&&regla.nombre===nombre)return;
+         return {tipo,origen,destino:valor,nombre,version:regla?.version||null};
+       }
+     });
+   });
+   if(!controles.length){estado.remove();return}
+   async function cargar(){
+     if(proveedor===FAC_PROV_SEL)return;
+     const n=++turno;
+     proveedor=FAC_PROV_SEL;lista=[];disponible=false;estado.hidden=true;
+     controles.forEach(c=>c.reiniciar());
+     if(!proveedor)return;
+     try{
+       const r=n===1&&previa?.p===proveedor&&previa.user===user?await previa.datos:await solicitud(proveedor,user);
+       if(!r)throw Error('No disponible');
+       if(n!==turno||!actual())return;
+       lista=r;disponible=true;controles.forEach(c=>c.pintar());
+     }catch{
+       if(n===turno&&actual()){estado.hidden=false;estado.textContent='Correcciones no disponibles. Puedes continuar con esta factura.'}
+     }
+   }
+   d.cargarCostos=()=>{cargar();return lectorCostos?.()};
+   d.memoria=()=>actual()&&disponible?controles.map(c=>c.cambio()).filter(Boolean):[];
+   d.contextoMemoria=()=>actual()&&disponible?{lista,proveedor,user}:null;
+   return cargar();
+ }
+ function recepcion(lineas,p){
+   const contexto=asociadas.get(lineas);
+   if(!contexto||contexto.user!==currentUserApp||contexto.proveedor!==p||!permitido())return;
+   return (original,modelo)=>{
+     const origen=clave(original),destino=limpiar(modelo);
+     if(!producto(origen)||/[$%@]/.test(destino)||destino.length<2||destino.length>180||clave(destino)===origen)return;
+     const regla=buscar(contexto.lista,'modelo',origen);
+     return {tipo:'modelo',origen,destino,nombre:regla?.destino===destino?regla.nombre:'',version:regla?.version||null};
+   };
+ }
+ return {abrir,anticipar,conectar,registrar,recepcion,asociadas};
+})();
+
+
 function borrarLectura(){
  revisionFoto++;
  if(borradorFoto){
@@ -4160,6 +4436,7 @@ function preciosEnDivisas(lectura,d,zona){
 // El porcentaje corresponde solo a esta factura. La base siempre es la foto original.
 function costosFotoUSD(lectura,d,zona,usd){
  const base=lectura.lineas.map(l=>({...l})),bruto=lectura.total;
+ d.codigos=base;
  const monto=document.getElementById('fMonto'),revision=document.getElementById('fRevisada');
  const panel=document.createElement('div');
  panel.className='ym-usd';
@@ -4307,10 +4584,10 @@ async function leerFacturaYM(archivo){
  const vigente=()=>k===revisionFoto&&user===currentUserApp&&FAC_FOTO_NUEVA===archivo;
  const estado=document.getElementById('fLecturaEstado');
  const aviso=s=>{if(vigente())estado.textContent=s};
- let d=borradorFoto={leyendo:true,puestos:{}};
+ let d=borradorFoto={leyendo:true,puestos:{}},lectura,previa=memoriaFactura.anticipar();
  aviso('Leyendo la foto…');pasosFactura.actualizar();
  try{
-  const lectura=await lectorYM.leer(archivo,aviso);
+  lectura=await lectorYM.leer(archivo,aviso);
   if(!vigente())return;
   estado.textContent='';
   const {lineas,total,num,vence,alerta}=lectura;
@@ -4344,7 +4621,12 @@ async function leerFacturaYM(archivo){
    aviso('No pude leer la foto. Puedes cambiarla o ingresar los datos a mano.');
  }finally{
    if(vigente()){
-     if(borradorFoto===d)pasosFactura.leida();
+     if(borradorFoto===d){
+       try{await memoriaFactura.conectar(d,lectura,zone,previa)}catch{
+         if(vigente())aviso('Puedes continuar sin guardar correcciones.');
+       }
+       if(vigente()&&borradorFoto===d)pasosFactura.leida();
+     }
      else pasosFactura.actualizar();
    }
  }
@@ -4379,6 +4661,8 @@ async function guardarFactura(){
   if(!FAC_EDIT && !provDestino){ msg.className='modal-msg error'; msg.textContent='Elige un proveedor.'; return; }
   if(!monto||monto<=0){ pasosFactura.avisar('Escribe un monto válido.',document.getElementById('fMonto')); return; }
   if(!FAC_EDIT&&!conAbonos&&num&&(DATA.facturasPorProv?.[provDestino]||[]).some(f=>f.num===num&&+f.monto===monto)&&!confirm('Ya existe una factura con el mismo número y monto. ¿Es otra entrega distinta?'))return;
+  const cambiosMemoria=!FAC_EDIT&&borradorFoto?.memoria?.()||[];
+  const contextoMemoria=!FAC_EDIT&&borradorFoto?.contextoMemoria?.();
   guardandoFac=true;document.querySelector('#modalFactura .modal').inert=true;
   var btn=document.getElementById('fConfirm'); btn.disabled=true; btn.innerHTML='<span class="loader"></span>';
   try{
@@ -4420,10 +4704,15 @@ async function guardarFactura(){
     const nuevaLectura=!!(FAC_FOTO_NUEVA&&borradorFoto?.lineas?.length);
     if(!esNueva&&FAC_EDIT.foto_url!==datos.foto_url)lecturasRecientes.delete(documento.id);
     if(nuevaLectura)lecturasRecientes.set(documento.id,borradorFoto.lineas);
+    if(nuevaLectura&&contextoMemoria)memoriaFactura.asociadas.set(borradorFoto.lineas,contextoMemoria);
     guardandoFac=false;document.querySelector('#modalFactura .modal').inert=false;
     btn.disabled=false; btn.textContent='Guardar factura';
     cerrarFactura();
     toast(conAbonos?'Factura y abonos guardados.':esNueva?'Factura creada.':'Factura actualizada.');
+    if(esNueva&&cambiosMemoria.length){
+      await memoriaFactura.registrar(irProv,cuentaAlGuardar,cambiosMemoria,'Factura guardada');
+      if(currentUserApp!==cuentaAlGuardar||document.getElementById('modalFactura').classList.contains('show'))return;
+    }
     if(!await cargarDatos(true)){toast('Factura guardada. Recarga la página para ver los saldos actuales.','error');return;}
     irDetalle(irProv);
     if(esNueva||nuevaLectura)sugerirPedidoFactura(documento);
@@ -7233,6 +7522,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       const conDiferencia=fuente.length&&fuente.every(l=>l.uds&&l.precio)&&fuente.reduce((s,l)=>s+l.uds*l.precio,0)+ajusteFoto!==f[5];
       const cabecera=soloRecepcion?'Factura '+esc(f[2]||'sin número')+' guardada · '+dinero(f[5])+(f[4]?' · Vence '+fechaCorta(f[4]):' · Sin vencimiento'):'';
       // Un código parecido o el mismo precio nunca autorizan un reemplazo.
+      const recordarModelo=memoriaFactura.recepcion(lecturasRecientes.get(f[0]),f[1]);
+      let correcciones=[];
       const revisar=unico?fuente.filter(l=>l.uds&&l.modelo&&!unico.lineas.some(p=>normal(p.modelo)===normal(l.modelo))):[];
       if(revisar.length){
         const sinCoincidencias=revisar.length===fuente.length;
@@ -7245,6 +7536,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
             <label>¿A qué corresponde?<select required id="pc-destino${i}"><option value="">Selecciona el producto</option>
               ${grupo('Corregir lectura · llegó el modelo pedido','c')}${grupo('Aceptar otro modelo en su lugar','r')}
               <option value="extra">Es un producto adicional</option><option value="omitir">Omitir lectura incorrecta</option></select></label>
+            ${recordarModelo?'<label class="ml-check" hidden><input type="checkbox" id="pc-recordar'+i+'" checked>Recordar para este proveedor</label>':''}
             <small id="pc-explica${i}" aria-live="polite"></small></article>`;
         }).join('');
         mostrar('Revisar modelos',`<p>${cabecera||ficha(f)}</p><p>${esc(unico.datos.marca)} · Pedido del ${fechaPedido(unico.datos)}</p><small>Estos códigos de la foto no coinciden con el pedido. Compáralos con las cajas.</small>
@@ -7252,6 +7544,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         if(sinCoincidencias)el('independiente').onclick=()=>distribuir(f,true);
         const explicar=(l,i)=>{
           const v=el('destino'+i).value,p=libres[+v.slice(1)];
+          if(recordarModelo)el('recordar'+i).parentElement.hidden=v[0]!=='c';
           el('explica'+i).textContent=!v?'':v==='omitir'?'No se sumará esta línea.':v==='extra'?'Se añadirá fuera del pedido.':
             v[0]==='c'?'Se usará el código del pedido · '+p.modelo:'Se conservará '+el('real-modelo'+i).value+' en lugar de '+p.modelo+'.';
         };
@@ -7259,6 +7552,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
         el('modelos').onsubmit=ev=>{
           ev.preventDefault();
           const usados=new Set(),copias=fuente.slice();
+          correcciones=[];
           for(const [i,l] of revisar.entries()){
             const v=el('destino'+i).value,real=el('real-modelo'+i).value.trim(),idx=fuente.indexOf(l);
             if(v==='omitir'){copias[idx]=null;continue}
@@ -7272,6 +7566,10 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
             usados.add(p);
             if(v[0]==='r'&&unico.lineas.some(p=>normal(p.modelo)===normal(real))){
               el('fallo').textContent='El código ya está en el pedido. Corrige la lectura o revisa el reemplazo.';return;
+            }
+            if(v[0]==='c'&&recordarModelo&&el('recordar'+i).checked){
+              const cambio=recordarModelo(l.modelo,p.modelo);
+              if(cambio)correcciones.push({cambio,p});
             }
             copias[idx]={...l,modelo:p.modelo,...(v[0]==='r'?{reemplazo:real}:{})};
           }
@@ -7479,6 +7777,11 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(!soloRecepcion)pintar();
           const cierre=ps.some(a=>a.cerrar);
           toast(soloRecepcion?(cierre?'Pedido cerrado. Se conservan las facturas.':'Recepción vinculada. La factura quedó guardada.'):'Recepción guardada. Confirma ubicación y fichas en Inventario.');
+          if(correcciones.length&&unico){
+            const entrega=ps.find(a=>a.id===unico.id);
+            const cambios=correcciones.filter(x=>entrega?.cant[unico.lineas.indexOf(x.p)]>0).map(x=>x.cambio);
+            void memoriaFactura.registrar(f[1],usuario,cambios,'Recepción guardada');
+          }
         }catch(e){if(dialog.isConnected){form.inert=false;el('confirmar').textContent='Confirmar recepción';el('fallo').textContent=e.message||'Vuelve a intentarlo.'}}
         finally{ocupado=false}
       }
@@ -8067,6 +8370,8 @@ setInterval(refrescarCalendarioLQ,30000);
 function descartarBorradorLiquidez(){borradorLiquidez=null}
 function ocultarLiquidez(){
   descartarBorradorLiquidez();secuenciaLiquidez++;
+  const memoria=document.getElementById('btnMemoria');if(memoria)memoria.hidden=true;
+  document.querySelectorAll('dialog.ml-ventana').forEach(d=>d.close());
   const boton=document.querySelector('#nav [data-sec="liquidez"]');
   if(boton)boton.hidden=true;
   if(VISTA==='liquidez')document.getElementById('content').replaceChildren();
@@ -8078,6 +8383,7 @@ async function habilitarLiquidez(){
     const r=await conTimeout(sb.rpc('prov_liquidez_acceso'),12000);
     if(!r.error&&r.data===true&&peticion===secuenciaLiquidez&&usuario===currentUserApp){
       document.querySelector('#nav [data-sec="liquidez"]').hidden=false;
+      const memoria=document.getElementById('btnMemoria');if(memoria)memoria.hidden=false;
       if(['#liquidez','#liquidez-prestamos','#liquidez-calendario','#liquidez-calendario-12','#liquidez-prioridades','#liquidez-compras','#liquidez-cobros','#liquidez-pedidos'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
     }
   }catch{} // Ante un fallo el acceso sigue oculto.
