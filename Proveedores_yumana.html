@@ -889,6 +889,13 @@
 .lp.pc-desde-factura #pc-lote .pc-precio-real output{font-size:12px}
 .lp.pc-desde-factura #pc-lote .pc-precio-real label{grid-template-columns:minmax(0,1fr) 94px}
 .lp #pc-lote #pc-confirmar{min-height:50px}
+#fDetalleGuardado{font-size:14px;line-height:1.45;color:var(--text-2);margin:0 0 12px;overflow-wrap:anywhere}
+#fDetalleGuardado summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold-soft)}
+#fDetalleGuardado summary::before{content:"▸";margin-right:7px}
+#fDetalleGuardado details[open] summary::before{content:"▾"}
+#fLineasDetalle,#fRiesgoCodigo{white-space:pre-line;font-variant-numeric:tabular-nums}
+#fRiesgoCodigo{color:var(--gold-soft);font-weight:600}
+#fDetalleGuardado [hidden]{display:none!important}
 #fImporteFoto{font-size:14px;line-height:1.4;color:var(--gold-soft);margin:0 0 12px}
 .lp.pc-desde-factura #pc-lote .pc-resumen{margin-top:6px}
 .lp.pc-desde-factura #pc-lote #pc-analisis{margin:0;padding:6px 12px}
@@ -1395,6 +1402,13 @@
           <div class="fg"><label for="fVence">Vencimiento</label><input type="date" id="fVence"></div>
         </div>
         <p id="fImporteFoto" hidden></p>
+        <div id="fDetalleGuardado" hidden>
+          <div id="fAvisoDetalle" aria-live="polite"></div>
+          <details id="fResumenDetalle"><summary>Ver códigos y cantidades</summary><div id="fLineasDetalle"></div></details>
+          <div id="fRiesgoCodigo" hidden></div>
+          <label class="fac-check" id="fRevisarCodigo" hidden><input type="checkbox" id="fCodigoRevisado" autocomplete="off"><span>Comparé estas diferencias con la foto y confirmo los códigos</span></label>
+          <label class="fac-check" id="fOmitirDetalle" hidden><input type="checkbox" id="fSinDetalle" autocomplete="off"><span>Guardar esta factura sin productos</span></label>
+        </div>
         <div class="fg"><label for="fDesc">Descripción (opcional)</label><input type="text" id="fDesc" autocomplete="off"></div>
         <details id="fAnticipos">
           <summary><span>Abonos previos</span><span id="fAntCuenta">Opcional</span></summary>
@@ -1516,7 +1530,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261228-anexos';
+const APP_VERSION='v20261228-auto';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -1890,17 +1904,19 @@ async function mostrarProductosFacturados(p,memoria){
     const tarjetas=new Map([...document.querySelectorAll('#content [data-edit]')].map(b=>[b.dataset.edit,b.closest('.fac-card')]));
     const usd=n=>'$'+(n/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
     const porcentaje=n=>String(n/100).replace('.',',')+' %';
-    for(const {id,lineas} of r.data){
+    memoria.proveedorDetalle=p;
+    memoria.modelosDetalle=[...new Set(r.data.filter(x=>facturas.has(x.id)).flatMap(x=>x.lineas?.map(l=>l.modelo.trim().toUpperCase())||[]))];
+    for(const {id,lineas,ajuste=0} of r.data){
       const tarjeta=tarjetas.get(id),f=facturas.get(id);
       if(!tarjeta||!f||tarjeta.querySelector('.fac-anexo')||!Array.isArray(lineas)||!lineas.length)continue;
       if(!lineas.every(l=>l.nombre&&l.modelo&&Number.isSafeInteger(l.uds)&&l.uds>0&&Number.isSafeInteger(l.precio)&&l.precio>0))continue;
-      const uds=lineas.reduce((n,l)=>n+l.uds,0),total=lineas.reduce((n,l)=>n+l.uds*l.precio,0);
+      const uds=lineas.reduce((n,l)=>n+l.uds,0),total=lineas.reduce((n,l)=>n+l.uds*l.precio,ajuste);
       const detalle=document.createElement('details');detalle.className='fac-anexo';
       const titulo=document.createElement('summary');titulo.textContent='Ver productos · '+uds+(uds===1?' unidad':' unidades');
       detalle.append(titulo);
       for(const l of lineas){
         const fila=document.createElement('div');fila.className='fac-item';
-        fila.innerHTML='<div><b>'+esc(l.nombre)+'</b><small>'+esc(l.modelo)+'</small></div>'+
+        fila.innerHTML='<div><b>'+esc(l.nombre)+'</b>'+(l.nombre===l.modelo?'':'<small>'+esc(l.modelo)+'</small>')+'</div>'+
           '<div><b>'+usd(l.uds*l.precio)+'</b><small>'+l.uds+' × '+usd(l.precio)+'</small></div>';
         if(l.impreso||l.adicional){
           const nota=document.createElement('small');
@@ -1910,6 +1926,10 @@ async function mostrarProductosFacturados(p,memoria){
           nota.textContent=pasos.join(' · ');fila.append(nota);
         }
         detalle.append(fila);
+      }
+      if(ajuste){
+        const red=document.createElement('div');red.className='fac-item';
+        red.innerHTML='<span>Redondeo</span><b>'+(ajuste<0?'−':'+')+usd(Math.abs(ajuste))+'</b>';detalle.append(red);
       }
       const pie=document.createElement('div');pie.className='fac-item';
       pie.innerHTML='<b>Total de productos</b><b>'+usd(total)+'</b>';detalle.append(pie);
@@ -2856,8 +2876,11 @@ const pasosFactura=(()=>{
        igual?'Monto de la foto. Si corresponde un descuento, vuelve a Productos.':'Se guardará el monto que escribiste. La foto se conserva.')+
        (!el('fLlegada').value||!el('fVence').value?' Completa llegada y vencimiento para planificar el pago.':'');
    }
+   const detalle=paso===3?detalleFactura.mostrar(d,abonos?.total):{};
+   if(paso!==3)el('fDetalleGuardado').hidden=true;
    el('fRevision').hidden=!revisar()&&!hayAbonos;
-   el('fRevision').querySelector('span').textContent=hayAbonos?'Revisé la factura, los abonos y el saldo pendiente':'Revisé el proveedor, el número, el monto y las fechas';
+   el('fRevision').querySelector('span').textContent=detalle.detalle?
+     'Revisé los códigos y cantidades con la foto, los datos de la factura'+(hayAbonos?', los abonos y el saldo':' y el total'):hayAbonos?'Revisé la factura, los abonos y el saldo pendiente':'Revisé el proveedor, el número, el monto y las fechas';
    el('fConfirm').textContent=hayAbonos?'Guardar con abonos':'Guardar factura';
    el('fVerFoto').hidden=!FAC_FOTO_NUEVA||paso<2;
    siguiente.disabled=false;
@@ -2887,6 +2910,7 @@ const pasosFactura=(()=>{
  function ir(n){
    if(guardandoFac)return;
    paso=FAC_EDIT?0:n;
+   el('fSinDetalle').checked=false;el('fCodigoRevisado').checked=false;el('fResumenDetalle').open=false;
    modal.dataset.paso=String(paso);
    el('fPasos').hidden=!paso;
    el('fPasos').querySelectorAll('li').forEach((item,i)=>{
@@ -2930,6 +2954,8 @@ const pasosFactura=(()=>{
      ir(revisar()?2:3);
    }else if(paso===2&&!borradorFoto?.leyendo){
      if(borradorFoto?.continuar&&!borradorFoto.continuar())return;
+     if(borradorFoto&&borradorFoto.referencias?.p!==FAC_PROV_SEL)void detalleFactura.contrastar(borradorFoto);
+     detalleFactura.preparar(borradorFoto);
      ir(3);
    }
  };
@@ -2938,6 +2964,7 @@ const pasosFactura=(()=>{
  el('fCerrar').onclick=()=>cerrarFactura();
  el('fDatos').addEventListener('input',e=>{
    if(e.target!==final)final.checked=false;
+   if(['fNum','fMonto'].includes(e.target.id)){el('fSinDetalle').checked=false;el('fCodigoRevisado').checked=false}
    mensaje.textContent='';actualizar();
  });
  el('fLector').addEventListener('input',()=>{mensaje.textContent='';actualizar()});
@@ -3064,20 +3091,21 @@ const abonosIniciales=(()=>{
  nuevo.onclick=agregar;
  function foto(archivo,prov){return adjunto?.archivo===archivo&&adjunto.prov===prov?adjunto.ruta:null}
  function recordar(archivo,prov,ruta){adjunto={archivo,prov,ruta}}
- async function guardar(datos,r){
+ async function guardar(datos,r,detalle){
    solicitud=solicitud||crypto.randomUUID();
    const args={p_solicitud:solicitud,p_factura:datos,p_abonos:r.pagos};
+   if(detalle)Object.assign(args,{p_productos:detalle.lineas,p_ajuste:detalle.ajuste});
    const firma=JSON.stringify(args);
    if(intento&&intento!==firma)throw Error('El envío anterior sigue sin confirmar. Revisa el historial antes de hacer cambios.');
    intento=firma;
    let resp;
-   try{resp=await conTimeout(sb.rpc('prov_factura_con_abonos',args),25000)}catch{}
-   if(resp?.error?.code==='P0001'||resp?.error?.code==='42501'||resp?.error?.code==='PGRST202'){
+   try{resp=await conTimeout(sb.rpc(detalle?'prov_factura_con_productos':'prov_factura_con_abonos',args),25000)}catch{}
+   if(resp?.error?.code==='P0001'||resp?.error?.code==='42501'||resp?.error?.code==='PGRST202'||/^(22|23)/.test(resp?.error?.code||'')){
      intento=null;
-     throw Error(resp.error.code==='P0001'?resp.error.message:'No se pudo registrar la factura con abonos. Revisa el acceso al servicio.');
+     throw Error(resp.error.code==='P0001'?resp.error.message:detalle?'No se guardó la factura con productos. Revisa los datos y el acceso al servicio.':'No se pudo registrar la factura con abonos. Revisa el acceso al servicio.');
    }
    const v=resp?.data;
-   if(resp?.error||v?.ok!==true||v.factura_id!==datos.proveedor_id+'__id_'+solicitud||
+   if(resp?.error||v?.ok!==true||(detalle&&v.productos!==detalle.lineas.length)||v.factura_id!==datos.proveedor_id+'__id_'+solicitud||
       Math.round(Number(v.abonado)*100)!==r.suma||Math.round(Number(v.pendiente)*100)!==r.total-r.suma)
      throw Error('No se confirmó el envío. Reintenta sin cambiar los datos o revisa el historial.');
    datos.id=v.factura_id;datos.abonado=v.abonado;
@@ -3114,7 +3142,7 @@ function abrirFactura(facId, modoGlobal){
   document.getElementById('fMonto').value=f?(f.monto||''):'';
   document.getElementById('fLlegada').value=f?(f.llegada||''):hoyLocal();
   document.getElementById('fVence').value=f?(f.vence||''):'';
-  // Descripción es una nota manual. Los productos se conservan en la lectura para la recepción.
+  // Descripción es una nota manual. Los productos revisados se guardan por separado.
   document.getElementById('fDesc').value=f?(f.desc_factura||''):'';
   document.getElementById('fDisputada').checked=f?!!f.disputada:false;
   document.getElementById('fEsperandoDoc').checked=f?!!f.esperando_doc:false;
@@ -3148,7 +3176,7 @@ function renderProvOpts(filtro){
     o.addEventListener('click',function(){
       FAC_PROV_SEL=this.dataset.id;
       lecturaPrivada.ofrecer();
-      borradorFoto?.cargarCostos?.();
+      borradorFoto?.cargarCostos?.();void detalleFactura.contrastar(borradorFoto);
       document.getElementById('fProvId').value=this.dataset.id;
       pasosFactura.actualizar();
       var p=DATA.proveedores.find(function(x){ return x.id===FAC_PROV_SEL; });
@@ -3169,7 +3197,7 @@ async function crearProveedorRapido(nombre){
   var existe=DATA.proveedores.find(function(p){ return (p.proveedor||'').toLowerCase()===nombre.toLowerCase(); });
   if(existe){
     FAC_PROV_SEL=existe.id;lecturaPrivada.ofrecer();
-    borradorFoto?.cargarCostos?.();
+    borradorFoto?.cargarCostos?.();void detalleFactura.contrastar(borradorFoto);
     document.getElementById('fProvId').value=existe.id;
     pasosFactura.actualizar();
     document.getElementById('fProvBuscar').value=existe.proveedor;
@@ -3189,7 +3217,7 @@ async function crearProveedorRapido(nombre){
     DATA.proveedores.push(r.data);
     DATA.facturasPorProv[nuevoId]=[];
     FAC_PROV_SEL=nuevoId;
-    borradorFoto?.cargarCostos?.();
+    borradorFoto?.cargarCostos?.();void detalleFactura.contrastar(borradorFoto);
     document.getElementById('fProvId').value=nuevoId;
     pasosFactura.actualizar();
     document.getElementById('fProvBuscar').value=nombre;
@@ -3454,6 +3482,7 @@ const lectorYM=(()=>{
    const suma=ls=>ls.reduce((s,l)=>s+l.uds*l.precio,0);
    if(!lineas.length||lineas.some(l=>!l.modelo||!Number.isSafeInteger(l.uds)||l.uds<1||l.uds>999999||!Number.isSafeInteger(l.precio)||l.precio<1||l.precio>999999999))lineas=[];
    if(suma(lineas)===bruto&&puntos){
+     lectura.basesImpresas=lineas.map(l=>l.precio);
      lineas=lineas.map(l=>({...l,precio:Math.round(l.precio*(10000-puntos)/10000)}));
    }
    // Las líneas pueden venir ya netas. Nunca rebajar otra vez ni inventar costos.
@@ -4495,6 +4524,108 @@ const lecturaPrivada=(()=>{
 })();
 
 const redondeosUSD=new WeakMap();
+// La foto propone productos. Solo se anexa la copia revisada al salir de Productos.
+const detalleFactura=(()=>{
+ const el=id=>document.getElementById(id);
+ const habilitado=()=>currentUserApp?.activo&&currentUserApp.rol==='admin'&&
+   document.querySelector('#nav [data-sec="liquidez"]')?.hidden===false;
+ const codigo=t=>String(t||'').trim().toUpperCase();
+ function parecido(a,b){
+   if(a===b||a.length<4||Math.abs(a.length-b.length)>1)return false;
+   if(a.length>b.length)[a,b]=[b,a];
+   let i=0;while(i<a.length&&a[i]===b[i])i++;
+   return a.slice(i+(a.length===b.length?1:0))===b.slice(i+1);
+ }
+ async function contrastar(d){
+   if(!d||FAC_EDIT||!habilitado()||!FAC_PROV_SEL)return;
+   const cuenta=currentUserApp,p=FAC_PROV_SEL;
+   d.referencias={p,previos:[],pedidos:[]};
+   const ref=d.referencias;
+   const panel=el('btnMemoria');
+   if(panel?.proveedorDetalle===p)ref.previos=panel.modelosDetalle||[];
+   try{
+     const {data,error}=await conTimeout(sb.rpc('prov_liquidez_pedidos'),8000);
+     if(error||!data?.pedidos||data.titular!==cuenta.id||data.fecha!==fechaFlujoVE()||
+        d!==borradorFoto||ref!==d.referencias||cuenta!==currentUserApp||FAC_PROV_SEL!==p||guardandoFac)return;
+     const libro=libroPedidosLQ(data,{acuerdos:[],sinPlan:0});
+     ref.pedidos=[...new Set(libro.items.filter(t=>t.activo&&t.datos.estado==='pedido'&&t.datos.proveedor===p)
+       .flatMap(t=>t.lineas.filter(l=>l.falta>0||t.pendienteDoc).map(l=>codigo(l.modelo))))];
+     if(el('modalFactura').dataset.paso==='3'&&ref.pedidos.length){
+       el('fRevisada').checked=false;el('fCodigoRevisado').checked=false;pasosFactura.actualizar();
+     }
+   }catch{/* Sin referencia sigue siendo necesaria la comparación con la foto. */}
+ }
+ function preparar(d){
+   if(!d||FAC_EDIT)return;
+   d.anexo=null;
+   if(!d.lineas?.length||d.lineas.every(l=>!l.precio)||(!d.continuar&&d.lineas.length>80))return;
+   const lineas=d.lineas.map((l,i)=>{
+     const modelo=String(l.modelo||'').trim(),nombre=String(d.nombres?.[i]||l.nombre||l.descripcion||modelo).trim();
+     const {base=l.precio,impreso=0,adicional=0}=d.costosAnexo?.[i]||{};
+     return {modelo,nombre,uds:l.uds,precio:l.precio,base,impreso,adicional};
+   });
+   const ajuste=redondeosUSD.get(d.lineas)||0;
+   d.anexo={lineas,ajuste,p:FAC_PROV_SEL,cuenta:currentUserApp,foto:FAC_FOTO_NUEVA};
+ }
+ function revisar(d,total){
+   if(FAC_EDIT||!d)return {};
+   const a=d.anexo;
+   if(!a)return {aviso:'Sin productos confirmados. Se guardará solo la factura.'};
+   if(a.p!==FAC_PROV_SEL||a.cuenta!==currentUserApp||a.foto!==FAC_FOTO_NUEVA)
+     return {error:'Cambió el proveedor, la sesión o la foto. Vuelve a revisar los productos.'};
+   if(!habilitado())return {aviso:'Tu acceso permite guardar solo la factura.',omitir:true};
+   const {lineas,ajuste}=a,num=el('fNum').value.trim();
+   if(lineas.length>1000||lineas.some(l=>!l.nombre||l.modelo.length>100||l.nombre.length>180||
+       lectorYM.esDocumento(l.modelo,num)||!Number.isSafeInteger(l.uds)||l.uds<1||l.uds>999999||
+       !Number.isSafeInteger(l.precio)||l.precio<1||l.precio>999999999))
+     return {aviso:'Hay un código de documento o un producto incompleto. Vuelve a Productos para corregirlo.',omitir:true};
+   const suma=lineas.reduce((n,l)=>n+l.uds*l.precio,ajuste);
+   if(!Number.isSafeInteger(suma)||suma!==total)
+     return {aviso:'Los productos no suman el monto de la factura. Revisa cantidades, precios y descuentos.',omitir:true};
+   const r=d.referencias?.p===a.p?d.referencias:{},pedido=!!r.pedidos?.length;
+   const lista=pedido?r.pedidos:r.previos||[],claves=new Set(lista),vistos=new Set();
+   const dudas=[],sinRef=[];
+   for(const l of lineas){
+     const m=codigo(l.modelo);
+     if(vistos.has(m))dudas.push(m+' figura dos veces.');
+     vistos.add(m);
+     if(claves.has(m))continue;
+     const similar=lista.find(c=>parecido(m,c));
+     if(similar){
+       const pos=m.length===similar.length?[...m].findIndex((c,i)=>similar[i]!==c):-1;
+       const pista=pos<0?'':' Compara «'+m[pos]+'» con «'+similar[pos]+'» en la posición '+(pos+1)+'.';
+       dudas.push(m+' difiere de '+similar+(pedido?' en el pedido.':' en una factura anterior.')+pista);
+     }
+     else if(pedido)dudas.push(m+' no figura entre los modelos pendientes.');
+     else sinRef.push(m);
+   }
+   const n=lineas.length,uds=lineas.reduce((n,l)=>n+l.uds,0);
+   const aviso=n+(n===1?' producto':' productos')+' · '+uds+(uds===1?' unidad':' unidades')+' · Se guardarán con la factura.';
+   const control=sinRef.length?(sinRef.length<=3?'Verifica en la foto '+sinRef.join(', ')+'. Sin referencia para comparar.':
+     'Comprueba en la foto los '+sinRef.length+' códigos sin referencia.'):
+     dudas.length?'':pedido?'Los códigos figuran en pedidos pendientes.':'Los códigos figuran en facturas anteriores.';
+   return {detalle:a,aviso,control,dudas};
+ }
+ function mostrar(d,total){
+   const v=revisar(d,total),panel=el('fDetalleGuardado'),aviso=el('fAvisoDetalle');
+   panel.hidden=!d||!!FAC_EDIT;
+   if(panel.hidden)return v;
+   aviso.textContent=[v.error||v.aviso,v.control].filter(Boolean).join(' ');
+   const resumen=el('fResumenDetalle');
+   resumen.hidden=!v.detalle;
+   if(v.detalle){
+     const t=v.detalle.lineas.map(l=>l.modelo+' × '+l.uds).join('\n');
+     if(el('fLineasDetalle').textContent!==t)el('fLineasDetalle').textContent=t;
+   }
+   const riesgo=el('fRiesgoCodigo');
+   riesgo.textContent=(v.dudas||[]).join('\n');riesgo.hidden=!riesgo.textContent;
+   el('fRevisarCodigo').hidden=riesgo.hidden;
+   el('fOmitirDetalle').hidden=!v.omitir;
+   return v;
+ }
+ return {preparar,revisar,mostrar,contrastar};
+})();
+
 // La memoria solo conserva equivalencias confirmadas. Precios, cantidades,
 // porcentajes, fechas y textos de la factura quedan fuera de las reglas.
 const memoriaFactura=(()=>{
@@ -4656,6 +4787,7 @@ const memoriaFactura=(()=>{
        if(!tocado)nombre=cambia?'':regla?.nombre||'';
        titulo.textContent=destino;alias.textContent=nombre;alias.hidden=!nombre;
        codigo.modelo=destino;
+       (d.nombres??=[])[i]=nombre;
        marca.textContent=destino!==original?'Foto · '+original:nombre&&regla?'Guardado':'';
        marca.hidden=!marca.textContent;
      }
@@ -5237,6 +5369,12 @@ function costosFotoUSD(lectura,d,zona,usd){
      monto.value=(r.neto/100).toFixed(2);d.puestos.fMonto=monto.value;
    }
    d.lineas=r.lineas;
+   d.costosAnexo=base.map((l,i)=>{
+     if(manual)return {base:r.lineas[i].precio};
+     const inicial=lectura.basesImpresas?.[i];
+     const impreso=extra&&inicial&&aplicar(inicial,imp.puntos)===l.precio?imp.puntos:0;
+     return {base:impreso?inicial:l.precio,impreso,adicional:r.puntos};
+   });
    if(r.ajuste)redondeosUSD.set(r.lineas,r.ajuste);
    d.importeCalculado=r.ajustado?r.neto:0;
    d.detalleCosto=manual?'Costos finales por unidad.':(extra?porcentaje(imp.puntos)+' ya incluido.'+(r.puntos?' ':''):'')+
@@ -5323,7 +5461,7 @@ function revisarTablaFoto(lectura,d,zona){
    if(!grupo.hidden||borradorFoto!==d)return;
    previo={continuar:d.continuar,accion:d.accion,falta:d.falta};
    grupo.hidden=false;abrir.hidden=true;
-   if(!filas.children.length)(preliminares.length?preliminares:[{}]).forEach(agregar);
+   if(!filas.children.length)(preliminares.length?preliminares:lectura.lineas?.length?d.lineas:[{}]).forEach(agregar);
    if(destino)for(const el of [...caja.parentElement.children])if(el!==caja&&el!==destino&&!el.hidden){el.hidden=true;el.dataset.tablaOculta='1'}
    d.continuar=()=>{usar();return false};
    d.accion='Usar productos';d.falta='';resumen();pasosFactura.actualizar();
@@ -5352,7 +5490,8 @@ function revisarTablaFoto(lectura,d,zona){
    salir();d.limpiar?.();d.lineas=netas;d.importeCalculado=0;d.detalleCosto='';
    monto.value=(total/100).toFixed(2);d.puestos.fMonto=monto.value;
    document.getElementById('fRevisada').checked=false;
-   costosFotoUSD({...lectura,total,lineas:netas},d,zona,usd);
+   d.nombres=[];d.memoria=null;d.contextoMemoria=null;
+   costosFotoUSD({...lectura,total,lineas:netas,basesImpresas:lineas.map(l=>l.precio)},d,zona,usd);
    if(tasa){const valor=zona.querySelector('#fPorcentaje');valor.value=tasa;valor.dispatchEvent(new Event('input',{bubbles:true}))}
    pasosFactura.actualizar();document.getElementById('fCuerpo').scrollTop=0;
  };
@@ -5373,6 +5512,7 @@ async function leerFacturaYM(archivo,privada=null){
    estado.textContent=s;
  };
  let d=borradorFoto={leyendo:true,puestos:{}},lectura,previa=memoriaFactura.anticipar();
+ if(!FAC_EDIT)void detalleFactura.contrastar(d);
  aviso('Leyendo la foto…');pasosFactura.actualizar();
  try{
   lectura=privada?.datos||await lectorYM.leer(archivo,aviso);
@@ -5419,7 +5559,8 @@ async function leerFacturaYM(archivo,privada=null){
  }finally{
    if(vigente()){
      if(borradorFoto===d){
-       if(!FAC_EDIT&&lectura&&!lectura.bolivares&&!lectura.reversa&&(!lectura.alerta||lectura.revisarDescuento)&&!lectura.lineas.length){
+       if(!FAC_EDIT&&lectura&&!lectura.bolivares&&!lectura.reversa&&(!lectura.alerta||lectura.revisarDescuento)&&
+          (!lectura.lineas.length||(!d.codigos&&lectura.lineas.length<=250))){
          revisarTablaFoto(lectura,d,zone);
        }
        if(privada||(!FAC_EDIT&&!lectura.bolivares&&!lectura.reversa&&!lectura.lineas.length&&!lectura.propuestas?.length)){
@@ -5451,7 +5592,15 @@ async function guardarFactura(){
   const cuentaAlGuardar=currentUserApp;
   const abonos=FAC_EDIT?null:abonosIniciales.revisar(),conAbonos=!!abonos?.pagos.length;
   if(abonos?.error){abonosIniciales.enfocar(abonos);return}
-  if(!conAbonos&&abonosIniciales.incierto()){pasosFactura.avisar('Revisa el historial antes de volver a guardar.');return}
+  const revision=detalleFactura.revisar(borradorFoto,abonos?.total),detalle=revision.detalle;
+  if(revision.error){pasosFactura.avisar(revision.error);return}
+  if(revision.omitir&&!document.getElementById('fSinDetalle').checked){
+    pasosFactura.avisar('Revisa los productos o confirma que quieres guardar solo la factura.',document.getElementById('fSinDetalle'));return;
+  }
+  if(revision.dudas?.length&&!document.getElementById('fCodigoRevisado').checked){
+    pasosFactura.avisar('Comprueba los códigos marcados con la foto.',document.getElementById('fCodigoRevisado'));return;
+  }
+  if(!detalle&&!conAbonos&&abonosIniciales.incierto()){pasosFactura.avisar('Revisa el historial antes de volver a guardar.');return}
   if((borradorFoto||conAbonos)&&!document.getElementById('fRevisada')?.checked){
     pasosFactura.avisar(conAbonos?'Confirma los abonos y el saldo pendiente.':'Confirma los datos de la factura.',document.getElementById('fRevisada'));return;
   }
@@ -5465,8 +5614,8 @@ async function guardarFactura(){
   var provDestino=FAC_EDIT?FAC_EDIT.proveedor_id:FAC_PROV_SEL;
   if(!FAC_EDIT && !provDestino){ msg.className='modal-msg error'; msg.textContent='Elige un proveedor.'; return; }
   if(!monto||monto<=0){ pasosFactura.avisar('Escribe un monto válido.',document.getElementById('fMonto')); return; }
-  if(!FAC_EDIT&&!conAbonos&&num&&(DATA.facturasPorProv?.[provDestino]||[]).some(f=>f.num===num&&+f.monto===monto)&&!confirm('Ya existe una factura con el mismo número y monto. ¿Es otra entrega distinta?'))return;
-  const cambiosMemoria=!FAC_EDIT&&borradorFoto?.memoria?.()||[];
+  if(!FAC_EDIT&&!conAbonos&&!detalle&&num&&(DATA.facturasPorProv?.[provDestino]||[]).some(f=>f.num===num&&+f.monto===monto)&&!confirm('Ya existe una factura con el mismo número y monto. ¿Es otra entrega distinta?'))return;
+  const cambiosMemoria=!FAC_EDIT&&!!detalle&&borradorFoto?.memoria?.()||[];
   const contextoMemoria=!FAC_EDIT&&borradorFoto?.contextoMemoria?.();
   guardandoFac=true;document.querySelector('#modalFactura .modal').inert=true;
   var btn=document.getElementById('fConfirm'); btn.disabled=true; btn.innerHTML='<span class="loader"></span>';
@@ -5497,11 +5646,11 @@ async function guardarFactura(){
     if(FAC_EDIT){
       var ru=await sb.from('prov_facturas').update(datos).eq('id',FAC_EDIT.id);
       if(ru.error) throw ru.error;
-    } else if(conAbonos){
+    } else if(conAbonos||detalle){
       if(!cuentaAlGuardar||cuentaAlGuardar!==currentUserApp||FAC_PROV_SEL!==provDestino)
         throw Error('Cambió la sesión o el proveedor. Revisa la factura antes de guardar.');
       datos.proveedor_id=provDestino;
-      await abonosIniciales.guardar(datos,abonos);
+      await abonosIniciales.guardar(datos,abonos,detalle);
     } else {
       datos.id=provDestino+'__id_'+Date.now()+'_'+Math.random().toString(36).substr(2,5);
       datos.proveedor_id=provDestino;
@@ -5512,7 +5661,7 @@ async function guardarFactura(){
     var irProv=provDestino, esNueva=!FAC_EDIT;
     if(FAC_FOTO_NUEVA&&fotoUrl)fotosYM.recordar?.(fotoUrl,FAC_FOTO_NUEVA,cuentaAlGuardar);
     const documento=esNueva?datos:{id:FAC_EDIT.id,proveedor_id:irProv};
-    const nuevaLectura=!!(FAC_FOTO_NUEVA&&borradorFoto?.lineas?.length);
+    const nuevaLectura=!!(FAC_FOTO_NUEVA&&borradorFoto?.lineas?.length&&(!esNueva||detalle));
     if(!esNueva&&FAC_EDIT.foto_url!==datos.foto_url)lecturasRecientes.delete(documento.id);
     if(nuevaLectura)lecturasRecientes.set(documento.id,borradorFoto.lineas);
     if(nuevaLectura&&contextoMemoria)memoriaFactura.asociadas.set(borradorFoto.lineas,contextoMemoria);
@@ -5521,7 +5670,7 @@ async function guardarFactura(){
     cerrarFactura();
     const puntoRetorno=document.getElementById('content')?.firstElementChild;
     const posicion=VISTA==='detalle'&&PROV_ACTUAL===irProv?window.scrollY:0;
-    toast(conAbonos?'Factura y abonos guardados.':esNueva?'Factura creada.':'Factura actualizada.');
+    toast(detalle?(conAbonos?'Factura, productos y abonos guardados.':'Factura y productos guardados.'):conAbonos?'Factura y abonos guardados.':esNueva?'Factura creada.':'Factura actualizada.');
     if(esNueva&&cambiosMemoria.length){
       await memoriaFactura.registrar(irProv,cuentaAlGuardar,cambiosMemoria,'Factura guardada');
       if(currentUserApp!==cuentaAlGuardar||document.getElementById('modalFactura').classList.contains('show'))return;
@@ -6244,7 +6393,7 @@ document.getElementById('fProvBuscar').addEventListener('input',function(){
   if(FAC_PROV_SEL){
     FAC_PROV_SEL=null;lecturaPrivada.limpiar();
     document.getElementById('fProvId').value='';
-    borradorFoto?.cargarCostos?.();
+    borradorFoto?.cargarCostos?.();void detalleFactura.contrastar(borradorFoto);
     pasosFactura.actualizar();
   }
   renderProvOpts(this.value);
