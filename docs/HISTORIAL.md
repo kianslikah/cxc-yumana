@@ -2,6 +2,7 @@
 
 Detalle de lo que ya está hecho. El CLAUDE.md solo guarda las reglas; consultar este archivo cuando una tarea toque una de estas partes.
 
+- **Proveedores (28 de diciembre de 2026).** Nueva factura comprueba el subtotal, el descuento global y el total de notas en dólares. En Productos se puede añadir un porcentaje sobre el total impreso y se pide confirmación antes de repetir el mismo descuento. Si los montos no cuadran, se solicita revisión manual.
 - **Proveedores (28 de diciembre de 2026).** En Nueva factura, una foto en dólares con cantidades y precios verificados permite aplicar un porcentaje o indicar costos finales por producto. El cálculo muestra los subtotales y las diferencias de redondeo. Recibir toma los costos confirmados.
 - **Proveedores (28 de diciembre de 2026).** Al guardar una factura se pueden revisar y acumular entregas del mismo pedido desde el proveedor, confirmar reemplazos y cerrar faltantes. La recepción conserva el importe ingresado y requiere confirmación.
 - **Proveedores (27 de diciembre de 2026).** Descripción queda reservada para notas manuales. Leer o cambiar la foto y calcular el total conserva las notas del usuario.
