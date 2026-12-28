@@ -1103,6 +1103,36 @@
 #modalFactura input[type=checkbox]{flex:0 0 26px;width:26px;height:26px;min-width:26px;min-height:26px;accent-color:var(--gold-soft);padding:0;margin:0;cursor:pointer}
 #modalFactura .fac-check:has(:checked),#modalFactura .ym-revisar:has(:checked){border-color:var(--gold);color:var(--gold-soft);background:rgba(212,162,78,.09)}
 #modalFactura label:has(input[type=checkbox]:focus-visible){outline:2px solid var(--gold-soft);outline-offset:2px}
+#fLector .ym-usd{font-size:14px;font-variant-numeric:tabular-nums}
+#fLector .usd-modos{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:13px;padding:3px;gap:4px}
+#fLector .usd-modos button{font-weight:600;color:var(--text-2);min-height:44px;border:0}
+#fLector .usd-modos [aria-pressed=true]{background:var(--gold);color:#1a1206}
+#fLector .usd-tasa,#fLector .usd-resumen>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#fLector .usd-tasa{margin:14px 0;color:var(--text);font-size:15px;font-weight:500}
+#fLector .ym-usd small{display:block;color:var(--text-2);font-size:13px;font-weight:400;line-height:1.4}
+#fLector .usd-campo{position:relative;flex:0 0 100px}
+#fLector .usd-campo span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-2);pointer-events:none}
+#fLector .ym-usd input:not([type=checkbox]){font:inherit;font-size:16px;min-height:46px;min-width:0;width:100%;padding:8px 6px;text-align:right;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:10px}
+#fLector .ym-usd input:focus{outline:2px solid var(--gold-soft);outline-offset:1px}
+#fLector .ym-usd input[aria-invalid=true]{border-color:var(--red)}
+#fLector #fPorcentaje{padding-right:35px}
+#fLector .usd-directo{margin:12px 0}
+#fLector .usd-fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(78px,24%) minmax(87px,28%);align-items:center;text-align:right;gap:7px;border-bottom:1px solid var(--border);padding:12px 0;color:var(--text)}
+#fLector .usd-fila>:first-child{text-align:left}
+#fLector .usd-fila small{margin-top:2px}
+#fLector .usd-titulos{font-size:12px;color:var(--text-2);padding:4px 0 7px}
+#fLector .usd-resumen{padding-top:12px}
+#fLector .usd-resumen>div{flex-wrap:wrap}
+#fLector .usd-resumen .ym-total{margin:4px 0 0}
+#fLector .usd-resumen strong{font-size:19px;color:var(--gold-soft)}
+#fLector .usd-redondeo{margin-top:10px;font-size:14px}
+#fLector .usd-ajuste:not(:empty){margin-top:6px}
+#fLector .usd-fila small span{text-decoration:line-through}
+@media(max-width:369px){
+ #fLector .ym-usd{font-size:13px}
+ #fLector .usd-fila{gap:4px;grid-template-columns:minmax(0,1fr) 74px 82px}
+ #fLector .usd-fila small{font-size:12px}
+}
 #fLector .ym-producto{padding:6px 0}
 #fLector .ym-nombre{align-items:center}
 #fLector .ym-nombre button{font-size:15px;min-height:42px}
@@ -1410,7 +1440,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261228-recibir';
+const APP_VERSION='v20261228-costos';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -2694,7 +2724,8 @@ const pasosFactura=(()=>{
    indicacion.hidden=paso!==3||!d?.totalNota;
    if(!indicacion.hidden){
      const igual=Math.round(Number(el('fMonto').value)*100)===d.totalNota;
-     indicacion.textContent=(igual?'Monto de la foto. Si hay descuento, escribe el importe final confirmado.':'Se guardará el monto que escribiste. La foto se conserva.')+
+     indicacion.textContent=(d.detalleCosto?d.detalleCosto+' Puedes cambiarlo en Productos.':
+       igual?'Monto de la foto. Si corresponde un descuento, vuelve a Productos.':'Se guardará el monto que escribiste. La foto se conserva.')+
        (!el('fLlegada').value||!el('fVence').value?' Completa llegada y vencimiento para planificar el pago.':'');
    }
    el('fRevision').hidden=!revisar()&&!hayAbonos;
@@ -3547,6 +3578,7 @@ const fotosYM=(()=>{
 })();
 let borradorFoto=null,revisionFoto=0,guardandoFac=false;
 const lecturasRecientes=new Map();
+const redondeosUSD=new WeakMap();
 function borrarLectura(){
  revisionFoto++;
  if(borradorFoto){
@@ -3928,6 +3960,135 @@ function preciosEnDivisas(lectura,d,zona){
  }
 }
 
+// El porcentaje corresponde solo a esta factura. La base siempre es la foto original.
+function costosFotoUSD(lectura,d,zona,usd){
+ const base=lectura.lineas.map(l=>({...l})),bruto=lectura.total;
+ const monto=document.getElementById('fMonto'),revision=document.getElementById('fRevisada');
+ const panel=document.createElement('div');
+ panel.className='ym-usd';
+ panel.innerHTML=`<div class="usd-modos" role="group" aria-label="Cómo calcular los costos">
+   <button type="button" aria-pressed="true">Descuento %</button>
+   <button type="button" aria-pressed="false">Costos finales</button>
+  </div>
+  <label class="usd-tasa"><span>Descuento de la factura<small>Opcional</small></span>
+   <span class="usd-campo"><input id="fPorcentaje" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Descuento de la factura en porcentaje"><span>%</span></span>
+  </label>
+  <p class="usd-directo" hidden>Escribe el precio final por unidad, con el descuento incluido.</p>
+  <div class="usd-fila usd-titulos"><span>Producto</span><span>USD c/u</span><span>Subtotal</span></div>
+  ${base.map(l=>`<div class="usd-fila usd-linea">
+     <div><b>${esc(l.modelo)}</b><small>${l.uds} uds. <span>· ${usd(l.precio)}</span></small></div>
+     <div><output></output><input inputmode="decimal" aria-label="Costo final en dólares de ${esc(l.modelo)}" value="${(l.precio/100).toFixed(2).replace('.',',')}" autocomplete="off" hidden></div>
+     <b class="usd-parcial"></b></div>`).join('')}
+  <div class="usd-resumen" aria-live="polite">
+   <div class="usd-original"><span>Total de la foto</span><span>${usd(bruto)}</span></div>
+   <div class="usd-ahorro"><span>Descuento</span><span></span></div>
+   <div class="ym-total"><b>Total a pagar</b><strong></strong></div>
+   <small class="usd-ajuste"></small>
+   <label class="fac-check usd-redondeo" hidden><input type="checkbox" autocomplete="off"><span></span></label>
+  </div>`;
+ zona.replaceChildren(panel);
+ const q=sel=>panel.querySelector(sel),tasa=q('#fPorcentaje'),modos=[...panel.querySelectorAll('button')];
+ const filas=[...panel.querySelectorAll('.usd-linea')].map(f=>({input:f.querySelector('input'),unitario:f.querySelector('output'),subtotal:f.querySelector('.usd-parcial')}));
+ const redondear=q('.usd-redondeo input');
+ const aCentavos=(valor,digitos)=>{
+   const s=valor.trim().replace(',','.');
+   if(!/^\d*(?:\.\d{1,2})?$/.test(s)||!s)return null;
+   const [entero,dec='']=s.split('.');
+   if(entero.length>digitos)return null;
+   return Number(entero)*100+Number(dec.padEnd(2,'0'));
+ };
+ // Precios en centavos y porcentaje en centésimas. Redondear primero cada unidad para que
+ // el detalle de recepción sume exactamente el importe de la factura.
+ const aplicar=(precio,puntos)=>Math.floor((precio*(10000-puntos)+5000)/10000);
+ let manual=false,proveedor=FAC_PROV_SEL;
+ function calcular(){
+   const puntos=manual||!tasa.value.trim()?0:aCentavos(tasa.value.trim().replace(/%$/,''),2);
+   tasa.nextElementSibling.hidden=tasa.value.includes('%');
+   const invalido=puntos===null||puntos>=10000;
+   tasa.setAttribute('aria-invalid',String(invalido));
+   let error=invalido?'Escribe un porcentaje de 0 a 99,99.':'',campo=invalido?tasa:null,neto=0;
+   const lineas=base.map((l,i)=>{
+     const {input,unitario,subtotal}=filas[i];
+     const precio=manual?aCentavos(input.value,7):invalido?null:aplicar(l.precio,puntos);
+     const valido=precio>0&&precio*l.uds<=99999999999;
+     if(!valido&&!error){
+       error=manual?'Revisa el costo final por unidad.':'El descuento deja un costo menor a un centavo.';
+       campo=manual?input:tasa;
+     }
+     const original=input.closest('.usd-linea').querySelector('small span');
+     original.hidden=!valido||precio===l.precio;
+     input.setAttribute('aria-invalid',String(manual&&!valido));
+     unitario.textContent=valido?usd(precio):'—';
+     subtotal.textContent=valido?usd(precio*l.uds):'—';
+     if(valido)neto+=precio*l.uds;
+     return {...l,precio};
+   });
+   if(!Number.isSafeInteger(neto)||neto>99999999999)error='Revisa el importe de la factura.';
+   const ajustado=manual||puntos>0;
+   const global=aplicar(bruto,puntos);
+   const elegir=!manual&&!error&&global>0&&global!==neto;
+   q('.usd-redondeo').hidden=!elegir;
+   if(!elegir)redondear.checked=false;
+   q('.usd-redondeo span').textContent=elegir?'Redondear sobre el total · '+usd(global):'';
+   const ajuste=redondear.checked?global-neto:0;
+   neto+=ajuste;
+   q('.usd-ajuste').textContent=ajuste?'Ajuste por redondeo de la factura · '+(ajuste>0?'+':'−')+usd(Math.abs(ajuste)):'';
+   q('.usd-original').hidden=!ajustado;
+   q('.usd-ahorro').hidden=!!error||neto>=bruto;
+   q('.usd-ahorro span:last-child').textContent='−'+usd(bruto-neto);
+   q('.ym-total strong').textContent=error?'—':usd(neto);
+   d.falta=error;
+   d.accion=ajustado&&!error?'Usar '+usd(neto):'Continuar';
+   return {puntos,neto,lineas,ajustado,error,campo,ajuste};
+ }
+ function cambiar(){
+   revision.checked=false;calcular();pasosFactura.actualizar();
+ }
+ function modo(directo){
+   manual=directo;redondear.checked=false;
+   modos.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(!!i===manual)));
+   q('.usd-tasa').hidden=manual;q('.usd-directo').hidden=!manual;
+   for(const f of filas){f.input.hidden=!manual;f.unitario.hidden=manual}
+   cambiar();
+ }
+ modos.forEach((btn,i)=>btn.onclick=()=>modo(!!i));
+ panel.addEventListener('input',e=>{if(e.target!==redondear)redondear.checked=false;cambiar()});
+ d.continuar=()=>{
+   const r=calcular();
+   if(r.error){pasosFactura.avisar(r.error,r.campo);return false}
+   const propio=monto.value===d.puestos.fMonto;
+   if(r.ajustado&&monto.value&&!propio&&Math.round(Number(monto.value)*100)!==r.neto&&
+      !confirm('¿Sustituir el monto escrito por '+usd(r.neto)+'?'))return false;
+   if(r.ajustado||propio||!monto.value){
+     monto.value=(r.neto/100).toFixed(2);d.puestos.fMonto=monto.value;
+   }
+   d.lineas=r.lineas;
+   if(r.ajuste)redondeosUSD.set(r.lineas,r.ajuste);
+   d.importeCalculado=r.ajustado?r.neto:0;
+   d.detalleCosto=manual?'Costos finales por unidad.':r.puntos?
+     'Descuento de '+String(r.puntos/100).replace('.',',')+' % sobre '+usd(bruto)+(r.ajuste?' con redondeo al final.':'.'):'';
+   monto.readOnly=r.ajustado;
+   return true;
+ };
+ d.verificar=()=>{
+   if(!d.importeCalculado)return '';
+   const r=calcular();
+   return r.error||(!r.ajustado||r.neto!==d.importeCalculado||r.lineas.some((l,i)=>l.precio!==d.lineas[i].precio)||
+     monto.value!==d.puestos.fMonto?'Verifica el total de los productos.':'');
+ };
+ d.limpiar=()=>{monto.readOnly=false};
+ d.cargarCostos=()=>{
+   if(proveedor===FAC_PROV_SEL)return;
+   proveedor=FAC_PROV_SEL;
+   if(monto.value===d.puestos.fMonto){monto.value=(bruto/100).toFixed(2);d.puestos.fMonto=monto.value}
+   monto.readOnly=false;d.importeCalculado=0;d.detalleCosto='';d.lineas=base;
+   tasa.value='';filas.forEach(f=>f.input.value=f.input.defaultValue);
+   modo(false);
+ };
+ d.totalNota=bruto;
+ calcular();
+}
+
 async function leerFacturaYM(archivo){
  const k=++revisionFoto,zone=document.getElementById('fLector'),user=currentUserApp;
  const vigente=()=>k===revisionFoto&&user===currentUserApp&&FAC_FOTO_NUEVA===archivo;
@@ -3952,6 +4113,11 @@ async function leerFacturaYM(archivo){
   const usd=c=>'$'+(c/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
   const resumen=lineas.slice(0,80).map(x=>'<div class="ym-renglon"><b>'+esc(x.modelo)+'</b><span>'+(x.uds||'¿cantidad?')+' × '+(x.precio?usd(x.precio):'¿precio?')+'</span></div>').join('');
   const suma=lineas.reduce((s,l)=>s+l.uds*l.precio,0);
+  if(!FAC_EDIT&&!alerta&&!lectura.ambiguas&&total>0&&total<=99999999999&&suma===total&&
+     lineas.every(l=>l.modelo&&Number.isSafeInteger(l.uds)&&l.uds>0&&l.uds<=999999&&Number.isSafeInteger(l.precio)&&l.precio>0&&l.precio<=999999999)){
+    costosFotoUSD(lectura,d,zone,usd);
+    return;
+  }
   zone.innerHTML='<b>'+(alerta?'Revisa moneda o tipo de documento. Sin rellenar.':FAC_EDIT?'Foto leída. Se mantienen los datos guardados.':!lineas.length?'No se identificaron productos.':lineas.length+(lineas.length===1?' producto detectado':' productos detectados'))+'</b>'+
     (suma&&total&&suma!==total?'<p>Las líneas no cuadran con el total. Comprueba descuentos y cantidades.</p>':'')+
     (!total?'<p>Verifica el total en dólares.</p>':'')+
@@ -6850,7 +7016,8 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       let grupos=libro.items.filter(t=>t.activo&&t.datos.proveedor===f[1]&&t.datos.estado==='pedido'&&!(t.datos.omitir||[]).includes(f[0])).sort((a,b)=>a.datos.fecha.localeCompare(b.datos.fecha));
       if(directa)grupos=[];
       const unico=grupos.length===1&&!grupos[0].pendienteDoc?grupos[0]:null;
-      const conDiferencia=fuente.length&&fuente.every(l=>l.uds&&l.precio)&&fuente.reduce((s,l)=>s+l.uds*l.precio,0)!==f[5];
+      const ajusteFoto=redondeosUSD.get(lecturasRecientes.get(f[0]))||0;
+      const conDiferencia=fuente.length&&fuente.every(l=>l.uds&&l.precio)&&fuente.reduce((s,l)=>s+l.uds*l.precio,0)+ajusteFoto!==f[5];
       const cabecera=soloRecepcion?'Factura '+esc(f[2]||'sin número')+' guardada · '+dinero(f[5])+(f[4]?' · Vence '+fechaCorta(f[4]):' · Sin vencimiento'):'';
       // Un código parecido o el mismo precio nunca autorizan un reemplazo.
       const revisar=unico?fuente.filter(l=>l.uds&&l.modelo&&!unico.lineas.some(p=>normal(p.modelo)===normal(l.modelo))):[];
@@ -6990,13 +7157,15 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
             });
             a.extras.forEach(x=>{uds+=x.uds;valor+=x.precio*x.uds;mas+=x.uds});
           }
+          const redondeo=ajusteFoto&&!conDiferencia&&!estimado&&valor+ajusteFoto===f[5]&&uds===M.suma(fuente,l=>l.uds)?
+            'Total con redondeo de factura · '+dinero(f[5])+'. ':'';
           if(soloRecepcion&&unico){
-            el('analisis').textContent=(mas?mas+' adicionales. ':'')+
-              (valor===f[5]?'El total coincide con la factura.':'Factura guardada por '+dinero(f[5])+'. '+(estimado?'Estimado':'Detalle')+' · '+dinero(valor)+'. Verifica la diferencia.');
+            el('analisis').textContent=(mas?mas+' adicionales. ':'')+(redondeo||
+              (valor===f[5]?'El total coincide con la factura.':'Factura guardada por '+dinero(f[5])+'. '+(estimado?'Estimado':'Detalle')+' · '+dinero(valor)+'. Verifica la diferencia.'));
             return;
           }
           const cambio=variacion?' En los modelos comparados, '+dinero(Math.abs(variacion))+(variacion<0?' menos.':' más.'):'';
-          el('analisis').textContent=(directa?'Recepción directa':ps.length+(ps.length===1?' pedido':' pedidos'))+' · '+uds+' recibidas · '+falta+' pendientes'+(canceladas?' · '+canceladas+' sin despachar':'')+' · '+mas+' adicionales. '+(estimado?'Con precios estimados ':'Con los precios indicados ')+dinero(valor)+'. '+(valor!==f[5]?'Diferencia de '+dinero(Math.abs(valor-f[5]))+' con la factura. Revisa descuentos y faltantes.':'El total coincide.')+cambio;
+          el('analisis').textContent=(directa?'Recepción directa':ps.length+(ps.length===1?' pedido':' pedidos'))+' · '+uds+' recibidas · '+falta+' pendientes'+(canceladas?' · '+canceladas+' sin despachar':'')+' · '+mas+' adicionales. '+(estimado?'Con precios estimados ':'Con los precios indicados ')+dinero(valor)+'. '+(redondeo||(valor!==f[5]?'Diferencia de '+dinero(Math.abs(valor-f[5]))+' con la factura. Revisa descuentos y faltantes.':'El total coincide.'))+cambio;
         }catch(e){el('analisis').textContent=e.message}
       }
       function proponer(tipo){
