@@ -122,6 +122,15 @@
   .fac-list{display:flex;flex-direction:column;gap:10px;}
   .fac-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:13px;padding:16px 18px;display:flex;align-items:center;gap:14px;transition:all .18s ease;flex-wrap:wrap;}
   .fac-card:hover{border-color:var(--border);}
+  .fac-anexo{order:5;flex:1 1 100%;min-width:0;border-top:1px solid var(--border);font-size:14px}
+  .fac-anexo summary{color:var(--gold-soft);font-weight:600;cursor:pointer;line-height:24px;padding:11px 0;min-height:46px}
+  .fac-anexo summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .fac-anexo .fac-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:12px 0;border-top:1px solid var(--border);overflow-wrap:anywhere;line-height:1.35}
+  .fac-anexo .fac-item>:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+  .fac-anexo small{display:block;font-size:13px;line-height:1.5;color:var(--text-2)}
+  .fac-anexo .fac-item>small{grid-column:1/-1}
+  .fac-anexo>small{color:var(--gold-soft)}
+  .fac-anexo .fac-item:last-child{padding-bottom:2px}
   .fac-card.pagada{opacity:0.62;}
   .fac-main{flex:1;min-width:0;}
   .fac-num{font-weight:600;font-size:14.5px;}
@@ -1507,7 +1516,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261228-lector2';
+const APP_VERSION='v20261228-anexos';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -1868,6 +1877,51 @@ function irEstadoCuenta(provId){
   document.getElementById('btnDescargarPDF').addEventListener('click',function(){ generarEstadoCuenta('descargar'); });
 }
 
+// Un anexo describe lo facturado. Consultarlo no confirma una entrega ni modifica existencias.
+async function mostrarProductosFacturados(p,memoria){
+  const usuario=currentUserApp;
+  const vigente=()=>usuario===currentUserApp&&usuario?.activo&&usuario.rol==='admin'&&
+    VISTA==='detalle'&&p===PROV_ACTUAL&&memoria?.isConnected&&!memoria.hidden;
+  if(!vigente())return;
+  try{
+    const r=await conTimeout(sb.rpc('prov_productos_facturas',{p_proveedor:p}),8000);
+    if(!vigente()||r.error||!Array.isArray(r.data)||!r.data.length)return;
+    const facturas=new Map((DATA.facturasPorProv[p]||[]).map(f=>[f.id,f]));
+    const tarjetas=new Map([...document.querySelectorAll('#content [data-edit]')].map(b=>[b.dataset.edit,b.closest('.fac-card')]));
+    const usd=n=>'$'+(n/100).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const porcentaje=n=>String(n/100).replace('.',',')+' %';
+    for(const {id,lineas} of r.data){
+      const tarjeta=tarjetas.get(id),f=facturas.get(id);
+      if(!tarjeta||!f||tarjeta.querySelector('.fac-anexo')||!Array.isArray(lineas)||!lineas.length)continue;
+      if(!lineas.every(l=>l.nombre&&l.modelo&&Number.isSafeInteger(l.uds)&&l.uds>0&&Number.isSafeInteger(l.precio)&&l.precio>0))continue;
+      const uds=lineas.reduce((n,l)=>n+l.uds,0),total=lineas.reduce((n,l)=>n+l.uds*l.precio,0);
+      const detalle=document.createElement('details');detalle.className='fac-anexo';
+      const titulo=document.createElement('summary');titulo.textContent='Ver productos · '+uds+(uds===1?' unidad':' unidades');
+      detalle.append(titulo);
+      for(const l of lineas){
+        const fila=document.createElement('div');fila.className='fac-item';
+        fila.innerHTML='<div><b>'+esc(l.nombre)+'</b><small>'+esc(l.modelo)+'</small></div>'+
+          '<div><b>'+usd(l.uds*l.precio)+'</b><small>'+l.uds+' × '+usd(l.precio)+'</small></div>';
+        if(l.impreso||l.adicional){
+          const nota=document.createElement('small');
+          const pasos=['Precio inicial '+usd(l.base)];
+          if(l.impreso)pasos.push('−'+porcentaje(l.impreso)+' impreso');
+          if(l.adicional)pasos.push('−'+porcentaje(l.adicional)+' adicional');
+          nota.textContent=pasos.join(' · ');fila.append(nota);
+        }
+        detalle.append(fila);
+      }
+      const pie=document.createElement('div');pie.className='fac-item';
+      pie.innerHTML='<b>Total de productos</b><b>'+usd(total)+'</b>';detalle.append(pie);
+      if(total!==Math.round(Number(f.monto)*100)){
+        const aviso=document.createElement('small');aviso.textContent='El monto de la factura cambió. Revisa el detalle original.';detalle.append(aviso);
+      }
+      tarjeta.append(detalle);
+    }
+  }catch{/* La consulta de productos es independiente de los saldos y de la carga de fotos. */}
+}
+
+
 function renderDetalle(){
   fotosYM.liberarLista();
   var c=document.getElementById('content');
@@ -1955,6 +2009,7 @@ function renderDetalle(){
   const memoria=document.getElementById('btnMemoria');
   memoria.hidden=document.querySelector('#nav [data-sec="liquidez"]')?.hidden!==false;
   memoria.onclick=()=>memoriaFactura.abrir(p.id);
+  mostrarProductosFacturados(p.id,memoria);
   document.getElementById('btnNuevaFac').addEventListener('click',function(){ abrirFactura(null); });
   document.getElementById('btnEstadoCuenta').addEventListener('click',function(){ irEstadoCuenta(PROV_ACTUAL); });
   c.querySelectorAll('.btn-editar-fac').forEach(function(b){
@@ -9138,6 +9193,7 @@ function descartarBorradorLiquidez(){borradorLiquidez=null}
 function ocultarLiquidez(){
   descartarBorradorLiquidez();secuenciaLiquidez++;
   const memoria=document.getElementById('btnMemoria');if(memoria)memoria.hidden=true;
+  document.querySelectorAll('#content .fac-anexo').forEach(a=>a.remove());
   document.querySelectorAll('dialog.ml-ventana').forEach(d=>d.close());
   const boton=document.querySelector('#nav [data-sec="liquidez"]');
   if(boton)boton.hidden=true;
@@ -9150,7 +9206,8 @@ async function habilitarLiquidez(){
     const r=await conTimeout(sb.rpc('prov_liquidez_acceso'),12000);
     if(!r.error&&r.data===true&&peticion===secuenciaLiquidez&&usuario===currentUserApp){
       document.querySelector('#nav [data-sec="liquidez"]').hidden=false;
-      const memoria=document.getElementById('btnMemoria');if(memoria)memoria.hidden=false;
+      const memoria=document.getElementById('btnMemoria');
+      if(memoria&&memoria.hidden){memoria.hidden=false;mostrarProductosFacturados(PROV_ACTUAL,memoria)}
       if(['#liquidez','#liquidez-prestamos','#liquidez-calendario','#liquidez-calendario-12','#liquidez-prioridades','#liquidez-compras','#liquidez-cobros','#liquidez-pedidos'].includes(location.hash)&&VISTA==='lista')await irLiquidez();
     }
   }catch{} // Ante un fallo el acceso sigue oculto.
