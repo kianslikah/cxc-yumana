@@ -1129,6 +1129,50 @@
 #modalFactura .fac-check:has(:checked),#modalFactura .ym-revisar:has(:checked){border-color:var(--gold);color:var(--gold-soft);background:rgba(212,162,78,.09)}
 #modalFactura label:has(input[type=checkbox]:focus-visible){outline:2px solid var(--gold-soft);outline-offset:2px}
 /* Equivalencias privadas de producto */
+.lp #cd-abrir{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:var(--surface-2);border:1px solid var(--border);border-radius:15px;padding:11px 16px;color:var(--text);width:100%;min-height:52px;margin-bottom:14px;font-size:16px}
+.lp #cd-abrir b{white-space:nowrap;color:var(--gold-soft)}
+.lp #cd-abrir small{font-size:14px;text-align:right;color:var(--text-2);flex:1;overflow-wrap:anywhere}
+.lp #cd-abrir::after{content:'›';font-size:22px;color:var(--gold-soft)}
+#cd-ventana{margin:auto;padding:0;width:min(490px,94vw);max-width:94vw;max-height:91vh;max-height:91dvh;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:22px;overscroll-behavior:contain;overflow:auto;line-height:1.38;font-size:16px;overflow-wrap:anywhere}
+#cd-ventana[open]{animation:pasoFac .2s ease-out}
+#cd-ventana::backdrop{background:rgba(6,9,18,.82)}
+#cd-ventana [hidden]{display:none!important}
+#cd-ventana header,#cd-ventana .cd-fecha,#cd-ventana .cd-fila,#cd-ventana .cd-historial button{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#cd-ventana header{background:var(--surface);padding:13px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2}
+#cd-ventana h2{font:700 23px/1.2 Outfit,sans-serif;margin:0;letter-spacing:-.025em}
+#cd-ventana .cd-contenido{padding:13px 18px 19px}
+#cd-ventana input,#cd-ventana button{font:inherit;border-radius:11px;min-height:46px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:9px 10px;min-width:0;max-width:100%;box-sizing:border-box}
+#cd-ventana input{width:100%;text-align:right;font-size:16px;scroll-margin-top:96px}
+#cd-ventana input[type=date]{-webkit-appearance:none;appearance:none;width:100%!important;max-width:185px}
+#cd-ventana button{font-size:15px;color:var(--gold-soft);cursor:pointer;background:var(--surface-2)}
+#cd-ventana :focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+#cd-ventana p,#cd-ventana small{display:block;color:var(--text-2);font-size:14px;line-height:1.42;margin:0}
+#cd-ventana p{margin:9px 0 12px}
+#cd-ventana .cd-resumen,#cd-ventana .cd-modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#cd-ventana .cd-resumen strong{display:block;font-size:clamp(18px,5vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#cd-ventana .cd-oro,#cd-ventana #cd-mensaje:not(:empty),#cd-ventana summary{color:var(--gold-soft)}
+#cd-ventana #cd-mensaje:not(:empty),#cd-ventana #cd-error:not(:empty){font-size:15px;margin:14px 0}
+#cd-ventana #cd-error{color:var(--red)}
+#cd-ventana details,#cd-ventana .cd-fila,#cd-ventana .cd-campo{border-top:1px solid var(--border)}
+#cd-ventana summary{padding:12px 0;min-height:46px;cursor:pointer;font-size:15px;font-weight:600}
+#cd-ventana .cd-campo{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,40%);gap:9px;align-items:center;padding:9px 0;letter-spacing:normal;text-transform:none;color:var(--text);font-size:16px}
+#cd-ventana .cd-fila{padding:9px 0;font-size:15px;flex-wrap:wrap}
+#cd-ventana .cd-totales,#cd-ventana .cd-historial{margin-top:14px}
+#cd-ventana .cd-confirmar{display:flex;align-items:center;gap:13px;border-radius:13px;background:var(--surface-2);padding:15px 13px;margin:14px 0;cursor:pointer;font-size:16px;letter-spacing:normal;text-transform:none;color:var(--text)}
+#cd-ventana #cd-revisado{appearance:auto;flex:none;width:25px;height:25px;min-height:25px;accent-color:var(--gold);margin:0;padding:0}
+#cd-ventana .cd-modos button[aria-pressed=true],#cd-ventana #cd-guardar{background:var(--gold-soft);color:#1a1206;font-weight:650}
+#cd-ventana #cd-guardar,#cd-ventana .cd-historial button{width:100%;min-height:50px;font-size:16px}
+#cd-ventana #cd-guardar:disabled{opacity:.5;cursor:default}
+#cd-ventana .cd-historial button{margin-top:7px}
+@media(max-width:400px){#cd-ventana .cd-contenido,#cd-ventana header{padding-inline:13px}#cd-ventana .cd-modos button{font-size:14px;padding-inline:5px}.lp #cd-abrir{padding:9px 12px}.lp #cd-abrir small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#cd-ventana[open]{animation:none}}
+
+#cd-ventana .cd-reparto{min-width:0;margin:9px 0 0;border:1px solid var(--border);padding:10px;border-radius:12px}
+#cd-ventana .cd-reparto legend{padding-inline:4px;color:var(--gold-soft)}
+#cd-ventana .cd-reparto div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+#cd-ventana .cd-reparto label{font-size:14px;letter-spacing:normal;text-transform:none}
+#cd-ventana .cd-reparto input{width:100%;padding-inline:5px}
+
 .hf-links{display:flex;align-items:center;gap:0 20px;flex-wrap:wrap}
 #btnHistorialFotos[hidden]{display:none!important}
 #btnHistorialFotos,#btnMemoria{display:block;min-height:44px;padding:10px 0 0;border:0;color:var(--gold-soft);font:inherit;font-size:14px;background:transparent;cursor:pointer}
@@ -1549,7 +1593,7 @@ function resetearZoom(){
 window.addEventListener('pageshow',resetearZoom);
 window.addEventListener('focus',resetearZoom);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) resetearZoom(); });
-const APP_VERSION='v20261228-modelos';
+const APP_VERSION='v20261228-cierre';
 console.log('Proveedores Yumana '+APP_VERSION+' cargada');
 const SUPABASE_URL='https://tkkiuxaamdyfbildcvtp.supabase.co';
 const SUPABASE_KEY='sb_publishable_oOCXiFi1MaOChwvqiLNSdg_IVfega0X';
@@ -7376,6 +7420,252 @@ function panelCorte(r,importe,entrada,guardar,opciones){
 }
 
 const opcionesVistaLQ=new WeakMap(),planesVistaLQ=new WeakMap();
+// Cierre privado. Un total por día y medio incluye los abonos del sistema.
+// El avance del plan parte del último corte, por eso este resumen no lo incrementa.
+let borradorCierreLQ=null;
+function iniciarCierreDiarioLQ(c,boton,dinero,importe,fechaCorta){
+  const cuenta=currentUserApp,medios=['Efectivo','Bancos','Punto','Zelle','Binance · USDT'];
+  const activo=()=>boton.isConnected&&VISTA==='liquidez'&&cuenta===currentUserApp&&cuenta?.activo&&cuenta.rol==='admin';
+  const sumar=a=>a.reduce((n,x)=>n+x,0);
+  const neto=d=>sumar(d.totales)-d.gastos;
+  const formato=v=>(v/100).toFixed(2).replace('.',',');
+  const fechaDia=s=>new Date(s+'T12:00:00Z');
+  const etiqueta=d=>d.cambio?'Revisar cambios':d.revision?'Guardado':'Sin cerrar';
+  const entero=n=>Number.isSafeInteger(n)&&n>=0;
+  function validar(d){
+    const f=d.fuente;
+    return /^\d{4}-\d{2}-\d{2}$/.test(d.fecha)&&entero(d.revision)&&
+      f.medios.length===5&&f.origen.length===3&&[...f.medios,...f.origen,f.sin_medio,f.aplicado,f.salida,f.transito,f.pendientes,f.dudas].every(entero)&&
+      sumar(f.medios)+f.sin_medio===sumar(f.origen)&&(!d.revision||(d.reparto?.length===3&&d.reparto.every(entero)&&d.totales.length===5&&d.totales.every(entero)&&entero(d.gastos)));
+  }
+  async function consultar(dia){
+    const {data,error}=await conTimeout(sb.rpc('prov_cierre_mes',{p_fecha:dia}),12000);
+    if(!activo())throw Error();
+    if(error?.code==='42501'||data&&data.titular!==cuenta.id){ocultarLiquidez();irLista();throw Error()}
+    if(error||!data?.dias?.length||data.hoy!==fechaFlujoVE()||!data.dias.every(validar)||!data.dias.some(d=>d.fecha===dia))throw Error();
+    return data;
+  }
+  let lectura=0;
+  function resumir({dias,anterior}){
+    const d=dias.find(v=>v.fecha===fechaFlujoVE());
+    if(!d||!activo())return;
+    const cambios=dias.filter(t=>t.cambio).length+(anterior?1:0);
+    boton.querySelector('small').textContent=(d.cambio?'Revisar hoy':d.revision?'Neto '+dinero(neto(d)):'En Yumana '+dinero(sumar(d.fuente.origen)))+
+      (cambios&&!d.cambio?' · '+cambios+' por revisar':'');
+  }
+  const turno=++lectura;
+  consultar(fechaFlujoVE()).then(ds=>{if(turno===lectura)resumir(ds)}).catch(()=>{
+    if(activo()&&turno===lectura)boton.querySelector('small').textContent='Abrir para consultar';
+  });
+  boton.onclick=()=>{
+    if(!activo()||c.querySelector('#cd-ventana'))return;
+    lectura++;
+    const pendiente=borradorCierreLQ?.usuario===cuenta?borradorCierreLQ:null;
+    const w=document.createElement('dialog');
+    w.id='cd-ventana';w.setAttribute('aria-labelledby','cd-titulo');
+    w.innerHTML=`<header><div><h2 id="cd-titulo">Cierre diario</h2><small>Liquidez · USD</small></div><button id="cd-cerrar" type="button">Cerrar</button></header>
+     <div class="cd-contenido">
+       <div class="cd-fecha"><label for="cd-dia">Fecha</label><input type="date" id="cd-dia" min="2000-01-01"></div>
+       <div id="cd-mensaje" role="status"></div><button type="button" id="cd-recargar" hidden>Volver a consultar</button>
+       <div id="cd-dia-datos"></div>
+     </div>`;
+    c.append(w);
+    const q=s=>w.querySelector(s),fecha=q('#cd-dia'),zona=q('#cd-dia-datos'),aviso=q('#cd-mensaje'),reintentar=q('#cd-recargar');
+    const vigente=()=>activo()&&w.isConnected&&w.open;
+    let ocupado=false,editado=false,actual,dias=[],anterior,solicitada,versionConsulta=0;
+    function salir(){
+      if(ocupado||!descartar())return;
+      borradorCierreLQ=null;w.close();w.remove();boton.focus({preventScroll:true});
+    }
+    const descartar=()=>!editado||confirm('Hay importes sin guardar. ¿Descartar los cambios del cierre?');
+    q('#cd-cerrar').onclick=salir;
+    w.oncancel=e=>{e.preventDefault();salir()};
+    fecha.onchange=()=>{
+      const dia=fecha.value;
+      if(ocupado||!dia||!fecha.validity.valid||!descartar()){fecha.value=solicitada;return}
+      cargar(dia);
+    };
+    w.showModal();
+    async function cargar(dia,guardado=false){
+      const n=++versionConsulta;
+      solicitada=dia;editado=false;actual=null;w.resguardarCierre=null;fecha.max=fechaFlujoVE();fecha.value=dia;
+      zona.replaceChildren();reintentar.hidden=true;aviso.textContent='Consultando abonos…';
+      try{
+        const lecturaMes=await consultar(dia);
+        if(!vigente()||n!==versionConsulta)return;
+        fecha.value=dia;dias=lecturaMes.dias;anterior=lecturaMes.anterior;
+        actual=dias.find(t=>t.fecha===dia);resumir(lecturaMes);
+        aviso.textContent=guardado?'Cierre guardado.':'';
+        pintar();
+      }catch{
+        if(!vigente()||n!==versionConsulta)return;
+        aviso.textContent=(guardado?'Cierre guardado. ':'')+'No se pudo actualizar la lectura. Reintenta.';
+        reintentar.hidden=false;reintentar.onclick=()=>cargar(dia);
+      }
+    }
+    function pintar(){
+      const d=actual,f=d.fuente,registrado=sumar(f.origen),previos=d.totales||f.medios;
+      const propuesta=borradorCierreLQ===pendiente&&pendiente?.fecha===d.fecha?pendiente:null;
+      borradorCierreLQ=null;
+      const reparto=f.sin_medio&&d.reparto&&sumar(d.reparto)===f.sin_medio?d.reparto.slice():[0,0,0];
+      const reconocidos=f.medios.map((n,j)=>n+(reparto[j]||0));
+      const linea=(titulo,valor)=>`<div class="cd-fila"><span>${titulo}</span><b>${dinero(valor)}</b></div>`;
+      const revisados=dias.filter(t=>t.revision&&!t.cambio);
+      const jornadas=revisados.filter(t=>fechaDia(t.fecha).getUTCDay()!==0);
+      const promedio=jornadas.length?dinero(Math.round(sumar(jornadas.map(neto))/jornadas.length)):'Pendiente';
+      const alerta=d.cambio?'Cambiaron los movimientos. Conservamos el cierre anterior sin sumar los abonos de nuevo. Revisa cada medio.':
+        d.revision?'Guardado · '+d.hora:'Incluye solo cobros de clientes de este día. Excluye saldos anteriores y traspasos propios.';
+      const campo=(titulo,j)=>`<label class="cd-campo"><span>${titulo}<small data-cd-base>En Yumana ${dinero(reconocidos[j])}</small></span>
+        <input inputmode="decimal" maxlength="16" autocomplete="off" data-cd-medio="${j}" value="${formato(previos[j])}"></label>`;
+      zona.innerHTML=`<div class="cd-resumen"><div><small>Cobros del día</small><strong id="cd-bruto"></strong></div>
+         <div><small>Neto generado</small><strong id="cd-neto"></strong></div></div>
+        ${anterior?`<button type="button" data-cd-fecha="${anterior}">Revisar cambios del ${fechaCorta(anterior)}</button>`:''}
+        <p class="${d.cambio?'cd-oro':''}">${esc(alerta)}</p>
+        <details><summary>En Yumana · ${dinero(registrado)}</summary>
+          ${linea('Créditos',f.origen[0])+linea('Apartados',f.origen[1])+linea('Mayoristas',f.origen[2])}
+          <p>Cada abono cuenta una sola vez. Los pagos mixtos se reparten por importe.</p></details>
+        ${f.pendientes||f.dudas?`<p class="cd-oro">Fuera de la suma automática · ${f.pendientes} sin confirmar y ${f.dudas} por revisar.</p>`:''}
+        ${f.sin_medio?`<fieldset class="cd-reparto"><legend>Clasifica ${dinero(f.sin_medio)} en Bs.</legend>
+        <small>Abonos antiguos sin medio. Distribuye su equivalente en USD antes de completar el día.</small>
+        <div>${reparto.map((n,j)=>`<label>${medios[j]}<input inputmode="decimal" data-cd-bs="${j}" maxlength="16" value="${formato(n)}"></label>`).join('')}</div></fieldset>`:''}
+        <div class="cd-modos" role="group" aria-label="Cómo completar el cierre"><button type="button" aria-pressed="true">Total por medio</button><button type="button" aria-pressed="false">Solo faltante</button></div>
+        <p id="cd-ayuda"></p>
+        ${medios.map(campo).join('')}
+        <details><summary>Qué incluir en cada medio</summary>
+          <p>Usa el equivalente en dólares de cada operación. En Bancos incluye transferencias y pago móvil, incluidos los abonos en Bs. del mayor. Cuenta la venta por Punto una vez y excluye su liquidación bancaria posterior.</p>
+          <p>Usa solo Zelle confirmado y USDT recibido de clientes. Cambiar efectivo a USDT no genera un cobro nuevo. Verifica devoluciones, abonos repetidos entre sistemas y comisiones.</p>
+        </details>
+        <label class="cd-campo"><span>Gastos y comisiones<small>Sin proveedores ni préstamos</small></span>
+        <input id="cd-gastos" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="Indica el total" value="${d.revision?formato(d.gastos):''}"></label>
+        <small>Usa 0 si no hubo gastos. Descuenta las comisiones solo si no las restaste ya.</small>
+        <div class="cd-totales">${linea('Aplicado a facturas',f.aplicado)+linea('Salida estimada a proveedores',f.salida)}
+        <div class="cd-fila"><span>Después de proveedores</span><b id="cd-resto"></b></div></div>
+        ${f.transito?`<p class="cd-oro">${dinero(f.transito)} en tránsito. Confirma la salida antes de usar el saldo.</p>`:''}
+        <p>El neto descuenta gastos y comisiones. La caja del corte y el avance del plan se mantienen separados.</p>
+        <label class="cd-confirmar"><input id="cd-revisado" type="checkbox"><span>Revisé todos los medios y gastos, sin duplicar cobros.</span></label>
+        <div id="cd-error" role="alert"></div><button id="cd-guardar" type="button" disabled>${d.revision?'Actualizar cierre':'Guardar cierre'}</button>
+        <details class="cd-historial"><summary>Promedio neto · ${promedio}</summary>
+        <p>${jornadas.length} jornadas cerradas de lunes a sábado en el mes. Los domingos cuentan como extra. Se excluyen días sin cierre o con cambios pendientes.</p>
+        ${jornadas.length?linea('Promedio diario cobrado',Math.round(sumar(jornadas.map(t=>sumar(t.totales)))/jornadas.length)):''}
+        ${linea('Cobros del mes con domingos',sumar(revisados.map(t=>sumar(t.totales))))}
+        ${linea('Neto del mes con domingos',sumar(revisados.map(neto)))}
+        ${dias.filter(t=>t.revision).map(t=>`<button type="button" data-cd-fecha="${t.fecha}"><span>${fechaCorta(t.fecha)}</span><b>${t.cambio?'Revisar cambios':dinero(neto(t))}</b></button>`).join('')}
+        </details>`;
+      w.scrollTop=0;
+      const entradas=[...w.querySelectorAll('[data-cd-medio]')],gasto=q('#cd-gastos'),revisado=q('#cd-revisado'),guardar=q('#cd-guardar');
+      const error=q('#cd-error'),modos=[...w.querySelectorAll('.cd-modos button')];
+      const bs=[...w.querySelectorAll('[data-cd-bs]')],bases=[...w.querySelectorAll('[data-cd-base]')];
+      let adicional=false,solicitud=null,bloqueado=false;
+      const leer=campo=>{
+        const s=campo.value.trim();
+        if(!s)return null;
+        if(!/^(?:\d{1,9}|\d{1,3}(?:\.\d{3}){1,2})(?:,\d{1,2})?$/.test(s)&&!/^\d{1,9}\.\d{1,2}$/.test(s))return NaN;
+        return importe(/^\d+\.\d{1,2}$/.test(s)?s:s.replaceAll('.',''));
+      };
+      function clasificar(){
+        if(!bs.length)return true;
+        const parte=bs.map(leer);
+        if(!parte.every(entero)||sumar(parte)!==f.sin_medio)return false;
+        parte.forEach((n,j)=>{
+          const base=f.medios[j]+n;
+          if(!adicional&&!d.revision&&leer(entradas[j])===reconocidos[j])entradas[j].value=formato(base);
+          reparto[j]=n;reconocidos[j]=base;bases[j].textContent='En Yumana '+dinero(base);
+        });
+        return true;
+      }
+      function evaluar(){
+        const clasificado=clasificar();
+        const valores=entradas.map((campo,j)=>{
+          const n=leer(campo);return n===null?null:n+(adicional?reconocidos[j]:0);
+        });
+        const gastos=leer(gasto),bruto=sumar(valores);
+        const invalidos=valores.some(x=>!entero(x)||x>99999999999);
+        const menor=valores.findIndex((v,i)=>v<reconocidos[i]);
+        const problema=!clasificado?'Reparte exactamente '+dinero(f.sin_medio)+' entre los tres medios.':invalidos?'Completa cada importe en USD, con hasta dos decimales.':
+          menor>=0?medios[menor]+' está por debajo de lo registrado. Comprueba el abono original.':
+          bruto<registrado?'Falta distribuir el total en Bs. entre los medios.':'';
+        const listo=!problema&&entero(gastos)&&gastos<=99999999999;
+        q('#cd-bruto').textContent=problema?'Por revisar':dinero(bruto);
+        q('#cd-neto').textContent=listo?dinero(bruto-gastos):'Pendiente';
+        q('#cd-resto').textContent=listo&&!f.transito?dinero(bruto-gastos-f.salida):'Pendiente';
+        if(!bloqueado)error.textContent=problema||(!listo&&(gasto.value||revisado.checked)?'Indica los gastos en USD o escribe 0.':'');
+        const igual=d.revision&&!d.cambio&&gastos===d.gastos&&reparto.every((v,i)=>v===d.reparto[i])&&valores.every((v,i)=>v===d.totales[i]);
+        guardar.disabled=ocupado||bloqueado||!listo||!revisado.checked||!!igual;
+        if(igual&&revisado.checked&&!bloqueado)error.textContent='Este cierre ya está guardado.';
+        return {valores,gastos};
+      }
+      function cambiarModo(v){
+        if(v!==adicional){
+          const valores=entradas.map(leer);
+          if(valores.some((n,j)=>!entero(n)||!adicional&&n<reconocidos[j])){
+            error.textContent='Completa los totales y revisa las diferencias antes de cambiar de modo.';return;
+          }
+          entradas.forEach((campo,j)=>campo.value=formato(valores[j]+(v?-1:1)*reconocidos[j]));
+          adicional=v;
+        }
+        modos.forEach((bt,j)=>bt.setAttribute('aria-pressed',String(!!j===adicional)));
+        q('#cd-ayuda').textContent=adicional?'Escribe solo lo que falta aparte de Yumana. Deja 0 donde ya coincida.':'Los importes incluyen Yumana. Cambia solo los totales que falten.';
+        evaluar();
+      }
+      modos.forEach((bt,j)=>bt.onclick=()=>cambiarModo(!!j));
+      if(propuesta){
+        if(d.revision===propuesta.revision&&JSON.stringify(f)===propuesta.fuente){
+          bs.forEach((campo,j)=>campo.value=propuesta.bs[j]);
+          adicional=propuesta.adicional;
+          entradas.forEach((campo,j)=>campo.value=propuesta.texto[j]);gasto.value=propuesta.gasto;
+          editado=true;aviso.textContent='Recuperamos tu borrador. Verifica los totales para guardar.';
+        }else if(!guardado){
+          aviso.textContent='Los movimientos cambiaron mientras estabas fuera. Revisa el día. Tu borrador anterior ('+(propuesta.adicional?'faltantes':'totales')+') era '+medios.map((m,i)=>m+' '+(propuesta.texto[i]||'—')).join(', ')+'. Gastos '+(propuesta.gasto||'—')+'.';
+        }
+      }
+      cambiarModo(adicional);
+      w.resguardarCierre=()=>{
+        borradorCierreLQ={usuario:cuenta,fecha:d.fecha,revision:d.revision,fuente:JSON.stringify(f),
+          bs:bs.map(e=>e.value),texto:entradas.map(e=>e.value),gasto:gasto.value,adicional};
+      };
+      for(const campo of [...entradas,...bs,gasto]){
+        campo.onfocus=()=>campo.select();
+        campo.oninput=()=>{editado=true;solicitud=null;revisado.checked=false;aviso.textContent='';evaluar()};
+      }
+      revisado.onchange=evaluar;
+      w.querySelectorAll('[data-cd-fecha]').forEach(bt=>bt.onclick=()=>{if(!ocupado&&descartar())cargar(bt.dataset.cdFecha)});
+      guardar.onclick=async()=>{
+        if(ocupado||bloqueado||!vigente())return;
+        if(fecha.value!==d.fecha||!fecha.validity.valid){fecha.value=d.fecha;revisado.checked=false;evaluar();error.textContent='Comprueba la fecha del cierre.';return}
+        const {valores,gastos}=evaluar();if(guardar.disabled)return;
+        ocupado=true;zona.inert=true;fecha.disabled=true;guardar.disabled=true;guardar.textContent='Guardando…';
+        try{
+          solicitud=solicitud||crypto.randomUUID();
+          const args={p_fecha:d.fecha,p_revision:d.revision,p_fuente:f,p_totales:valores,p_gastos:gastos,p_solicitud:solicitud,p_reparto:reparto.slice()};
+          const r=await conTimeout(sb.rpc('prov_guardar_cierre',args),15000);
+          if(!vigente())return;
+          if(r.error?.code==='42501'){ocultarLiquidez();irLista();return}
+          if(['40001','23505'].includes(r.error?.code)){
+            bloqueado=true;revisado.checked=false;
+            error.textContent='Los abonos o el cierre cambiaron. No se aplicó esta edición. Consulta el día y vuelve a revisar.';
+            reintentar.hidden=false;reintentar.onclick=()=>{if(descartar())cargar(d.fecha)};
+            w.scrollTop=0;aviso.textContent=error.textContent;return;
+          }
+          if(r.error||r.data?.titular!==cuenta.id||r.data.fecha!==d.fecha||r.data.revision!==d.revision+1)throw Error();
+          await cargar(d.fecha,true);
+        }catch{
+          if(vigente()){
+            error.textContent='Sin confirmación. Reintenta sin cambiar los importes o vuelve a consultar el día.';
+            reintentar.hidden=false;reintentar.onclick=()=>{if(descartar())cargar(d.fecha)};
+          }
+        }finally{
+          ocupado=false;zona.inert=false;fecha.disabled=false;
+          if(vigente()&&guardar.isConnected){
+            guardar.textContent='Reintentar guardado';guardar.disabled=bloqueado||!revisado.checked;
+          }
+        }
+      };
+    }
+    cargar(pendiente?.fecha||fechaFlujoVE());
+  };
+  if(borradorCierreLQ?.usuario===cuenta)boton.click();
+}
+
 function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cuentas=null,planPrevio=null,facturaReciente=null,soloRecepcion=false){
   const M=PlanLiquidez;
   const dinero=n=>(n<0?'−':'')+'$'+(Math.abs(n)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -9242,6 +9532,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     else if(vista==='acuerdos')cuerpo=acuerdos(x);
     else if(vista==='caja')cuerpo=caja(x)+movimientos();
     else cuerpo=vistazoHoy(x);
+    if(!privada&&(vista==='metas'||vista==='cobros'))cuerpo='<button type="button" id="cd-abrir"><b>Cierre diario</b><small>Ver cobros</small></button>'+cuerpo;
     c.innerHTML=`<section class="lq lp${vista==='calendario'?' lp-amplia':''}">
       <header class="lp-top"><div><h1>Liquidez</h1><small>${fecha(r.fecha)} · ${r.hora}</small></div>
         <div class="lp-tools">
@@ -9300,6 +9591,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
       }catch(e){estado.textContent=e.message;btn.disabled=false;btn.textContent='Guardar plan'}finally{zona.inert=false}
     };
     if(el('#lp-corte'))panel.conectar(c);
+    if(el('#cd-abrir'))iniciarCierreDiarioLQ(c,el('#cd-abrir'),dinero,importe,fechaCorta);
     conectarPlazos();organizarCobros();
     if(vista==='pedidos')iniciarPedidos(x);
     const cuadro=el('#lp-detalle');
@@ -9600,6 +9892,7 @@ async function refrescarCalendarioLQ(){
 setInterval(refrescarCalendarioLQ,30000);
 function descartarBorradorLiquidez(){borradorLiquidez=null}
 function ocultarLiquidez(){
+  borradorCierreLQ=null;
   descartarBorradorLiquidez();secuenciaLiquidez++;
   const memoria=document.getElementById('btnMemoria');if(memoria)memoria.hidden=true;
   const historial=document.getElementById('btnHistorialFotos');if(historial)historial.hidden=true;
@@ -9759,7 +10052,10 @@ sb.auth.onAuthStateChange((evento,sesion)=>{
 });
 document.addEventListener('visibilitychange',()=>{
   if(VISTA!=='liquidez')return;
-  if(document.hidden){secuenciaLiquidez++;document.getElementById('content').replaceChildren()}
+  if(document.hidden){
+    document.getElementById('cd-ventana')?.resguardarCierre?.();
+    secuenciaLiquidez++;document.getElementById('content').replaceChildren()
+  }
   else irLiquidez();
 });
 checkSession();
