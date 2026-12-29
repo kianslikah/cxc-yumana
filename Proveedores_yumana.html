@@ -8342,7 +8342,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
          return `<div class="pc-producto"><b>${fechaCorta(e.dia)} · ${f?'Factura '+esc(f[2]||'sin número')+(e.compartida?' · compartida':' · '+dinero(f[5]))+' · '+esc(f[0].slice(-6)):'Sin vincular'}</b>
            ${e.cant.map((u,i)=>u?`<span>${u} × ${esc(t.lineas[i].modelo)}</span>${e.precios?.[i]?`<small>Factura ${dinero(e.precios[i])} c/u · ${diferenciaPedido(t.lineas[i],e.precios[i],u)}</small>`:''}`:'').join('')}
            ${e.extras.map(l=>`<span>${l.uds} × ${esc(l.modelo)} · ${l.sustituye?'en lugar de '+esc(l.sustituye):'adicional'}</span>`).join('')}
-           ${t.ingresos?.includes(j)?'<small>Entrada ya registrada en Inventario</small>':accion('recibir','Revisar entrega',j)}</div>`
+           ${t.iniciales?.includes(j)?'<small>Incluida en el inventario inicial</small>':t.ingresos?.includes(j)?'<small>Entrada ya registrada en Inventario</small>':accion('recibir','Revisar entrega',j)}</div>`
        }).join('')}
        ${t.real?linea('Total de facturas vinculadas',t.real):''}
        ${t.recibidas?linea('Recibido a precios del pedido',t.recibido):''}
@@ -8364,7 +8364,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
     const orden=pendientes.slice().sort(ordenarEntregasLQ);
     return `<div class="pc-wrap">
       <div class="lp-flex lp-sub"><h2>Pedidos</h2><button type="button" id="pc-repartir">Vincular factura existente</button><button type="button" class="pc-principal" data-pc="nuevo">Nuevo pedido</button></div>
-      ${libro.items.some(t=>t.datos.entregas.some((e,i)=>e.factura&&!t.ingresos?.includes(i)))?'<a class="ym-ir" href="/Inventario_Yumana_App.html?v=20261227recepcion#recepciones">Revisar entradas en Inventario →</a>':''}
+      ${libro.items.some(t=>t.datos.entregas.some((e,i)=>e.factura&&!t.iniciales?.includes(i)&&!t.ingresos?.includes(i)))?'<a class="ym-ir" href="/Inventario_Yumana_App.html?v=20261229inicial#recepciones">Revisar entradas en Inventario →</a>':''}
       ${portada}
       ${libro.alertas.map(t=>alerta(esc(t))).join('')}
       <div class="pc-fila pc-cab"><h3>En seguimiento · ${orden.length}</h3><div><b>${dinero(M.suma(orden,t=>t.estimado))}</b><small>Sin facturar · todos los meses</small></div></div>
@@ -8986,7 +8986,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
           if(resp.error?.code==='42501'){ocultarLiquidez();irLista();return}
           if(resp.error)throw Error(resp.error.code==='40001'||resp.error.code==='23505'?'El pedido cambió. Cierra y actualiza antes de continuar.':resp.error.message);
           if(resp.data?.id!==id||resp.data?.solicitud!==solicitud||resp.data?.version!==version+1)throw Error('Sin confirmación del pedido. Actualiza antes de volver a ingresarlo.');
-          b.lista=[{id,datos:y,version:version+1,origen:'app',ingresos:t?.ingresos||[]},...b.lista.filter(a=>a.id!==id)];
+          b.lista=[{id,datos:y,version:version+1,origen:'app',iniciales:t?.iniciales||[],ingresos:t?.ingresos||[]},...b.lista.filter(a=>a.id!==id)];
           if(recibir&&!revertir&&el('factura').value)lecturasRecientes.delete(el('factura').value);
           mesPedido=u.pago.slice(0,7);tocado=false;dialog.close();pintar();
           toast(revertir?'Entrega retirada del pedido.':recibir?'Entrega guardada.':'Pedido guardado.');
@@ -9292,7 +9292,7 @@ function montarLiquidez(c,r,recargar,privada=false,anterior=null,guardar=null,cu
             const entrega={dia:a.dia,factura:f[0],...(a.precios?{precios:a.precios}:{}),cant:a.cant,extras:a.extras,cubre:a.cubre,compartida:ps.length>1};
             if(a.cerrar)y.estado='cerrado';
             if(a.previa>=0)y.entregas[a.previa]=entrega;else y.entregas.push(entrega);
-            b.lista=[{id:a.id,datos:y,version:a.version+1,origen:'app',ingresos:old?.ingresos||[]},...b.lista.filter(t=>t.id!==a.id)];
+            b.lista=[{id:a.id,datos:y,version:a.version+1,origen:'app',iniciales:old?.iniciales||[],ingresos:old?.ingresos||[]},...b.lista.filter(t=>t.id!==a.id)];
           }
           lecturasRecientes.delete(f[0]);tocado=false;dialog.dataset.confirmada='1';dialog.close();
           if(!soloRecepcion)pintar();

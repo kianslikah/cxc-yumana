@@ -290,6 +290,25 @@ select:focus{border-color:var(--gold);box-shadow:var(--glow);}
 #rx-pedidos .rx-linea{border-top:1px solid var(--border);padding:14px 0 8px;margin-top:12px}
 #rx-pedidos .rx-elegida,#rx-pedidos p{color:var(--text2);line-height:1.4;margin:7px 0}
 #rx-pedidos .rx-confirmar{background:var(--gold-bright);color:#1a1206;text-align:center;font-weight:700}
+#rx-pedidos .rx-inicial{margin:0 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px;overflow-wrap:anywhere}
+#rx-pedidos .rx-inicial summary{cursor:pointer;font-size:16px;color:var(--gold-bright);font-weight:600;padding:13px 0;min-height:46px}
+#rx-pedidos .rx-inicial[open]{padding-bottom:14px}
+#rx-pedidos .rx-inicial .rx-fecha{display:block;margin-top:4px;font-weight:500}
+#rx-pedidos .rx-inicial input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;min-height:48px;width:100%!important;max-width:22rem;color-scheme:dark}
+:root[data-theme=light] #rx-pedidos .rx-inicial input[type=date]{color-scheme:light}
+#rx-pedidos .rx-previa{display:grid;gap:6px;background:var(--surface2);border-radius:13px;padding:15px;margin:16px 0 0}
+#rx-pedidos .rx-previa strong{font-size:20px;font-variant-numeric:tabular-nums}
+#rx-pedidos .rx-inicial small{display:block;color:var(--text2);font-size:14px;line-height:1.45}
+#rx-pedidos .rx-inicial .rx-scroll{max-height:16rem;overflow:auto;overscroll-behavior:contain}
+#rx-pedidos .rx-fila{padding:12px 2px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;justify-content:space-between}
+#rx-pedidos .rx-fila>span{flex-shrink:0;font-variant-numeric:tabular-nums}
+#rx-pedidos .rx-revisado{display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px 0;line-height:1.4;min-height:52px}
+#rx-pedidos .rx-revisado input[type=checkbox]{flex:none;width:25px;height:25px;margin:0;padding:0;accent-color:var(--gold)}
+#rx-pedidos .rx-inicial button{min-height:50px;line-height:1.35}
+#rx-pedidos .rx-inicial button:disabled{opacity:.48;cursor:default}
+#rx-pedidos .rx-inicial [role=status]:not(:empty){color:var(--orange)}
+#rx-pedidos [hidden]{display:none!important}
+#sveNueva:has(.rx-inicial[open]) #rx-pedidos~*,body:has(#vEntradas.active .rx-inicial[open]) #saveBar{display:none!important}
 </style>
 </head>
 <body>
@@ -1086,15 +1105,112 @@ async function cargarRecepciones(){
    zona.hidden=false;
    const cab=nodo('div',null,zona,'rx-cab');nodo('strong','Desde Proveedores',cab);
    boton('Actualizar',cab,cargarRecepciones);
-   if(!pendientes.length){nodo('p','Sin recepciones pendientes.',zona);return}
+// Dentro de cargarRecepciones. La fecha de inicio es el primer día que sí suma entradas.
+   const previo=resp.data.inicio, historial=resp.data.incluidas||[];
+   const corte=nodo('details',null,zona,'rx-inicial');
+   const titulo=nodo('summary','Inventario inicial',corte);
+   const normal=nodo('div',null,zona);
+   const fecha=s=>new Date(s+'T12:00:00Z').toLocaleDateString('es-VE',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Caracas'});
+   const cantidad=x=>x.uds??x.items.reduce((s,l)=>s+l.uds,0);
+   const formato=n=>n.toLocaleString('es-VE');
+   const contar=xs=>new Set(xs.map(a=>a.factura)).size;
+   const rotulo=n=>formato(n)+(n===1?' factura':' facturas');
+   function mostrarLista(xs,padre){
+     const coleccion=new Map();
+     for(const a of xs){
+       const k=a.factura,doc=coleccion.get(k)||{a,uds:0,dias:new Set()};
+       doc.uds+=cantidad(a);doc.dias.add(a.dia);coleccion.set(k,doc)
+     }
+     const caja=nodo('details',null,padre,'rx-listado');
+     nodo('summary','Ver facturas',caja);
+     const lista=nodo('div',null,caja,'rx-scroll');
+     const datos=Array.from(coleccion.values());let i=0;
+     function mas(){
+       const tope=Math.min(datos.length,i+60);
+       while(i<tope){
+         const {a,uds,dias}=datos[i++],fila=nodo('div',null,lista,'rx-fila');
+         const celda=nodo('div',null,fila);
+         nodo('strong',a.nombre+' · '+(a.numero||'S/N'),celda);
+         nodo('small',Array.from(dias).sort().map(fecha).join(' · ')+' · '+a.factura.slice(-6),celda);
+         nodo('span',formato(uds)+' uds.',fila)
+       }
+       if(i<datos.length){const siguiente=boton('Mostrar más',lista,()=>{siguiente.remove();mas()})}
+     }
+     mas()
+   }
+   if(previo){
+     nodo('strong','Inicio del inventario · '+fecha(previo),corte);
+     nodo('p',rotulo(contar(historial))+' en el conteo inicial. Sin movimientos de entrada.',corte);
+     mostrarLista(historial,corte)
+   }
+   const fechaElegida=previo?null:nodo('label','Primer día de inventario real',corte,'rx-fecha');
+   const fechaCampo=previo?null:nodo('input',null,fechaElegida);
+   if(fechaCampo){
+     fechaCampo.type='date';fechaCampo.min='2000-01-01';fechaCampo.max=resp.data.hoy;
+     nodo('p','Solo se marcará lo recibido antes de esa fecha, en todos los proveedores. Lo que llegue ese día o después se ingresará normalmente.',corte);
+   }
+   const vista=nodo('div',null,corte);vista.setAttribute('aria-live','polite');
+   function revisar(){
+     vista.replaceChildren();
+     const inicio=previo||fechaCampo.value;
+     if(!inicio)return;
+     if(!/^\d{4}-\d\d-\d\d$/.test(inicio)||inicio>resp.data.hoy||inicio<'2000-01-01'){
+       nodo('p','Elige una fecha válida hasta hoy en Venezuela.',vista);return
+     }
+     const lote=pendientes.filter(a=>a.dia<inicio);
+     if(!lote.length){
+       nodo('p','No hay recepciones pendientes anteriores al '+fecha(inicio)+'.',vista);return
+     }
+     const n=contar(lote),uds=lote.reduce((s,a)=>s+cantidad(a),0);
+     const panel=nodo('div',null,vista,'rx-previa');
+     nodo('small',previo?'Recepciones anteriores registradas después del corte':'Recibido antes del '+fecha(inicio),panel);
+     nodo('strong',rotulo(n)+' · '+formato(uds)+' uds.',panel);
+     nodo('span','Se añadirán 0 unidades al conteo físico.',panel);
+     mostrarLista(lote,vista);
+     const valida=nodo('label',null,vista,'rx-revisado'),check=nodo('input',null,valida);check.type='checkbox';
+     nodo('span','Ya concilié el conteo físico de todas las ubicaciones y revisé este lote.',valida);
+     const ejecutar=boton('Marcar '+rotulo(n)+(n===1?' como incluida':' como incluidas'),vista,guardarLote);
+     ejecutar.className='rx-confirmar';ejecutar.disabled=true;
+     check.onchange=()=>ejecutar.disabled=!check.checked;
+     const aviso=nodo('p','',vista);aviso.setAttribute('role','status');
+     const token=crypto.randomUUID();
+     async function guardarLote(){
+       if(!actual()||confirmandoRecepcion||!ejecutar.isConnected||!check.checked||!corte.open||(!previo&&fechaCampo.value!==inicio))return;
+       if(!confirm('¿Incluir '+rotulo(n)+(n===1?' recibida':' recibidas')+' antes del '+fecha(inicio)+' en el inventario inicial? Se retirarán de pendientes sin sumar existencias ni cambiar deudas.'+(previo?'':' Esta fecha de inicio quedará fija.')))return;
+       confirmandoRecepcion=true;zona.inert=true;ejecutar.disabled=true;aviso.textContent='Guardando…';
+       try{
+         const {data,error}=await sb.rpc('prov_marcar_inicial',{p_inicio:inicio,p_revision:lote,p_solicitud:token});
+         if(!actual())return;
+         if(error||data?.solicitud!==token||data?.inicio!==inicio||data?.facturas!==n||data?.entregas!==lote.length||data?.unidades!==uds){
+           aviso.textContent=error?.code==='P0001'?error.message:'Sin confirmación. Pulsa Actualizar y revisa Inventario inicial.';
+           check.checked=false;check.disabled=true;return
+         }
+         showToast('Inventario inicial actualizado · '+rotulo(n)+' · 0 unidades añadidas');
+         confirmandoRecepcion=false;
+         await cargarRecepciones();
+       }catch{
+         aviso.textContent='Sin confirmación. Actualiza y revisa el historial antes de reintentar.';
+         check.checked=false;check.disabled=true
+       }finally{
+         confirmandoRecepcion=false;zona.inert=false;
+         if(ejecutar.isConnected)ejecutar.disabled=!check.checked
+       }
+     }
+   }
+   if(fechaCampo)fechaCampo.oninput=fechaCampo.onchange=revisar;
+   corte.ontoggle=()=>{normal.hidden=corte.open;if(corte.open)revisar();else vista.replaceChildren()};
+   const atrasadas=previo&&pendientes.some(a=>a.dia<previo);
+   if(atrasadas){titulo.textContent='Inventario inicial · Revisar entregas anteriores';corte.open=true}
+   const vigentes=pendientes.filter(a=>!previo||a.dia>=previo);
+   if(!vigentes.length){nodo('p',atrasadas?'Revisa las recepciones anteriores en Inventario inicial.':'Sin recepciones pendientes.',normal);return}
    const grupos=new Map();
-   pendientes.forEach(a=>{if(!grupos.has(a.factura))grupos.set(a.factura,[]);grupos.get(a.factura).push(a)});
-   const selector=nodo('select',null,zona);
+   vigentes.forEach(a=>{if(!grupos.has(a.factura))grupos.set(a.factura,[]);grupos.get(a.factura).push(a)});
+   const selector=nodo('select',null,normal);
    selector.setAttribute('aria-label','Factura pendiente');
    for(const [id,ds] of grupos){
     const a=ds[0];nodo('option',a.nombre+' · '+(a.numero||'S/N')+' · '+a.dia+' · '+id.slice(-6),selector).value=id;
    }
-   const detalle=nodo('div',null,zona);
+   const detalle=nodo('div',null,normal);
    const inventario=[];
    for(let i=0;;i+=800){
     const res=await sb.from('inv_productos').select('id,modelo,codigo_valery,descripcion').eq('activo',true).order('id').range(i,i+799);
