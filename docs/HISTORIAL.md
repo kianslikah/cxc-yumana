@@ -2,6 +2,7 @@
 
 Detalle de lo que ya está hecho. El CLAUDE.md solo guarda las reglas; consultar este archivo cuando una tarea toque una de estas partes.
 
+- **Proveedores (28 de diciembre de 2026).** El visor muestra una vista rápida mientras descarga el original. Los modelos leídos en fotos anteriores se revisan por proveedor. Se distinguen las sugerencias de las referencias confirmadas y se permite deshacer decisiones sin editar facturas, pedidos ni inventario.
 - **Proveedores (28 de diciembre de 2026).** Al crear una factura con detalle revisado, se guardan juntos los productos, la factura y los abonos opcionales. Se comprueban importes y se señalan diferencias de modelo con pedidos pendientes o referencias anteriores. La recepción sigue siendo independiente.
 - **Proveedores (28 de diciembre de 2026).** Ver productos muestra el detalle privado vinculado a cada factura con unidades, modelos, descuentos y costos finales. Consultarlo conserva las notas manuales y no genera recepciones ni movimientos de inventario.
 - **Proveedores (28 de diciembre de 2026).** Guardar una factura conserva la vista del proveedor. Revisar pedido es opcional y requiere un pedido pendiente del mismo proveedor, con coincidencia de modelo cuando hay referencias legibles. El lector reconoce recuadros cercanos al borde o con sombra, contrasta los importes de la columna con el descuento y conserva los datos dudosos para revisión. Los borradores privados son opcionales y se comprueban antes de abrir y guardar.
