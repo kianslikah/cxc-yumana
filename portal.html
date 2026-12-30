@@ -328,7 +328,7 @@ async function cargarApps(rol){
       if (/(?:^|\/)mayorista\.html(?:[?#]|$)/.test(destino)) {
         var enlaceMayor = new URL(destino, location.href);
         if (enlaceMayor.origin===location.origin && enlaceMayor.pathname==='/mayorista.html') {
-          enlaceMayor.searchParams.set('v','20261226cobranza');
+          enlaceMayor.searchParams.set('v','20261230orden');
           destino=enlaceMayor.href;
         }
       }

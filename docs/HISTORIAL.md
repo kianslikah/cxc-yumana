@@ -2,6 +2,8 @@
 
 Detalle de lo que ya está hecho. El CLAUDE.md solo guarda las reglas; consultar este archivo cuando una tarea toque una de estas partes.
 
+- **Mayorista (30 de diciembre de 2026).** El historial muestra primero la jornada de registro más reciente de Venezuela y dentro de ella conserva la secuencia de ingreso, incluso al cargar pagos de fechas anteriores. Administración y Caja eligen los diez últimos ingresos para WhatsApp y los cinco últimos para la tira de 80 mm. Se conserva la fecha del pago. El reparto entre facturas y los movimientos contables mantienen su cronología. La consulta de Caja se actualizó con la migración `mayorista_cuenta_orden_por_ingreso_caracas`. Portal usa `?v=20261230orden`.
+
 - **Proveedores (28 de diciembre de 2026).** Liquidez permite cerrar por fecha y medio de pago desde Hoy o Cobros. Los totales incluyen los abonos del día. Las correcciones posteriores quedan por revisar sin alterar el plan ni registrar pagos.
 - **Proveedores (28 de diciembre de 2026).** El visor muestra una vista rápida mientras descarga el original. Los modelos leídos en fotos anteriores se revisan por proveedor. Se distinguen las sugerencias de las referencias confirmadas y se permite deshacer decisiones sin editar facturas, pedidos ni inventario.
 - **Proveedores (28 de diciembre de 2026).** Al crear una factura con detalle revisado, se guardan juntos los productos, la factura y los abonos opcionales. Se comprueban importes y se señalan diferencias de modelo con pedidos pendientes o referencias anteriores. La recepción sigue siendo independiente.
